@@ -175,7 +175,7 @@ export async function GET(
             color: "#8a8a94",
           }}
         >
-          {`Design engineer · ${spell(shippedCount)} products shipped`}
+          {`Product engineer · ${spell(shippedCount)} products shipped`}
         </div>
       </div>
 

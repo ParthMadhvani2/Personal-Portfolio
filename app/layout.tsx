@@ -99,8 +99,9 @@ const jsonLd = {
         name: site.education.name,
       },
       knowsAbout: [
-        "Design engineering",
         "Product engineering",
+        "Design engineering",
+        "Product marketing",
         "React",
         "TypeScript",
         "Django",

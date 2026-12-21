@@ -43,6 +43,14 @@ const oqa = bySlug("outboundqa");
 
 const ROLES: Role[] = [
   {
+    id: "product",
+    name: "product engineer",
+    hint: "whole surface",
+    proof: ["embers", "hood-cleaning-report", "snapcount"]
+      .map(ownedProof)
+      .filter((p): p is Proof => p !== null),
+  },
+  {
     id: "design",
     name: "design engineer",
     hint: `${crafts.length} components`,
@@ -69,14 +77,6 @@ const ROLES: Role[] = [
           ]
         : []),
     ],
-  },
-  {
-    id: "product",
-    name: "product engineer",
-    hint: "whole surface",
-    proof: ["embers", "hood-cleaning-report", "snapcount"]
-      .map(ownedProof)
-      .filter((p): p is Proof => p !== null),
   },
   {
     id: "founding",

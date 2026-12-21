@@ -20,7 +20,7 @@ Success is a visitor booking the 30-minute call or emailing, having seen enough 
 
 ## Positioning
 
-Design engineer + product engineer who owns the whole product surface, not one layer of it. The differentiator is breadth that is demonstrated: five shipped SaaS products with their real icons, live screenshots, measured traffic, and working interaction components with their source.
+Product engineer who owns the whole product surface, not one layer of it. The differentiator is breadth that is demonstrated: five shipped SaaS products with their real icons, live screenshots, measured traffic, and working interaction components with their source.
 
 ## Operating Context
 

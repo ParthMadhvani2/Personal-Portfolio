@@ -9,7 +9,7 @@ import { StatusPill } from "../../components/craft/status-pill";
 
 const title = "Résumé";
 const shipped = spell(shippedCount);
-const description = `Résumé for ${site.name}, design engineer and product engineer. ${shipped[0].toUpperCase()}${shipped.slice(1)} SaaS products shipped across web and mobile.`;
+const description = `Résumé for ${site.name}, product engineer. ${shipped[0].toUpperCase()}${shipped.slice(1)} SaaS products shipped across web and mobile.`;
 
 export const metadata: Metadata = {
   title,

@@ -94,7 +94,7 @@ export default function StackPage() {
         <div className="mb-6 max-w-prose">
           <h2 className="label mb-3">Design</h2>
           <p className="text-[15px] leading-relaxed text-muted">
-            People call me a full-stack engineer. I read myself as a design
+            People call me a full-stack engineer. I read myself as a product
             engineer: comfortable across the stack, but at my most useful where
             design, frontend and product decisions land on the same desk.
           </p>

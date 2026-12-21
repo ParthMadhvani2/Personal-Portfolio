@@ -42,7 +42,7 @@ export default function Hero() {
 
           <div className="rise mt-5" style={{ ["--i" as string]: 3 }}>
             <p className="prose-body">
-              I build products at{" "}
+              Product engineer. I take products from idea to launch at{" "}
               <a
                 href={site.employer.url}
                 target="_blank"
@@ -51,8 +51,7 @@ export default function Hero() {
               >
                 {site.employer.name}
               </a>
-              , across the schema, the API, the interface, the mobile app,
-              billing and the marketing site.
+              : features, design, code, marketing and social.
             </p>
           </div>
 

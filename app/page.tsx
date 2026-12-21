@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // it is not overridden here, because a template applied to the homepage would
   // duplicate the name.
   alternates: { canonical: "/" },
-  description: `${site.tagline} Design engineer shipping SaaS end to end, web and mobile: Embers, SnapCount and Hood Cleaning Report.`,
+  description: `${site.tagline} Product engineer shipping SaaS end to end, web and mobile: Embers, SnapCount and Hood Cleaning Report.`,
 };
 
 export default function Home() {

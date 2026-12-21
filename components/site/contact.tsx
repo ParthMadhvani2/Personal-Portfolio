@@ -26,9 +26,9 @@ export default function Contact() {
           <p className="prose-body mt-5">
             A role where I own a product surface end to end rather than a lane
             of it. The kind of scope where the schema decision and the empty
-            state are the same person&apos;s problem. Design engineering,
-            product engineering, or founding engineer at a team small enough
-            that those titles mean the same thing.
+            state are the same person&apos;s problem. Product engineering,
+            design engineering, or founding engineer at a team small enough that
+            those titles mean the same thing.
           </p>
           <p className="prose-body mt-3">
             If that&apos;s the shape of what you&apos;re hiring for, the fastest
