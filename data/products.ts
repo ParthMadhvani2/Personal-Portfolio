@@ -117,7 +117,7 @@ export const products: Product[] = [
       "Dodo Payments",
     ],
     figures: [
-      { value: 2975, label: "organic search clicks, 90 days" },
+      { value: 787, label: "organic search clicks, 3 months" },
       { value: 7, label: "ICP dimensions" },
       { value: 5, label: "billing tiers" },
     ],
@@ -188,7 +188,7 @@ export const products: Product[] = [
       "Tailwind v4",
     ],
     figures: [
-      { value: 64, label: "organic search clicks, 90 days" },
+      { value: 237, label: "organic search clicks, 3 months" },
       { value: 2, label: "compliance standards covered" },
     ],
     launch: { date: "July 2026", slug: "hoodcleaningreport" },
@@ -258,7 +258,7 @@ export const products: Product[] = [
       "Cloudflare Workers",
     ],
     figures: [
-      { value: 2185, label: "organic search clicks, 90 days" },
+      { value: 4595, label: "organic search clicks, 3 months" },
       { value: 6, label: "site languages" },
       { value: 3, label: "platforms" },
     ],
@@ -368,7 +368,7 @@ export const shippedCount = products.length;
 
 /**
  * Organic search clicks across the marketing surfaces, from Google Search
- * Console for the 90 days to September 2026. Worth stating because the SEO work
+ * Console for the three months to 19 December 2026. Worth stating because the SEO work
  * on those sites is mine, and traffic is the only claim on this page that a
  * reader could not otherwise verify by clicking through.
  */

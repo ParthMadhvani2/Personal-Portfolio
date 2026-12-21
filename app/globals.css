@@ -177,7 +177,7 @@ body {
   text-transform: lowercase;
 }
 
-/* Display: Inter, for H1s and section H2s. Semibold with tight tracking: a
+/* Display: Instrument Sans, for H1s and section H2s. Semibold with tight tracking: a
    sans heading at display size reads as engineered when the letters close up,
    and as a default when they do not. Section H2s step down to 550. */
 .display {
@@ -187,9 +187,8 @@ body {
     -apple-system,
     sans-serif;
   font-weight: 600;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.026em;
   line-height: 1.04;
-  font-feature-settings: "cv11", "ss03";
 }
 
 /* The editorial register: Literata italic, for pull quotes and asides, never

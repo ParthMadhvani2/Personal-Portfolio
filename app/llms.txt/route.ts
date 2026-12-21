@@ -39,7 +39,7 @@ Facts worth quoting, all verifiable:
 
 - ${shippedCount} products shipped, ${liveCount} currently live
 - ${launchedCount} launched on Product Hunt between June and July 2026
-- ${organicClicks.toLocaleString("en-US")} organic search clicks across the marketing surfaces he built, over the 90 days to September 2026 (Google Search Console)
+- ${organicClicks.toLocaleString("en-US")} organic search clicks across the marketing surfaces he built, over the three months to December 2026 (Google Search Console)
 - ${crafts.length} interaction components published with source, no animation library
 - ${notes.length} written notes from shipping
 

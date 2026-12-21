@@ -50,7 +50,6 @@ export default function Products() {
   return (
     <Section
       id="work"
-      label="Work"
       title={`${spell(shippedCount)} products, ${spell(liveCount)} still live`}
       intro={
         <>
@@ -90,7 +89,7 @@ export default function Products() {
       <ul className="mt-12 grid gap-x-10 border-t border-line sm:grid-cols-2">
         {rest.map((p) => (
           <li key={p.slug} className="flex flex-col py-6">
-            <div className="flex items-center gap-3">
+            <div className="flex min-h-[28px] items-center gap-3">
               <h3 className="title text-[16px] lower">{p.name}</h3>
               {p.status !== "live" ? <StatusPill>{p.status}</StatusPill> : null}
             </div>

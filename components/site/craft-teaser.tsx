@@ -1,45 +1,66 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { crafts } from "../../data/crafts";
+import { cn } from "../../lib/cn";
 import CraftDemo from "./craft-demos";
 import Section from "./section";
 
-const featured = ["copy-button", "segmented-control", "hold-to-confirm"];
+/** Wall order. One tall tile and seven single ones fill a 3 by 3 grid. */
+const wall = [
+  "segmented-control",
+  "spotlight-card",
+  "hold-to-confirm",
+  "tooltip",
+  "animated-number",
+  "squircle",
+  "theme-toggle",
+  "copy-button",
+];
+const TALL = "spotlight-card";
 
 export default function CraftTeaser() {
-  const shown = featured
+  const tiles = wall
     .map((id) => crafts.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (
     <Section
-      label="Craft"
+      id="craft"
       title="components, not screenshots"
       intro={
         <>
-          The interaction details I care about, extracted into files you can
-          copy. No animation library, no headless-UI dependency, one helper
-          function. These are live. Press them.
+          Every tile here is the real component, running. Press them. No
+          animation library, no headless-UI dependency.
         </>
       }
     >
-      <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
-        {shown.map(({ id, name, principle }) => (
-          <li key={id} className="flex flex-col bg-surface p-5">
-            <p className="mono mb-1 text-[12px] text-fg">{name}</p>
-            <p className="mb-5 text-[13px] leading-relaxed text-dim">
-              {principle}
-            </p>
-            <div className="mt-auto">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {tiles.map(({ id, name }, i) => (
+          <li
+            key={id}
+            className={cn(
+              "min-h-[180px] flex-col rounded-lg border border-line bg-bg-subtle sm:min-h-[220px]",
+              // A phone gets the first five; the rest are one tap away.
+              i < 5 ? "flex" : "hidden sm:flex",
+              id === TALL && "sm:row-span-2",
+            )}
+          >
+            <div className="grid flex-1 place-items-center px-5 pb-2 pt-8">
               <CraftDemo id={id} />
             </div>
+            <Link
+              href={`/crafts#${id}`}
+              className="flex min-h-[44px] items-center px-5 text-[13px] text-dim underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out hover:text-fg hover:decoration-accent"
+            >
+              {name}
+            </Link>
           </li>
         ))}
       </ul>
 
       <Link
         href="/crafts"
-        className="group mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-fg underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
+        className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-fg underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
       >
         All {crafts.length} components, with source
         <ArrowRight

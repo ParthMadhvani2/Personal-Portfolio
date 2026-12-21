@@ -130,7 +130,7 @@ export function SegmentedControl<T extends string>({
           tabIndex={o.value === value ? 0 : -1}
           onClick={() => onChange(o.value)}
           className={cn(
-            "relative rounded-md px-3 py-1.5 text-[13px] font-medium text-dim",
+            "relative whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-medium text-dim",
             "transition-transform duration-fast ease-out active:scale-[0.97]",
           )}
         >
@@ -150,7 +150,9 @@ export function SegmentedControl<T extends string>({
         {options.map((o) => (
           <span
             key={o.value}
-            className="rounded-md px-3 py-1.5 text-[13px] font-semibold"
+            // Same weight as the base layer: a bolder copy is wider, and drifts
+            // off the thumb.
+            className="whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-medium"
           >
             {o.label}
           </span>

@@ -35,7 +35,6 @@ const stack: Tech[] = [
 export default function StackBand() {
   return (
     <Section
-      label="Stack"
       title="what's actually running"
       intro={
         <>

@@ -10,7 +10,7 @@ const signal: { value: number; suffix?: string; label: string }[] = [
   { value: launchedCount, label: "launched on Product Hunt in 2026" },
   {
     value: organicClicks,
-    label: "organic search clicks, 90 days to September 2026",
+    label: "organic search clicks, Sep to Dec 2026",
   },
 ];
 
@@ -22,16 +22,11 @@ export default function Signal() {
         {signal.map((s, i) => (
           <div
             key={s.label}
-            className={`bg-surface px-4 py-5 sm:px-5 ${i === 2 ? "col-span-2 sm:col-span-1" : ""}`}
+            className={`flex flex-col bg-surface px-4 py-5 sm:px-5 ${i === 2 ? "col-span-2 sm:col-span-1" : ""}`}
           >
-            <dt className="label mb-2">{String(i + 1).padStart(2, "0")}</dt>
-            <dd>
-              <span className="figure block text-[30px] leading-none text-fg">
-                <AnimatedNumber value={s.value} suffix={s.suffix} countUp />
-              </span>
-              <span className="mt-0.5 block text-[13px] text-dim">
-                {s.label}
-              </span>
+            <dt className="mt-1 text-[13px] text-dim">{s.label}</dt>
+            <dd className="figure order-first text-[30px] leading-none text-fg">
+              <AnimatedNumber value={s.value} suffix={s.suffix} countUp />
             </dd>
           </div>
         ))}

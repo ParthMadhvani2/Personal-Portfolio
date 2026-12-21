@@ -28,9 +28,9 @@ export const metadata: Metadata = {
 const type = [
   {
     role: "Headings",
-    face: "Inter 600, section H2 550",
+    face: "Instrument Sans 600, section H2 550",
     detail:
-      "−0.032em tracking, 1.04 leading; 68px hero H1, 56px page H1, 40px H2",
+      "−0.026em tracking, 1.04 leading; up to 96px hero H1, 56px page H1, 40px H2",
   },
   {
     role: "Body + UI",

@@ -25,9 +25,9 @@ export default function Home() {
       <Products />
       <Signal />
       <div className="rule mx-auto max-w-content" />
-      <Surfaces />
-      <div className="rule mx-auto max-w-content" />
       <CraftTeaser />
+      <div className="rule mx-auto max-w-content" />
+      <Surfaces />
       <div className="rule mx-auto max-w-content" />
       <StackBand />
       <div className="rule mx-auto max-w-content" />

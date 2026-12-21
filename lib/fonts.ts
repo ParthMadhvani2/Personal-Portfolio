@@ -1,26 +1,25 @@
-import { Inter, Literata } from "next/font/google";
+import { Instrument_Sans, Literata } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
  * Four families, each with one job, which is what stops a type system reading
  * as decoration:
  *
- *   Inter       headings. H1, section H2s and titles, set tight at 550-600.
+ *   Instrument  headings. H1 and section H2s, set tight and in lowercase. Found
+ *               through uncut.wtf, open licence.
  *   Geist       the interface. Body, buttons, nav, demo UI.
  *   Geist Mono  the machine. Code, URLs, labels, counts, metadata.
  *   Literata    figures and the editorial aside. The three signal numbers
  *               and pull quotes, nowhere else.
  *
- * All four are self-hosted. Inter and Literata come through next/font/google,
+ * All four are self-hosted. Instrument Sans and Literata come through next/font/google,
  * which downloads them at build time and serves them from this domain, so a
  * visitor's browser never makes a request to Google; Geist and Geist Mono are
  * versioned in /public/fonts.
  */
 
-export const display = Inter({
+export const display = Instrument_Sans({
   subsets: ["latin"],
-  // Variable axis, so the 550 the section headings use is a real weight and
-  // not a synthesised one.
   weight: "variable",
   variable: "--font-display",
   display: "swap",

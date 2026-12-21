@@ -91,7 +91,6 @@ export default function Surfaces() {
 
   return (
     <Section
-      label="How I work"
       title="the whole surface, not one layer of it"
       intro={
         <>
@@ -130,15 +129,6 @@ export default function Surfaces() {
                     selected ? "bg-bg-subtle" : "hover:bg-bg-subtle/60",
                   )}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "font-mono text-[11px] transition-colors duration-fast ease-out",
-                      selected ? "text-accent" : "text-dim",
-                    )}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span
                     className={cn(
                       "text-[14px] font-medium transition-colors duration-fast ease-out",
@@ -188,7 +178,7 @@ export default function Surfaces() {
               </p>
 
               {l.note ? (
-                <p className="mt-4 border-l-2 border-accent/40 pl-3 text-[13px] italic leading-relaxed text-dim">
+                <p className="mt-4 text-[13px] leading-relaxed text-dim">
                   {l.note}
                 </p>
               ) : null}

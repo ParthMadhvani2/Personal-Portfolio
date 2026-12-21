@@ -40,10 +40,10 @@ the token contract, and how to adopt one.
 ## Design system
 
 Colours are raw `R G B` channels in CSS custom properties so Tailwind's alpha
-modifier resolves. Four type families, each with a job: Inter for headings,
+modifier resolves. Four type families, each with a job: Instrument Sans for headings,
 Geist for body and interface, Geist Mono for code, labels and metadata, and
-Literata for the signal figures and pull quotes. All self-hosted (Inter and
-Literata through next/font at build time), latin subset.
+Literata for the signal figures and pull quotes. All self-hosted (Instrument
+Sans and Literata through next/font at build time), latin subset.
 
 Every decision is written up at [/colophon](https://parthmadhvani2.vercel.app/colophon).
 

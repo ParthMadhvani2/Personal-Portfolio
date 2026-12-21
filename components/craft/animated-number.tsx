@@ -122,9 +122,17 @@ function Digit({ digit, animate }: { digit: number; animate: boolean }) {
 
   return (
     <span
-      className="relative inline-block overflow-hidden tabular-nums"
-      style={{ height: "1em", width: "1ch", verticalAlign: "bottom" }}
+      className="relative inline-block tabular-nums"
+      // clip-path rather than overflow: hidden, which would move the baseline to
+      // the box's bottom edge and drop commas and prefixes below the digits.
+      style={{
+        height: "1em",
+        width: "1ch",
+        lineHeight: "1em",
+        clipPath: "inset(0)",
+      }}
     >
+      <span className="invisible">0</span>
       <span
         className="absolute inset-x-0 top-0 flex flex-col motion-reduce:!transition-none"
         style={{

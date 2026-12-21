@@ -17,7 +17,7 @@ const elsewhere = [
 
 export default function Contact() {
   return (
-    <Section id="contact" label="Contact" title="what i'm looking for">
+    <Section id="contact" title="what i'm looking for">
       <RoleMap />
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="rounded-lg border border-line bg-surface p-6">
