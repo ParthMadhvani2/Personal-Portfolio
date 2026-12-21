@@ -14,7 +14,7 @@ const wall = [
   "animated-number",
   "squircle",
   "theme-toggle",
-  "copy-button",
+  "undo-chip",
 ];
 const TALL = "spotlight-card";
 

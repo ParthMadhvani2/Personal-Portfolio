@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Bell, Keyboard, Settings2, Trash2 } from "lucide-react";
 // Lucide dropped brand marks in 1.0; Feather is the set it was forked from,
 // so the GitHub mark matches the stroke style of the icons beside it.
 import { FiGithub } from "react-icons/fi";
+import { cn } from "../../lib/cn";
 import { AnimatedNumber } from "../craft/animated-number";
+import { CountField } from "../craft/count-field";
+import { MiddleTruncate } from "../craft/middle-truncate";
+import { ReasonButton } from "../craft/reason-button";
+import { UndoChip } from "../craft/undo-chip";
 import { CopyButton } from "../craft/copy-button";
 import { HoldToConfirm } from "../craft/hold-to-confirm";
 import { Marquee } from "../craft/marquee";
@@ -20,6 +25,146 @@ import { Reveal } from "../craft/reveal";
 import { Squircle } from "../craft/squircle";
 import { ThemeToggle } from "../craft/theme-toggle";
 import { Tooltip, TooltipProvider } from "../craft/tooltip";
+
+function UndoDemo() {
+  const [count, setCount] = useState(58);
+  const addRef = useRef<HTMLButtonElement>(null);
+  const [last, setLast] = useState<{ by: 1 | -1; key: number } | null>(null);
+  const tap = (by: 1 | -1) => {
+    setCount((c) => c + by);
+    setLast((l) => ({ by, key: (l?.key ?? 0) + 1 }));
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex items-center gap-4">
+        {([-1, 1] as const).map((by) => (
+          <button
+            key={by}
+            ref={by === 1 ? addRef : undefined}
+            type="button"
+            aria-label={by === 1 ? "Add one" : "Take one off"}
+            onClick={() => tap(by)}
+            className={cn(
+              "grid h-11 w-11 place-items-center rounded-md border border-line bg-surface text-[18px] text-fg transition-[transform,background-color] duration-fast ease-out hover:bg-surface-hover active:scale-[0.94]",
+              by === 1 && "order-last",
+            )}
+          >
+            {by === 1 ? "+" : "−"}
+          </button>
+        ))}
+        <span className="title min-w-[3ch] text-center text-[30px] tabular-nums text-fg">
+          <AnimatedNumber value={count} />
+        </span>
+      </div>
+      <div className="flex h-9 items-center">
+        {last ? (
+          <UndoChip
+            label={last.by === 1 ? "+1" : "−1"}
+            actionKey={last.key}
+            returnFocusTo={addRef}
+            onUndo={() => {
+              setCount((c) => c - last.by);
+              setLast(null);
+            }}
+            onExpire={() => setLast(null)}
+          />
+        ) : (
+          <span className="text-[12px] text-dim">
+            Tap, then change your mind
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const PRICE_STEPS = [
+  { from: 5, each: 25 },
+  { from: 3, each: 27 },
+  { from: 1, each: 29 },
+];
+
+function CountFieldDemo() {
+  const [seats, setSeats] = useState(2);
+  const each = PRICE_STEPS.find((s) => seats >= s.from)?.each ?? 29;
+
+  return (
+    <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+      <CountField label="Accounts" value={seats} onChange={setSeats} max={50} />
+      <p className="text-[13px] text-muted" aria-live="polite">
+        <span className="block text-[22px] font-medium tabular-nums text-fg">
+          ${(seats * each).toLocaleString("en-US")}
+        </span>
+        ${each} each, a month
+      </p>
+    </div>
+  );
+}
+
+function ReasonDemo() {
+  const [accounts, setAccounts] = useState(1);
+  const full = accounts >= 3;
+
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <div className="flex min-h-[36px] items-center gap-3 text-[13px] tabular-nums text-muted">
+        {accounts} of 3 seats used
+        {accounts > 1 ? (
+          <button
+            type="button"
+            onClick={() => setAccounts((a) => a - 1)}
+            className="min-h-[36px] underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:text-fg"
+          >
+            Free a seat
+          </button>
+        ) : null}
+      </div>
+      <ReasonButton
+        onPress={() => setAccounts((a) => a + 1)}
+        reason={full ? "All 3 seats are used. Free one first." : undefined}
+      >
+        Add account
+      </ReasonButton>
+    </div>
+  );
+}
+
+const WORKSPACES = [
+  "Northwind Holdings Enterprise, North",
+  "Northwind Holdings Enterprise, South",
+  "Northwind Holdings Enterprise, Personal",
+];
+
+function TruncateDemo() {
+  const [width, setWidth] = useState(190);
+
+  return (
+    <div className="w-full">
+      <label className="flex items-center gap-3 text-[13px] text-muted">
+        Width
+        <input
+          type="range"
+          min={130}
+          max={300}
+          value={width}
+          onChange={(e) => setWidth(Number(e.target.value))}
+          className="min-h-[32px] min-w-0 flex-1 accent-[rgb(var(--accent))]"
+        />
+      </label>
+      <ul
+        style={{ width }}
+        className="mt-3 max-w-full divide-y divide-line rounded-md border border-line bg-surface text-[13px] text-fg"
+      >
+        {WORKSPACES.map((w) => (
+          <li key={w} className="px-3 py-2">
+            <MiddleTruncate tail={10}>{w}</MiddleTruncate>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function CopyDemo() {
   return (
@@ -285,6 +430,10 @@ const registry: Record<string, React.ComponentType> = {
   reveal: RevealDemo,
   "browser-frame": FrameDemo,
   "theme-toggle": ThemeDemo,
+  "undo-chip": UndoDemo,
+  "count-field": CountFieldDemo,
+  "reason-button": ReasonDemo,
+  "middle-truncate": TruncateDemo,
 };
 
 /**

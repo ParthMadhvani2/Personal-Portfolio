@@ -19,7 +19,7 @@ const total = [...development, ...design].reduce(
 
 const title = "Stack: what's actually in production";
 const description =
-  "React 19, TanStack Start, Django 5 + DRF, Celery, OpenAI, Expo 55, Cloudflare Workers, Dodo Payments. Grouped by depth, not breadth. Anything only tinkered with is left off.";
+  "React 19, TanStack Start, Django 5 + DRF, Celery, OpenAI, Expo 58, Cloudflare Workers, Dodo Payments. Grouped by depth, not breadth. Anything only tinkered with is left off.";
 
 export const metadata: Metadata = {
   title,

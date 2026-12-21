@@ -26,7 +26,7 @@ const stack: Tech[] = [
     Icon: Si.SiPostgresql,
   },
   { name: "Redis", note: "Broker and cache", Icon: Si.SiRedis },
-  { name: "Expo", note: "Expo 55, iPhone and Android", Icon: Si.SiExpo },
+  { name: "Expo", note: "Expo 58, iPhone and Android", Icon: Si.SiExpo },
   { name: "Cloudflare", note: "Workers and R2", Icon: Si.SiCloudflare },
   { name: "OpenAI", note: "Structured outputs", Icon: Si.SiOpenai },
   { name: "Docker", note: "Multi-service compose", Icon: Si.SiDocker },

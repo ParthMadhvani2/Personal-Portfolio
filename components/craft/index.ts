@@ -9,6 +9,10 @@
  * pointing four or five variables at your own tokens.
  */
 export { CopyButton } from "./copy-button";
+export { UndoChip } from "./undo-chip";
+export { CountField } from "./count-field";
+export { ReasonButton } from "./reason-button";
+export { MiddleTruncate } from "./middle-truncate";
 export { StatusPill } from "./status-pill";
 export { Tooltip, TooltipProvider } from "./tooltip";
 export { SegmentedControl } from "./segmented-control";

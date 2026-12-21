@@ -1,6 +1,6 @@
 # craft
 
-Fourteen interaction components, plus the two primitives they build on.
+Eighteen interaction components, plus the two primitives they build on.
 Kept portable on purpose.
 
 Live demos with source: [parthmadhvani2.vercel.app/crafts](https://parthmadhvani2.vercel.app/crafts)
@@ -23,14 +23,14 @@ export const cn = (...i: ClassValue[]) => twMerge(clsx(i));
 Copy the file. Every colour resolves to a CSS custom property, so point these
 at your own tokens and you are done:
 
-| Variable | Used for |
-| --- | --- |
-| `--bg`, `--bg-subtle` | page and recessed surfaces |
-| `--surface`, `--surface-hover` | raised surfaces |
-| `--border`, `--border-strong` | hairlines and dividers |
-| `--text`, `--text-muted`, `--text-dim` | three levels of text |
-| `--accent`, `--accent-fg` | selection, focus, emphasis |
-| `--ease-out`, `--dur-fast`, `--dur`, `--dur-slow` | motion tokens |
+| Variable                                          | Used for                   |
+| ------------------------------------------------- | -------------------------- |
+| `--bg`, `--bg-subtle`                             | page and recessed surfaces |
+| `--surface`, `--surface-hover`                    | raised surfaces            |
+| `--border`, `--border-strong`                     | hairlines and dividers     |
+| `--text`, `--text-muted`, `--text-dim`            | three levels of text       |
+| `--accent`, `--accent-fg`                         | selection, focus, emphasis |
+| `--ease-out`, `--dur-fast`, `--dur`, `--dur-slow` | motion tokens              |
 
 Colours are stored as raw `R G B` channels, not hex, so Tailwind's alpha
 modifier works: `bg-surface/90` compiles to `rgb(var(--surface) / 0.9)`. With a
@@ -39,23 +39,27 @@ silently paints nothing.
 
 ## The components
 
-| Component | What it is | Notes |
-| --- | --- | --- |
-| `AnimatedNumber` | Digit-rolling counter | Only changed digits move. Optional count-up on first view. |
-| `BrowserFrame` | Screenshot in a chrome bar | Reserves its box, so no layout shift. |
-| `CommandMenu` | `mod+K` palette | Needs `Kbd`. Ranked matching, no open animation. |
-| `CopyButton` | Copy with confirmation | Blur-masked state morph. |
-| `HoldToConfirm` | Press-and-hold destructive action | Asymmetric timing, clip-path fill. |
-| `Kbd` | Keyboard key | Resolves `mod` to ⌘ or Ctrl after mount. |
-| `Marquee` | Infinite ticker | Linear by necessity. Stops under reduced motion. |
-| `Reveal` | Scroll-triggered entrance | Ships visible; hides only once it can animate. |
-| `SegmentedControl` | Tab switcher | Clip-path colour transition. |
-| `Sheet` | Draggable bottom sheet | Needs `useSpring`. Momentum projection, rubber-banding. |
-| `SpotlightCard` | Pointer-tracking glow | Independent X and Y springs. |
-| `Squircle` | Superellipse clip | Derived from the equation, emits a CSS `polygon()`. |
-| `StatusPill` | Labelled status dot | Never carries meaning by colour alone. |
-| `ThemeToggle` | Light/dark switch | Circular View Transitions reveal. Needs `themeScript` in `<head>`. |
-| `useSpring` | Interruptible spring | Plus `project()` and `rubberband()` helpers. |
+| Component          | What it is                        | Notes                                                              |
+| ------------------ | --------------------------------- | ------------------------------------------------------------------ |
+| `AnimatedNumber`   | Digit-rolling counter             | Only changed digits move. Optional count-up on first view.         |
+| `BrowserFrame`     | Screenshot in a chrome bar        | Reserves its box, so no layout shift.                              |
+| `CommandMenu`      | `mod+K` palette                   | Needs `Kbd`. Ranked matching, no open animation.                   |
+| `CountField`       | Number you can step or type       | Keeps the draft, clamps on blur.                                   |
+| `CopyButton`       | Copy with confirmation            | Blur-masked state morph.                                           |
+| `HoldToConfirm`    | Press-and-hold destructive action | Asymmetric timing, clip-path fill.                                 |
+| `Kbd`              | Keyboard key                      | Resolves `mod` to ⌘ or Ctrl after mount.                           |
+| `Marquee`          | Infinite ticker                   | Linear by necessity. Stops under reduced motion.                   |
+| `MiddleTruncate`   | Cuts the middle, not the end      | CSS only. Server-safe.                                             |
+| `ReasonButton`     | Button that explains a refusal    | `aria-disabled`, so it stays focusable.                            |
+| `Reveal`           | Scroll-triggered entrance         | Ships visible; hides only once it can animate.                     |
+| `SegmentedControl` | Tab switcher                      | Clip-path colour transition.                                       |
+| `Sheet`            | Draggable bottom sheet            | Needs `useSpring`. Momentum projection, rubber-banding.            |
+| `SpotlightCard`    | Pointer-tracking glow             | Independent X and Y springs.                                       |
+| `Squircle`         | Superellipse clip                 | Derived from the equation, emits a CSS `polygon()`.                |
+| `StatusPill`       | Labelled status dot               | Never carries meaning by colour alone.                             |
+| `ThemeToggle`      | Light/dark switch                 | Circular View Transitions reveal. Needs `themeScript` in `<head>`. |
+| `UndoChip`         | Timed undo                        | Pauses on hover and focus.                                         |
+| `useSpring`        | Interruptible spring              | Plus `project()` and `rubberband()` helpers.                       |
 
 `TooltipProvider` is the one optional context: wrap a cluster of tooltips and
 the first waits out its delay while the rest open instantly.

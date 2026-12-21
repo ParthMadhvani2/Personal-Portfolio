@@ -35,7 +35,7 @@ const layers: Layer[] = [
     name: "Mobile app",
     detail:
       "One Expo codebase for iPhone and Android, with real-time sync and haptics. Accessibility hooks are read on mount, so Reduce Motion and Reduce Transparency actually change what renders.",
-    stack: ["Expo 55", "React Native 0.83", "MMKV", "expo-haptics", "EAS"],
+    stack: ["Expo 58", "React Native 0.88", "MMKV", "expo-haptics", "EAS"],
   },
   {
     id: "api",

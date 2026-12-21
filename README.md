@@ -12,7 +12,7 @@ mobile app, billing, and the marketing site it launches behind.
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
 | `/`                      | Hero, the product shelf, an interactive map of the layers I own, live components, stack, timeline |
 | `/work` · `/work/[slug]` | A build write-up per product, opening with a screenshot of the live site                          |
-| `/crafts`                | Fourteen interaction components with their real source, read from disk at build time              |
+| `/crafts`                | Eighteen interaction components with their real source, read from disk at build time              |
 | `/notes`                 | Numbered, tag-filtered observations from shipping                                                 |
 | `/colophon`              | Every design decision on the site, including the maths                                            |
 | `/tech-i-know`           | The stack, grouped by depth rather than breadth                                                   |
