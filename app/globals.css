@@ -319,13 +319,13 @@ body {
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 
 .line-mask > * {
   display: block;
-  transform: translateY(105%);
+  transform: translateY(125%);
   animation: line-rise 900ms var(--ease-out) forwards;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
