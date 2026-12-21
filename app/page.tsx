@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "../components/site/hero";
 import Products from "../components/site/products";
+import Signal from "../components/site/signal";
 import Surfaces from "../components/site/surfaces";
 import StackBand from "../components/site/stack-band";
 import CraftTeaser from "../components/site/craft-teaser";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   // it is not overridden here, because a template applied to the homepage would
   // duplicate the name.
   alternates: { canonical: "/" },
-  description: `${site.tagline} Design engineer shipping SaaS end to end, web and iOS: Embers, SnapCount and Hood Cleaning Report.`,
+  description: `${site.tagline} Design engineer shipping SaaS end to end, web and mobile: Embers, SnapCount and Hood Cleaning Report.`,
 };
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero />
       <div className="rule mx-auto max-w-content" />
       <Products />
+      <Signal />
       <div className="rule mx-auto max-w-content" />
       <Surfaces />
       <div className="rule mx-auto max-w-content" />

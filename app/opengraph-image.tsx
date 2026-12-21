@@ -12,7 +12,7 @@ export default async function Image() {
     title: "Parth Madhvani",
     subtitle:
       site.tagline +
-      ` ${spell(shippedCount)[0].toUpperCase()}${spell(shippedCount).slice(1)} products in production across web, iOS and SaaS.`,
+      ` ${spell(shippedCount)[0].toUpperCase()}${spell(shippedCount).slice(1)} products in production across web and mobile.`,
     tags: ["React 19", "Django", "Expo", "Cloudflare", "TypeScript"],
   });
 }

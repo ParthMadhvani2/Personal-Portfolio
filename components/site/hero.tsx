@@ -1,19 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { site } from "../../data/site";
-import { organicClicks, products } from "../../data/products";
+import { liveCount, shippedCount, spell } from "../../data/products";
 import { StatusPill } from "../craft/status-pill";
-import { AnimatedNumber } from "../craft/animated-number";
 import Shelf from "./shelf";
-
-const launched = products.filter((p) => p.launch).length;
-
-const signal: { value: number; suffix?: string; label: string }[] = [
-  { value: products.length, label: "products shipped" },
-  { value: launched, label: "launched on Product Hunt in 2026" },
-  { value: organicClicks, label: "organic search clicks in 90 days" },
-];
 
 export default function Hero() {
   return (
@@ -38,9 +28,9 @@ export default function Hero() {
             </span>
           </p>
 
-          <div className="rise mt-6 space-y-4" style={{ ["--i" as string]: 3 }}>
+          <div className="rise mt-6" style={{ ["--i" as string]: 3 }}>
             <p className="prose-body">
-              I&apos;m a design engineer at{" "}
+              Design engineer at{" "}
               <a
                 href={site.employer.url}
                 target="_blank"
@@ -49,27 +39,8 @@ export default function Hero() {
               >
                 {site.employer.name}
               </a>
-              . I take a product from the messy version someone describes out
-              loud to something in production: schema, API, interface, iOS app,
-              billing, and the marketing site it launches behind.
-            </p>
-            <p className="prose-body">
-              Most engineers stop at the API or the component. The interesting
-              work is downstream of that: the webhook that must not
-              double-charge, the PDF an inspector will read, the empty state
-              nobody designed. That&apos;s the part I want.
-            </p>
-            <p className="prose-body">
-              Four of them went out this year:{" "}
-              <a
-                href={site.social.productHunt}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-fg underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
-              >
-                Embers, SnapCount, OutboundQA and Hood Cleaning Report
-              </a>
-              , all launched on Product Hunt between June and July.
+              . I work across the schema, the API, the interface, the mobile
+              app, billing and the marketing site of the products below.
             </p>
           </div>
 
@@ -86,17 +57,11 @@ export default function Hero() {
               <CalendarDays size={15} strokeWidth={2.2} />
               Book a 30-min call
             </a>
-            <Link
-              href="/work"
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-[14px] font-medium text-muted transition-[transform,color,background-color] duration-fast ease-out hover:bg-surface-hover hover:text-fg active:scale-[0.97]"
-            >
-              See the work
-            </Link>
             <a
               href={site.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-10 items-center gap-1 px-1 text-[14px] text-dim transition-colors duration-fast ease-out hover:text-fg"
+              className="group inline-flex h-10 items-center gap-1 rounded-md border border-line bg-surface px-4 text-[14px] font-medium text-muted transition-[transform,color,background-color] duration-fast ease-out hover:bg-surface-hover hover:text-fg active:scale-[0.97]"
             >
               Résumé
               <ArrowUpRight
@@ -135,30 +100,12 @@ export default function Hero() {
       <div className="mt-14">
         <div className="mb-4 flex items-baseline justify-between gap-4">
           <p className="label">Shipped</p>
-          <p className="text-[12px] text-dim">five shipped · one slot open</p>
+          <p className="text-[12px] text-dim">
+            {spell(shippedCount)} shipped, {spell(liveCount)} live
+          </p>
         </div>
         <Shelf />
       </div>
-
-      {/* Signal row: three numbers the eye can land on before it reads a word. */}
-      <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
-        {signal.map((s, i) => (
-          <div
-            key={s.label}
-            className={`bg-surface px-4 py-5 sm:px-5 ${i === 2 ? "col-span-2 sm:col-span-1" : ""}`}
-          >
-            <dt className="label mb-2">{String(i + 1).padStart(2, "0")}</dt>
-            <dd>
-              <span className="figure block text-[30px] leading-none text-fg">
-                <AnimatedNumber value={s.value} suffix={s.suffix} countUp />
-              </span>
-              <span className="mt-0.5 block text-[13px] text-dim">
-                {s.label}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

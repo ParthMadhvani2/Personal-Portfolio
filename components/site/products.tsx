@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -6,10 +7,44 @@ import {
   shippedCount,
   liveCount,
   spell,
+  type Product,
 } from "../../data/products";
-import { SpotlightCard } from "../craft/spotlight-card";
 import { StatusPill } from "../craft/status-pill";
 import Section from "./section";
+
+type LeadProduct = Product & { panel: NonNullable<Product["panel"]> };
+
+const lead = products.filter((p): p is LeadProduct => Boolean(p.panel));
+const rest = products.filter((p) => !p.panel);
+
+function ProductLinks({ product: p }: { product: Product }) {
+  return (
+    <div className="mt-auto flex items-center gap-5 pt-3">
+      <Link
+        href={`/work/${p.slug}`}
+        aria-label={`Read the ${p.name} build`}
+        className="inline-flex min-h-[32px] items-center text-[13px] font-medium text-fg underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
+      >
+        Read the build
+      </Link>
+      {p.status === "live" ? (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${p.name}`}
+          className="group inline-flex min-h-[32px] items-center gap-1 text-[13px] text-dim transition-colors duration-fast ease-out hover:text-fg"
+        >
+          Visit
+          <ArrowUpRight
+            size={13}
+            className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
+          />
+        </a>
+      ) : null}
+    </div>
+  );
+}
 
 export default function Products() {
   return (
@@ -19,81 +54,51 @@ export default function Products() {
       title={`${spell(shippedCount)} products, ${spell(liveCount)} still live`}
       intro={
         <>
-          Not client work and not a tutorial repo. These are live products with
-          paying surfaces, and I own more than one layer of each. Every card
-          goes to a write-up of what was actually hard.
+          Products I work on, most of them at Lead Catalyst. Each one goes to a
+          write-up of what was actually hard.
         </>
       }
     >
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {products.map((p) => (
-          <SpotlightCard as="li" key={p.slug}>
-            <div className="flex h-full flex-col p-5">
-              <div className="mb-4 flex items-start justify-between gap-3">
-                <div>
-                  <p className="label mb-2">
-                    {p.kind}
-                    {p.launch ? ` · ${p.launch.date}` : ""}
-                  </p>
-                  <h3 className="title text-[19px] lower">{p.name}</h3>
-                </div>
-                <StatusPill
-                  tone={
-                    p.status === "live"
-                      ? "live"
-                      : p.status === "sunset"
-                        ? "neutral"
-                        : "accent"
-                  }
-                >
-                  {p.status}
-                </StatusPill>
-              </div>
+      <ul className="grid gap-x-5 gap-y-10 md:grid-cols-3">
+        {lead.map(({ panel, ...p }) => (
+          <li key={p.slug} className="flex flex-col">
+            <Link
+              href={`/work/${p.slug}`}
+              className="group block rounded-lg active:scale-[0.99] motion-safe:transition-transform motion-safe:duration-fast motion-safe:ease-out"
+            >
+              <span className="relative block aspect-[16/10] overflow-hidden rounded-lg border border-line bg-bg-subtle">
+                <Image
+                  src={panel.src}
+                  alt={panel.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 360px"
+                  className="object-cover"
+                />
+              </span>
+              <h3 className="title mt-4 text-[19px] lower underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out group-hover:decoration-accent">
+                {p.name}
+              </h3>
+            </Link>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
+              {p.summary}
+            </p>
+            <ProductLinks product={p} />
+          </li>
+        ))}
+      </ul>
 
-              <p className="text-[14px] leading-relaxed text-muted">
-                {p.summary}
-              </p>
-
-              {p.owned.length > 0 && (
-                <div className="mt-4">
-                  <p className="label mb-2">Surfaces I own</p>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {p.owned.map((o) => (
-                      <li
-                        key={o}
-                        className="rounded-sm border border-line bg-bg-subtle px-2 py-1 font-mono text-[11px] text-dim"
-                      >
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="mt-auto flex items-center gap-4 pt-6">
-                <Link
-                  href={`/work/${p.slug}`}
-                  className="text-[13px] font-medium text-fg underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
-                >
-                  Read the build
-                </Link>
-                {p.status !== "building" && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 text-[13px] text-dim transition-colors duration-fast ease-out hover:text-fg"
-                  >
-                    Visit
-                    <ArrowUpRight
-                      size={13}
-                      className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
-                    />
-                  </a>
-                )}
-              </div>
+      <ul className="mt-12 grid gap-x-10 border-t border-line sm:grid-cols-2">
+        {rest.map((p) => (
+          <li key={p.slug} className="flex flex-col py-6">
+            <div className="flex items-center gap-3">
+              <h3 className="title text-[16px] lower">{p.name}</h3>
+              {p.status !== "live" ? <StatusPill>{p.status}</StatusPill> : null}
             </div>
-          </SpotlightCard>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
+              {p.summary}
+            </p>
+            <ProductLinks product={p} />
+          </li>
         ))}
       </ul>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import data from "../../data/techstack.json";
+import { crafts } from "../../data/crafts";
+import { spell } from "../../data/products";
 import { site, SITE_URL } from "../../data/site";
 import { SpotlightCard } from "../../components/craft/spotlight-card";
 import { StatusPill } from "../../components/craft/status-pill";
@@ -17,7 +19,7 @@ const total = [...development, ...design].reduce(
 
 const title = "Stack: what's actually in production";
 const description =
-  "React 19, TanStack Start, Django 5 + DRF, Celery, OpenAI, Expo SDK 53, Cloudflare Workers, Dodo Payments. Grouped by depth, not breadth. Anything only tinkered with is left off.";
+  "React 19, TanStack Start, Django 5 + DRF, Celery, OpenAI, Expo 55, Cloudflare Workers, Dodo Payments. Grouped by depth, not breadth. Anything only tinkered with is left off.";
 
 export const metadata: Metadata = {
   title,
@@ -107,9 +109,9 @@ export default function StackPage() {
           className="text-fg underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
         >
           the component library
-        </Link>{" "}
-        , ten interaction components with their source and the reasoning behind
-        each timing decision.
+        </Link>
+        , {spell(crafts.length)} interaction components with their source and
+        the reasoning behind each timing decision.
       </p>
     </div>
   );

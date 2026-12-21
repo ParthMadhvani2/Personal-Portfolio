@@ -20,7 +20,7 @@ export const site = {
   // and the social presence say the same thing.
   tagline: "From messy problem to working product.",
   summary:
-    "I build SaaS end to end: backend, frontend, iOS, billing and the marketing site. Five shipped, four still live.",
+    "I build SaaS end to end: backend, frontend, mobile, billing and the marketing site.",
   location: "Surat / Bengaluru, India",
   timezone: "Asia/Kolkata",
   email: "madhvaniparth2@gmail.com",
@@ -59,6 +59,7 @@ export const keywords = [
   "TanStack Start",
   "Django DRF engineer",
   "Expo React Native engineer",
+  "Lead Catalyst",
   "Cloudflare Workers",
   "SaaS engineer India",
   "portfolio",

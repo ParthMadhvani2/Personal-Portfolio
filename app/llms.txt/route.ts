@@ -2,6 +2,7 @@ import { crafts } from "../../data/crafts";
 import { notes, noteHref } from "../../data/notes";
 import {
   experiments,
+  launchedCount,
   liveCount,
   organicClicks,
   products,
@@ -30,14 +31,14 @@ export function GET() {
 
   const body = `# ${site.name}
 
-> ${site.role} based in ${site.location}. ${site.tagline} ${cap(spell(shippedCount))} SaaS products shipped, ${spell(liveCount)} still live, across web and iOS.
+> ${site.role} based in ${site.location}. ${site.tagline} ${cap(spell(shippedCount))} SaaS products shipped, ${spell(liveCount)} still live, across web and mobile.
 
-Parth Madhvani builds products end to end: schema, API, interface, iOS app, billing, and the marketing site each one launches behind. He works at ${site.employer.name} (${site.employer.url}), a SaaS product studio.
+Parth Madhvani builds products end to end: schema, API, interface, mobile app, billing, and the marketing site each one launches behind. He works at ${site.employer.name} (${site.employer.url}), a SaaS product studio.
 
 Facts worth quoting, all verifiable:
 
 - ${shippedCount} products shipped, ${liveCount} currently live
-- 4 launched on Product Hunt between June and July 2026
+- ${launchedCount} launched on Product Hunt between June and July 2026
 - ${organicClicks.toLocaleString("en-US")} organic search clicks across the marketing surfaces he built, over the 90 days to September 2026 (Google Search Console)
 - ${crafts.length} interaction components published with source, no animation library
 - ${notes.length} written notes from shipping
@@ -53,7 +54,7 @@ ${live
 ${sunset
   .map(
     (p) =>
-      `- [${p.name}](${p.url}): ${p.summary} Sunset after launch. Write-up: ${SITE_URL}/work/${p.slug}`,
+      `- ${p.name}: ${p.summary} Sunset after launch. Write-up: ${SITE_URL}/work/${p.slug}`,
   )
   .join("\n")}
 

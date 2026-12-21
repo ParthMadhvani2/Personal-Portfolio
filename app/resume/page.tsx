@@ -9,7 +9,7 @@ import { StatusPill } from "../../components/craft/status-pill";
 
 const title = "Résumé";
 const shipped = spell(shippedCount);
-const description = `Résumé for ${site.name}, design engineer and product engineer. ${shipped[0].toUpperCase()}${shipped.slice(1)} SaaS products shipped across web and iOS.`;
+const description = `Résumé for ${site.name}, design engineer and product engineer. ${shipped[0].toUpperCase()}${shipped.slice(1)} SaaS products shipped across web and mobile.`;
 
 export const metadata: Metadata = {
   title,
@@ -82,8 +82,8 @@ export default function ResumePage() {
         <figure className="overflow-hidden rounded-lg border border-line bg-surface p-2 shadow-md">
           <Image
             src="/media/resume.png"
-            width={900}
-            height={1165}
+            width={1190}
+            height={1684}
             alt={`${site.name} résumé, one page`}
             className="h-auto w-full rounded-md"
             priority

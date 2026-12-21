@@ -28,7 +28,7 @@ Visitors mostly arrive on a phone or laptop from a social profile, often in a hu
 
 ## Capabilities and Constraints
 
-- Next.js 14 App Router, TypeScript, Tailwind, fully token-driven, light and dark themes.
+- Next.js 15 App Router, TypeScript, Tailwind, fully token-driven, light and dark themes.
 - No animation library; motion is CSS transitions plus one small in-house spring.
 - Canonical host is env-driven via `NEXT_PUBLIC_SITE_URL`; `parthmadhvani.com` is not yet connected.
 - Deployed on Vercel from `main`.

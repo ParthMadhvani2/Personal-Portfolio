@@ -6,9 +6,9 @@
       {
         "experienceTitle": "Full-Stack Engineer",
         "experienceDescription": [
-          "Building and shipping three live SaaS products end-to-end: Embers (LinkedIn engagement-to-lead pipeline), Hood Cleaning Report (NFPA 96 compliance for commercial kitchen contractors), and SnapCount (real-time multiplayer tally counter, iOS + web).",
-          "Backend: Django 5 + DRF + Celery + Redis + OpenAI; Express.js + SSE for real-time sync; PostgreSQL with soft-delete patterns, complex indexes, and idempotent webhook handlers.",
-          "Frontend: React 19 + TanStack Start (SSR) on Cloudflare Workers; Tailwind v4 with token-based design systems; Expo SDK 53 with TurboModules for the iOS app.",
+          "Building and shipping three live SaaS products end-to-end: Embers (finds and ranks buyers from public LinkedIn activity), Hood Cleaning Report (job photos into a branded report, certificate and sticker), and SnapCount (one live count on iPhone, Android and web).",
+          "Backend: Django 5 + DRF + Celery + Redis, with OpenAI and Anthropic for classification; Express.js + SSE for real-time sync; PostgreSQL with soft-delete patterns, complex indexes, and idempotent webhook handlers.",
+          "Frontend: React 19 + TanStack Start (SSR) on Cloudflare Workers; Tailwind v4 with token-based design systems; Expo 55 and React Native 0.83 for the iPhone and Android app.",
           "Infra + billing: Cloudflare R2 for object storage, Dodo Payments for multi-tier subscriptions, Fernet-encrypted token storage for third-party OAuth integrations (CompanyCam).",
           "Cross-functional: ship UI, API, billing, and marketing surfaces; involved in product and GTM decisions alongside the founder."
         ],
@@ -49,8 +49,7 @@
           "Developed LLM-powered modal experiences for automation engines.",
           "Reduced integration delivery time by 10x using AI-based tooling.",
           "Optimized APIs, reduced latency, and improved sync performance.",
-          "Contributed to the visual workflow builder enabling zero-code integrations.",
-          "Role impacted by a temporary company pause due to funding constraints."
+          "Contributed to the visual workflow builder enabling zero-code integrations."
         ],
         "experienceOrg": {
           "name": "Connektra.io",

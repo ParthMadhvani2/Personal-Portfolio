@@ -427,10 +427,11 @@ body {
   }
 }
 
+/* Doubled :root so this outranks the dark theme selectors too. */
 @media (prefers-contrast: more) {
-  :root {
-    --border: rgb(var(--border-strong));
-    --text-muted: rgb(var(--text));
+  :root:root {
+    --border: var(--border-strong);
+    --text-muted: var(--text);
   }
 }
 

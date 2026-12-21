@@ -135,7 +135,9 @@ const jsonLd = {
         description: p.summary,
         url: p.url,
         applicationCategory: "BusinessApplication",
-        operatingSystem: p.appStore ? "iOS 15.1 or later, Web" : "Web",
+        operatingSystem: [p.appStore && "iOS", p.playStore && "Android", "Web"]
+          .filter(Boolean)
+          .join(", "),
         ...(p.appStore
           ? {
               installUrl: p.appStore,
@@ -168,7 +170,7 @@ export default function RootLayout({
       <head>
         {/* Runs before first paint so a stored theme never flashes the wrong one. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Feed auto-discovery. Written by hand because Next 14's
+        {/* Feed auto-discovery. Written by hand because Next's
             alternates.types accepts the value and emits nothing. */}
         <link
           rel="alternate"

@@ -6,6 +6,8 @@ import type { Config } from "tailwindcss";
  * No raw hex is allowed in a component.
  */
 const config: Config = {
+  // Without this, hover styles stick after a tap on touch screens.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
