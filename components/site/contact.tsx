@@ -17,7 +17,7 @@ const elsewhere = [
 
 export default function Contact() {
   return (
-    <Section id="contact" label="Contact" title="what i'm looking for">
+    <Section id="contact" title="what i'm looking for">
       <RoleMap />
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="rounded-lg border border-line bg-surface p-6">
@@ -26,9 +26,9 @@ export default function Contact() {
           <p className="prose-body mt-5">
             A role where I own a product surface end to end rather than a lane
             of it. The kind of scope where the schema decision and the empty
-            state are the same person&apos;s problem. Design engineering,
-            product engineering, or founding engineer at a team small enough
-            that those titles mean the same thing.
+            state are the same person&apos;s problem. Product engineering,
+            design engineering, or founding engineer at a team small enough that
+            those titles mean the same thing.
           </p>
           <p className="prose-body mt-3">
             If that&apos;s the shape of what you&apos;re hiring for, the fastest

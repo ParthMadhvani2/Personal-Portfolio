@@ -100,7 +100,7 @@ export const notes: Note[] = [
   {
     n: 5,
     title: "Render PDFs as HTML, not coordinates",
-    body: "Report layouts change constantly and every change in a coordinate-pushing PDF library is arithmetic. Composing typed blocks and rendering through Playwright means the layout is CSS: reviewable in a browser, and the same code path as the on-screen preview.",
+    body: "Report layouts change constantly and every change in a coordinate-pushing PDF library is arithmetic. Composing typed blocks and rendering through WeasyPrint means the layout is CSS: reviewable in a browser, and the same code path as the on-screen preview.",
     tags: ["pdf", "backend"],
     from: "hood-cleaning-report",
     date: "2026-03",

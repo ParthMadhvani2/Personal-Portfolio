@@ -108,7 +108,7 @@ export default async function CaseStudy({ params }: Params) {
         <p className="mt-4 text-[19px] leading-snug text-muted">{p.summary}</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          {p.status !== "building" && (
+          {p.status === "live" && (
             <a
               href={p.url}
               target="_blank"
@@ -130,6 +130,20 @@ export default async function CaseStudy({ params }: Params) {
               className="group inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-[14px] font-medium text-fg transition-[transform,background-color] duration-fast ease-out hover:bg-surface-hover active:scale-[0.97]"
             >
               App Store
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
+              />
+            </a>
+          )}
+          {p.playStore && (
+            <a
+              href={p.playStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-[14px] font-medium text-fg transition-[transform,background-color] duration-fast ease-out hover:bg-surface-hover active:scale-[0.97]"
+            >
+              Google Play
               <ArrowUpRight
                 size={15}
                 className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"

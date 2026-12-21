@@ -6,16 +6,13 @@
     },
     {
       "category": "Databases & Data Layers",
-      "skills": [
-        "PostgreSQL, MongoDB, Redis, DynamoDB",
-        "ORMs (Prisma, Mongoose, Drizzle)"
-      ]
+      "skills": ["PostgreSQL, Redis", "ORMs (Django ORM, Prisma)"]
     },
     {
       "category": "Frontend Engineering",
       "skills": [
         "React 19, TanStack Start (SSR), TanStack Router, TanStack Query",
-        "Next.js 14 (app directory, server components)",
+        "Astro (marketing sites), Next.js 15 (this site)",
         "Tailwind CSS v4, shadcn-style primitives, Radix UI",
         "Zod, React Hook Form, CVA",
         "Framer Motion, Sonner, lucide-react",
@@ -30,24 +27,26 @@
         "PostgreSQL (Prisma + Django ORM)",
         "REST APIs, Server-Sent Events",
         "Apify integration (actor orchestration, normalization)",
-        "Resend (transactional email)"
+        "WeasyPrint (PDF reports)",
+        "Sequenzy (transactional email)"
       ]
     },
     {
       "category": "AI / LLM Integration",
       "skills": [
-        "OpenAI Chat Completions + structured outputs",
+        "OpenAI and Anthropic APIs, structured outputs",
         "ICP classification at scale",
         "Multi-class intent classification with weights",
         "Voice-matched generation (DM drafting)",
-        "Cost-conscious prompt design"
+        "Cost-conscious prompt design",
+        "MCP servers for product data"
       ]
     },
     {
       "category": "Mobile",
       "skills": [
-        "Expo SDK 53, React Native 0.79 (TurboModules, Hermes)",
-        "Expo Router v5 (typed routes)",
+        "Expo 55, React Native 0.83 (iPhone and Android)",
+        "Expo Router (typed routes)",
         "react-native-mmkv, react-native-sse, expo-haptics",
         "iOS accessibility hooks (Reduce Motion, Reduce Transparency)",
         "EAS Build + EAS Submit"
@@ -67,7 +66,6 @@
       "category": "Billing & Auth",
       "skills": [
         "Dodo Payments (webhook signature verification, plan hierarchy)",
-        "Stripe",
         "JWT cookies + refresh rotation",
         "Google OAuth (allauth)",
         "Better Auth (Node ecosystem)",
@@ -78,8 +76,8 @@
       "category": "Tools",
       "skills": [
         "Git, Figma",
-        "Playwright (PDF generation, browser automation)",
-        "Postman, Swagger",
+        "Playwright (browser automation)",
+        "Postman",
         "Biome, Prettier",
         "npm, pnpm, Bun"
       ]

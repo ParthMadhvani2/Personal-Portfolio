@@ -177,7 +177,7 @@ body {
   text-transform: lowercase;
 }
 
-/* Display: Inter, for H1s and section H2s. Semibold with tight tracking: a
+/* Display: Instrument Sans, for H1s and section H2s. Semibold with tight tracking: a
    sans heading at display size reads as engineered when the letters close up,
    and as a default when they do not. Section H2s step down to 550. */
 .display {
@@ -187,9 +187,8 @@ body {
     -apple-system,
     sans-serif;
   font-weight: 600;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.026em;
   line-height: 1.04;
-  font-feature-settings: "cv11", "ss03";
 }
 
 /* The editorial register: Literata italic, for pull quotes and asides, never
@@ -320,13 +319,13 @@ body {
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 
 .line-mask > * {
   display: block;
-  transform: translateY(105%);
+  transform: translateY(125%);
   animation: line-rise 900ms var(--ease-out) forwards;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
@@ -427,10 +426,11 @@ body {
   }
 }
 
+/* Doubled :root so this outranks the dark theme selectors too. */
 @media (prefers-contrast: more) {
-  :root {
-    --border: rgb(var(--border-strong));
-    --text-muted: rgb(var(--text));
+  :root:root {
+    --border: var(--border-strong);
+    --text-muted: var(--text);
   }
 }
 

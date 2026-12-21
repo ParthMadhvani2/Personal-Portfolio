@@ -13,7 +13,7 @@ export type Face = { weight: 400 | 600; data: ArrayBuffer };
 let fontCache: Promise<Face[]> | null = null;
 
 /**
- * Loads real Inter faces for the card, the face the site's headings use.
+ * Loads real Instrument Sans faces for the card, the face the site's headings use.
  * Without them ImageResponse cannot synthesise weight, and every title renders
  * at regular, which is the wrong impression for a card about interface craft. Both weights are loaded, or the whole card
  * ends up bold including its body copy.
@@ -29,7 +29,7 @@ export async function faces(): Promise<Face[]> {
           // An old user-agent makes the CSS API return TTF rather than WOFF2,
           // which is the only format ImageResponse accepts.
           const css = await fetch(
-            `https://fonts.googleapis.com/css2?family=Inter:wght@${weight}`,
+            `https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@${weight}`,
             { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 6.1)" } },
           ).then((r) => r.text());
           const url = css.match(/src:\s*url\((.+?)\)/)?.[1];
@@ -77,7 +77,7 @@ export async function ogImage({ eyebrow, title, subtitle, tags = [] }: Args) {
         justifyContent: "space-between",
         background: "#08080a",
         padding: "64px 72px",
-        fontFamily: hasFont ? "Inter" : "sans-serif",
+        fontFamily: hasFont ? "Instrument Sans" : "sans-serif",
         fontWeight: 400,
       }}
     >
@@ -173,7 +173,7 @@ export async function ogImage({ eyebrow, title, subtitle, tags = [] }: Args) {
       ...OG_SIZE,
       fonts: hasFont
         ? loaded.map((f) => ({
-            name: "Inter",
+            name: "Instrument Sans",
             data: f.data,
             weight: f.weight,
             style: "normal" as const,

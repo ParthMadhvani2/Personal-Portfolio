@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import Section from "./section";
 
@@ -20,7 +20,7 @@ const layers: Layer[] = [
     name: "Marketing site",
     detail:
       "The page the product launches behind. Programmatic landing pages per vertical, a sitemap generated from the routes, free standalone tools as the top of funnel, and copy written to be read rather than to hit a keyword.",
-    stack: ["Next.js", "TanStack Start", "next-intl", "Structured data"],
+    stack: ["Astro", "TanStack Start", "Structured data"],
     note: "Usually handed to a contractor. It is the first thing a buyer sees.",
   },
   {
@@ -31,11 +31,11 @@ const layers: Layer[] = [
     stack: ["React 19", "TanStack Start", "Tailwind v4", "Radix", "Zod"],
   },
   {
-    id: "ios",
-    name: "iOS app",
+    id: "mobile",
+    name: "Mobile app",
     detail:
-      "Expo on the new architecture (TurboModules and Hermes), with real-time sync and haptics. Accessibility hooks are read on mount, so Reduce Motion and Reduce Transparency actually change what renders.",
-    stack: ["Expo SDK 53", "React Native 0.79", "MMKV", "expo-haptics", "EAS"],
+      "One Expo codebase for iPhone and Android, with real-time sync and haptics. Accessibility hooks are read on mount, so Reduce Motion and Reduce Transparency actually change what renders.",
+    stack: ["Expo 55", "React Native 0.83", "MMKV", "expo-haptics", "EAS"],
   },
   {
     id: "api",
@@ -49,14 +49,14 @@ const layers: Layer[] = [
     name: "Background work",
     detail:
       "Scheduled scrapes, LLM classification over every new row, and email. Queued through Celery on Redis, with prompts costed per row because this runs continuously, not on a button press.",
-    stack: ["Celery", "Redis", "OpenAI", "Apify", "Resend"],
+    stack: ["Celery", "Redis", "OpenAI", "Apify", "Sequenzy"],
   },
   {
     id: "billing",
     name: "Billing and auth",
     detail:
       "Multi-tier subscriptions with signature-verified webhooks, JWT cookies with refresh rotation, Google OAuth, and Fernet-encrypted storage for third-party tokens.",
-    stack: ["Dodo Payments", "Stripe", "JWT", "Google OAuth", "Fernet"],
+    stack: ["Dodo Payments", "JWT", "Google OAuth", "Fernet"],
     note: "The layer where a quiet bug costs real money.",
   },
 ];
@@ -71,11 +71,26 @@ const layers: Layer[] = [
  */
 export default function Surfaces() {
   const [active, setActive] = useState(layers[0].id);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function onKeyDown(e: React.KeyboardEvent, i: number) {
+    const last = layers.length - 1;
+    const next = {
+      ArrowDown: i === last ? 0 : i + 1,
+      ArrowUp: i === 0 ? last : i - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    setActive(layers[next].id);
+    tabs.current[next]?.focus();
+  }
+
   const current = layers.find((l) => l.id === active) ?? layers[0];
 
   return (
     <Section
-      label="How I work"
       title="the whole surface, not one layer of it"
       intro={
         <>
@@ -88,19 +103,25 @@ export default function Surfaces() {
         <ul
           className="bg-surface p-2"
           role="tablist"
+          aria-label="Layers of a product"
           aria-orientation="vertical"
         >
           {layers.map((l, i) => {
             const selected = l.id === active;
             return (
-              <li key={l.id}>
+              <li key={l.id} role="presentation">
                 <button
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  id={`surface-tab-${l.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onKeyDown={(e) => onKeyDown(e, i)}
                   type="button"
                   role="tab"
                   aria-selected={selected}
                   aria-controls="surface-detail"
                   onClick={() => setActive(l.id)}
-                  onPointerEnter={() => setActive(l.id)}
                   className={cn(
                     "group relative flex w-full items-center gap-3 rounded-md px-3 py-3 text-left",
                     "transition-[background-color,transform] duration-fast ease-out",
@@ -108,15 +129,6 @@ export default function Surfaces() {
                     selected ? "bg-bg-subtle" : "hover:bg-bg-subtle/60",
                   )}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "font-mono text-[11px] transition-colors duration-fast ease-out",
-                      selected ? "text-accent" : "text-dim",
-                    )}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span
                     className={cn(
                       "text-[14px] font-medium transition-colors duration-fast ease-out",
@@ -145,6 +157,8 @@ export default function Surfaces() {
         <div
           id="surface-detail"
           role="tabpanel"
+          aria-labelledby={`surface-tab-${current.id}`}
+          tabIndex={0}
           className="relative min-h-[280px] bg-surface p-5 sm:p-6"
         >
           {layers.map((l) => (
@@ -164,7 +178,7 @@ export default function Surfaces() {
               </p>
 
               {l.note ? (
-                <p className="mt-4 border-l-2 border-accent/40 pl-3 text-[13px] italic leading-relaxed text-dim">
+                <p className="mt-4 text-[13px] leading-relaxed text-dim">
                   {l.note}
                 </p>
               ) : null}

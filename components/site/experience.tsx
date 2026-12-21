@@ -1,95 +1,63 @@
-import { ArrowUpRight } from "lucide-react";
-import data from "../../data/experience.json";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { roles } from "../../data/experience";
 import Section from "./section";
-
-type Role = {
-  experienceTitle: string;
-  experienceDescription: string[];
-  experienceOrg: { name: string; link: string; websiteDisplayName: string };
-  experienceStatus: { startAt: string; endAt: string };
-};
-
-const roles: Role[] = (data as { details: Role[] }[])[0].details;
 
 export default function Experience() {
   return (
     <Section
       id="experience"
-      label="Experience"
       title="where i've shipped"
       intro="Product studios, an early-stage startup and contract work. The through-line is scope: I keep ending up on the parts nobody else wants to own."
     >
-      <ol className="relative">
-        {/* The rail. A single absolutely-positioned hairline rather than a
-            border per row, so it stays continuous across gaps. */}
-        <span
-          aria-hidden
-          className="absolute bottom-6 left-[7px] top-3 w-px bg-line sm:left-[7px]"
-        />
-
-        {roles.map((r, i) => {
-          const current = r.experienceStatus.endAt.toLowerCase() === "present";
-          return (
-            <li
-              key={`${r.experienceOrg.name}-${i}`}
-              className="relative pb-10 pl-8 last:pb-0"
-            >
-              <span
-                aria-hidden
-                className={
-                  current
-                    ? "absolute left-0 top-2 grid h-[15px] w-[15px] place-items-center rounded-full border-2 border-live bg-bg"
-                    : "absolute left-[3px] top-[11px] h-[9px] w-[9px] rounded-full border border-line-strong bg-bg"
-                }
-              >
-                {current ? (
-                  <span className="h-[5px] w-[5px] rounded-full bg-live" />
-                ) : null}
-              </span>
-
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="title text-[17px]">{r.experienceTitle}</h3>
-                {r.experienceOrg.link !== "#" ? (
-                  <a
-                    href={r.experienceOrg.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-0.5 text-[14px] text-accent transition-opacity duration-fast ease-out hover:opacity-80"
-                  >
-                    {r.experienceOrg.name}
-                    <ArrowUpRight
-                      size={13}
-                      className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
-                    />
-                  </a>
-                ) : (
-                  <span className="text-[14px] text-muted">
-                    {r.experienceOrg.name}
-                  </span>
-                )}
-                <span className="mono ml-auto text-[11px] text-dim tnum">
-                  {r.experienceStatus.startAt} to {r.experienceStatus.endAt}
+      <div className="border-t border-line">
+        {roles.map((r, i) => (
+          // Native disclosure: works without JS, and find-in-page opens it.
+          <details
+            key={r.org}
+            open={i === 0}
+            className="group border-b border-line"
+          >
+            <summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <span className="grid min-w-0 flex-1 gap-x-6 gap-y-1 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-baseline">
+                <span className="text-[13px] text-dim tnum">
+                  {r.start} to {r.end}
                 </span>
-              </div>
+                <span className="flex flex-wrap items-baseline gap-x-2.5">
+                  <span className="title text-[17px] text-fg">{r.org}</span>
+                  <span className="text-[14px] text-muted">{r.title}</span>
+                </span>
+              </span>
+              <Plus
+                size={17}
+                aria-hidden
+                className="shrink-0 text-dim transition-transform duration-[180ms] ease-out group-open:rotate-45"
+              />
+            </summary>
 
-              <ul className="mt-3 space-y-2">
-                {r.experienceDescription.map((d, j) => (
+            <div className="pb-7 sm:pl-[204px] sm:pr-10">
+              <ul className="max-w-[68ch] list-disc space-y-2 pl-4 marker:text-line-strong">
+                {r.points.map((d) => (
                   <li
-                    key={j}
-                    className="relative pl-4 text-[14px] leading-relaxed text-muted"
+                    key={d}
+                    className="pl-1 text-[14px] leading-relaxed text-muted"
                   >
-                    <span
-                      aria-hidden
-                      className="absolute left-0 top-[0.62em] h-1 w-1 rounded-full bg-line-strong"
-                    />
                     {d}
                   </li>
                 ))}
               </ul>
-            </li>
-          );
-        })}
-      </ol>
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-[32px] items-center gap-1 text-[13px] text-dim transition-colors duration-fast ease-out hover:text-fg"
+              >
+                Visit {r.org}
+                <ArrowUpRight size={13} />
+              </a>
+            </div>
+          </details>
+        ))}
+      </div>
     </Section>
   );
 }

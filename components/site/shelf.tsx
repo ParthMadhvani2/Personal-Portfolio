@@ -105,12 +105,17 @@ export default function Shelf() {
 
                 <span
                   className={cn(
-                    "mt-2.5 block truncate text-[11px] text-dim transition-colors duration-fast ease-out",
+                    "mt-2.5 block truncate text-[12px] font-medium text-muted transition-colors duration-fast ease-out",
                     "group-hover:text-fg group-focus-visible:text-fg",
                   )}
                 >
                   {p.name}
                 </span>
+                {p.status === "live" ? (
+                  <span className="mt-0.5 hidden truncate text-[11px] text-dim sm:block">
+                    {new URL(p.url).hostname.replace(/^www\./, "")}
+                  </span>
+                ) : null}
               </Link>
             </Reveal>
           );

@@ -9,6 +9,8 @@ export type Product = {
   icon?: string;
   /** Screenshot of the live site, captured headless from the real URL. */
   shot?: string;
+  /** Crop of the product's interface, 16:10. Products with one lead the work list. */
+  panel?: { src: string; alt: string };
   /** Category shown as an eyebrow. */
   kind: string;
   year: string;
@@ -30,6 +32,8 @@ export type Product = {
   launch?: { date: string; slug: string };
   /** App Store listing, for products with a native app. */
   appStore?: string;
+  /** Google Play listing, for products with an Android app. */
+  playStore?: string;
   /**
    * Search-result description, 120-160 characters: what it is, for whom, and
    * what the write-up covers. Falls back to the summary.
@@ -43,17 +47,21 @@ export const products: Product[] = [
   {
     slug: "embers",
     shot: "/shots/embers.png",
+    panel: {
+      src: "/panels/embers.webp",
+      alt: "Embers list of qualified leads, each with a fit score and what the person did on LinkedIn",
+    },
     icon: "/brand/icons/embers.png",
     name: "Embers",
     summary:
-      "Turns LinkedIn engagement into a ranked queue of warm leads for founders and ghostwriters.",
+      "Finds the buyers who are ready to talk, from what they do on LinkedIn, and says why each one fits.",
     url: "https://useembers.com",
-    seo: "Embers turns LinkedIn engagement into a ranked queue of warm leads. How I built its scoring engine, ICP classifier, dashboard, billing and marketing site.",
+    seo: "Embers ranks buyers from public LinkedIn activity and says why each one fits. How the scoring, ICP matching, dashboard and billing were built.",
     status: "live",
     kind: "LinkedIn lead pipeline",
     year: "2026",
     problem:
-      "People who post on LinkedIn get engagement they can't act on. The likes and comments are the warmest signal they will ever get, and they sit in a notification list that decays in a day. Reading them by hand does not scale past a couple of posts a week.",
+      "Buyers show what they care about on LinkedIn every day: a comment on a competitor's post, a question about the problem you solve. Those signals are scattered across other people's posts and go stale quickly. Reading them by hand does not scale past a couple of posts a week.",
     owned: [
       "Scoring engine",
       "ICP classifier",
@@ -63,14 +71,14 @@ export const products: Product[] = [
     ],
     build: [
       {
-        title: "Hourly scrape, normalised",
+        title: "Four sources, one shape",
         detail:
-          "Apify actors run on a schedule and land raw engagement in Postgres through a normalisation layer, so a change in LinkedIn's shape is one adapter to fix rather than a migration.",
+          "Your posts, competitor posts, keywords and comments are dispatched every hour through Apify. Everything lands in Postgres through one normalisation layer, so a change in LinkedIn's shape is one adapter to fix rather than a migration.",
       },
       {
-        title: "Scoring across five dimensions",
+        title: "A score that explains itself",
         detail:
-          "A lead's rank comes from engagement recency, frequency, comment intent, title match and company size. Every row carries the reason it scored what it did. A number with no explanation is a number nobody trusts.",
+          "Engagement is scored on recency, frequency, depth and consistency, with ICP fit alongside. Every row carries the reason it scored what it did. A number with no explanation is a number nobody trusts.",
       },
       {
         title: "ICP matching across seven dimensions",
@@ -78,9 +86,14 @@ export const products: Product[] = [
           "OpenAI structured outputs classify each profile against the user's stated ICP. Prompts are built to be cheap per row, because this runs over every engager on every post.",
       },
       {
-        title: "Voice-matched DM drafts",
+        title: "Outreach the user approves",
         detail:
-          "Drafts are generated against samples of the user's own writing, so the message that goes out sounds like them and not like a template.",
+          "Drafts are written against samples of the user's own writing, and nothing goes out until the user approves the note or the template behind it.",
+      },
+      {
+        title: "Leads go where the team works",
+        detail:
+          "Qualified leads sync to HubSpot, Salesforce, Pipedrive, Attio and Slack, and an MCP server lets an assistant query the same data.",
       },
       {
         title: "Five-tier billing",
@@ -95,14 +108,16 @@ export const products: Product[] = [
       "Redis",
       "PostgreSQL",
       "OpenAI",
+      "Anthropic",
       "Apify",
+      "MCP server",
       "React 19",
       "TanStack Start",
       "Cloudflare Workers",
       "Dodo Payments",
     ],
     figures: [
-      { value: 2975, label: "organic search clicks, 90 days" },
+      { value: 787, label: "organic search clicks, 3 months" },
       { value: 7, label: "ICP dimensions" },
       { value: 5, label: "billing tiers" },
     ],
@@ -111,10 +126,14 @@ export const products: Product[] = [
   {
     slug: "hood-cleaning-report",
     shot: "/shots/hood-cleaning-report.png",
+    panel: {
+      src: "/panels/hood-cleaning-report.webp",
+      alt: "Pages of a Hood Cleaning Report PDF with before and after photos of a hood, ductwork and fan",
+    },
     icon: "/brand/icons/hoodcleaningreport.png",
     name: "Hood Cleaning Report",
     summary:
-      "NFPA 96 compliance reports for commercial kitchen exhaust contractors.",
+      "Turns job photos into a branded hood cleaning report, a Certificate of Service and a sticker.",
     url: "https://hoodcleaningreport.com",
     seo: "NFPA 96 compliance reports for kitchen exhaust cleaners. How I built the multi-tenant backend, CompanyCam integration, document vault and PDF pipeline.",
     status: "live",
@@ -148,7 +167,7 @@ export const products: Product[] = [
       {
         title: "Block-based PDF generation",
         detail:
-          "Reports are composed from typed blocks and rendered through Playwright, so the layout is real HTML and CSS rather than a coordinate-pushing PDF library.",
+          "Reports are composed from typed blocks and rendered through WeasyPrint, so the layout is real HTML and CSS rather than a coordinate-pushing PDF library. The Certificate of Service and the 3×5 sticker come out under the same job number.",
       },
       {
         title: "Multi-tenant from the first migration",
@@ -160,14 +179,16 @@ export const products: Product[] = [
       "Django 5",
       "DRF",
       "PostgreSQL",
-      "Playwright",
+      "Celery",
+      "WeasyPrint",
       "Cloudflare R2",
       "CompanyCam API",
-      "React",
+      "React 19",
+      "TanStack Start",
       "Tailwind v4",
     ],
     figures: [
-      { value: 64, label: "organic search clicks, 90 days" },
+      { value: 237, label: "organic search clicks, 3 months" },
       { value: 2, label: "compliance standards covered" },
     ],
     launch: { date: "July 2026", slug: "hoodcleaningreport" },
@@ -175,23 +196,30 @@ export const products: Product[] = [
   {
     slug: "snapcount",
     shot: "/shots/snapcount.png",
+    panel: {
+      src: "/panels/snapcount.webp",
+      alt: "SnapCount running on two phones beside the live total for all stores",
+    },
     icon: "/brand/icons/snapcount.png",
     name: "SnapCount",
-    summary: "Real-time multiplayer tally counter for iOS and the web.",
+    summary:
+      "One live count shared across the phones a team already has, on iPhone, Android and the web.",
     url: "https://snapcount.app",
     appStore: "https://apps.apple.com/app/snapcount-tally-counter/id6762636870",
-    seo: "SnapCount is a shared tally and people counter for iPhone and the web: up to 10 phones count one live total. How I built the iOS app and the sync layer.",
+    playStore:
+      "https://play.google.com/store/apps/details?id=app.snapcount.android",
+    seo: "SnapCount is a shared tally counter for iPhone, Android and the web: every phone counts toward one live total. How the app and sync layer were built.",
     status: "live",
-    kind: "iOS + web app",
+    kind: "Mobile + web app",
     year: "2026",
     problem:
       "Counting things with other people is a genuinely shared task (door counts, wine inventory, reps, scores), and every tally app on the store assumes one person and one device. The moment a second person helps, you are reconciling two numbers by shouting across a room.",
-    owned: ["iOS app", "Sync layer", "Web app", "Marketing site"],
+    owned: ["Mobile app", "Sync layer", "Web app", "Marketing site"],
     build: [
       {
-        title: "Expo SDK 53 on the new architecture",
+        title: "One Expo app for iPhone and Android",
         detail:
-          "TurboModules and Hermes, with iOS accessibility hooks wired from the start: the app reads Reduce Motion and Reduce Transparency rather than assuming everyone wants the animation.",
+          "Expo 55 and React Native 0.83 on the new architecture, with home screen widgets and accessibility hooks from the start: the app reads Reduce Motion and Reduce Transparency rather than assuming everyone wants the animation.",
       },
       {
         title: "Server-sent events for sync",
@@ -206,32 +234,33 @@ export const products: Product[] = [
       {
         title: "Data you can take with you",
         detail:
-          "Groups, goals, full activity history, and CSV and JSON export, with ready-made templates for events, wine inventory, sports and church. Billing is pay-once lifetime rather than a subscription, which is the right shape for a tool someone reaches for a few times a month.",
+          "Groups, goals, full activity history, and CSV and JSON export, with ready-made templates for events, wine inventory, sports and church. An API, webhooks and an MCP server cover the teams that want the counts somewhere else.",
       },
       {
         title: "Edge-rendered web app",
         detail:
-          "TanStack Start on Cloudflare Workers, so the web counter opens at the same speed anywhere the iOS app is used.",
+          "TanStack Start on Cloudflare Workers, so the web counter opens at the same speed anywhere the mobile app is used.",
       },
       {
         title: "Marketing site built for search",
         detail:
-          "Five languages, free standalone SEO tools as the top of funnel, programmatic landing pages per vertical, and a sitemap generated from the routes rather than maintained by hand.",
+          "Six languages, free standalone SEO tools as the top of funnel, programmatic landing pages per vertical, and a sitemap generated from the routes rather than maintained by hand.",
       },
     ],
     stack: [
-      "Expo SDK 53",
-      "React Native 0.79",
-      "TurboModules",
+      "Expo 55",
+      "React Native 0.83",
       "Express",
       "SSE",
+      "Prisma",
+      "PostgreSQL",
       "TanStack Start",
       "Cloudflare Workers",
     ],
     figures: [
-      { value: 2185, label: "organic search clicks, 90 days" },
-      { value: 5, label: "marketing languages" },
-      { value: 2, label: "platforms" },
+      { value: 4595, label: "organic search clicks, 3 months" },
+      { value: 6, label: "site languages" },
+      { value: 3, label: "platforms" },
     ],
     launch: { date: "June 2026", slug: "snapcount" },
   },
@@ -339,7 +368,7 @@ export const shippedCount = products.length;
 
 /**
  * Organic search clicks across the marketing surfaces, from Google Search
- * Console for the 90 days to September 2026. Worth stating because the SEO work
+ * Console for the three months to 19 December 2026. Worth stating because the SEO work
  * on those sites is mine, and traffic is the only claim on this page that a
  * reader could not otherwise verify by clicking through.
  */

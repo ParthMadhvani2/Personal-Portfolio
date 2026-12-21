@@ -3,8 +3,6 @@ import { Reveal } from "../craft/reveal";
 
 type Props = {
   id?: string;
-  /** Small monospace eyebrow. */
-  label?: string;
   title?: string;
   intro?: React.ReactNode;
   children: React.ReactNode;
@@ -14,7 +12,6 @@ type Props = {
 /** Consistent vertical rhythm and heading structure for every page section. */
 export default function Section({
   id,
-  label,
   title,
   intro,
   children,
@@ -24,14 +21,13 @@ export default function Section({
     <section
       id={id}
       className={cn(
-        "mx-auto max-w-content px-4 py-14 sm:px-6 sm:py-20",
+        "mx-auto max-w-content scroll-mt-8 px-4 py-14 sm:scroll-mt-4 sm:px-6 sm:py-20",
         className,
       )}
     >
-      {(label || title || intro) && (
+      {(title || intro) && (
         <Reveal as="div" className="mb-8">
           <header>
-            {label ? <p className="label mb-3">{label}</p> : null}
             {title ? (
               <h2 className="display display-section text-[clamp(1.625rem,3.4vw,2.5rem)] lower">
                 {title}

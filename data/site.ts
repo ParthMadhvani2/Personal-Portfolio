@@ -15,12 +15,12 @@ export const SITE_URL = (
 
 export const site = {
   name: "Parth Madhvani",
-  role: "Design engineer + product engineer",
+  role: "Product engineer",
   // The tagline is his own, carried over from the profile banner so the site
   // and the social presence say the same thing.
   tagline: "From messy problem to working product.",
   summary:
-    "I build SaaS end to end: backend, frontend, iOS, billing and the marketing site. Five shipped, four still live.",
+    "I take products from idea to launch: features, design, code, marketing and social.",
   location: "Surat / Bengaluru, India",
   timezone: "Asia/Kolkata",
   email: "madhvaniparth2@gmail.com",
@@ -44,21 +44,22 @@ export const site = {
   },
   availability: {
     open: true,
-    label: "Open to full-stack / design-engineer roles",
+    label: "Open to product / full-stack roles",
   },
 } as const;
 
 /** Terms worth ranking for. Concrete, not stuffed. */
 export const keywords = [
   "Parth Madhvani",
-  "design engineer",
   "product engineer",
+  "design engineer",
   "full-stack engineer",
   "founding engineer",
   "React 19 engineer",
   "TanStack Start",
   "Django DRF engineer",
   "Expo React Native engineer",
+  "Lead Catalyst",
   "Cloudflare Workers",
   "SaaS engineer India",
   "portfolio",

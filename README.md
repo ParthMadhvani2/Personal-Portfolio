@@ -4,25 +4,25 @@
 
 From messy problem to working product. I take a product from the version
 someone describes out loud to something in production: schema, API, interface,
-iOS app, billing, and the marketing site it launches behind.
+mobile app, billing, and the marketing site it launches behind.
 
 ## Routes
 
-| Route | What it is |
-| --- | --- |
-| `/` | Hero, the product shelf, an interactive map of the layers I own, live components, stack, timeline |
-| `/work` · `/work/[slug]` | A build write-up per product, opening with a screenshot of the live site |
-| `/crafts` | Fifteen interaction components with their real source, read from disk at build time |
-| `/notes` | Numbered, tag-filtered observations from shipping |
-| `/colophon` | Every design decision on the site, including the maths |
-| `/tech-i-know` | The stack, grouped by depth rather than breadth |
-| `/resume` | One page, with a PDF that downloads |
+| Route                    | What it is                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `/`                      | Hero, the product shelf, an interactive map of the layers I own, live components, stack, timeline |
+| `/work` · `/work/[slug]` | A build write-up per product, opening with a screenshot of the live site                          |
+| `/crafts`                | Fourteen interaction components with their real source, read from disk at build time              |
+| `/notes`                 | Numbered, tag-filtered observations from shipping                                                 |
+| `/colophon`              | Every design decision on the site, including the maths                                            |
+| `/tech-i-know`           | The stack, grouped by depth rather than breadth                                                   |
+| `/resume`                | One page, with a PDF that downloads                                                               |
 
 ## Products
 
-- **[Embers](https://useembers.com)** · LinkedIn engagement turned into ranked warm leads
-- **[Hood Cleaning Report](https://hoodcleaningreport.com)** · NFPA 96 compliance reports for kitchen exhaust contractors
-- **[SnapCount](https://snapcount.app)** · Real-time multiplayer tally counter, iOS and web
+- **[Embers](https://useembers.com)** · Finds buyers who are ready to talk, from public LinkedIn activity
+- **[Hood Cleaning Report](https://hoodcleaningreport.com)** · Job photos turned into a branded report, certificate and sticker
+- **[SnapCount](https://snapcount.app)** · One live count across a team's phones, on iPhone, Android and web
 - **[Diam Jewels](https://diam-jewels.leadcatalyst.in)** · Inventory and accounting for jewellers
 - **OutboundQA** · Cold email infrastructure QA. Shipped, launched, sunset.
 
@@ -40,10 +40,10 @@ the token contract, and how to adopt one.
 ## Design system
 
 Colours are raw `R G B` channels in CSS custom properties so Tailwind's alpha
-modifier resolves. Four type families, each with a job: Inter for headings,
+modifier resolves. Four type families, each with a job: Instrument Sans for headings,
 Geist for body and interface, Geist Mono for code, labels and metadata, and
-Literata for the signal figures and pull quotes. All self-hosted (Inter and
-Literata through next/font at build time), latin subset.
+Literata for the signal figures and pull quotes. All self-hosted (Instrument
+Sans and Literata through next/font at build time), latin subset.
 
 Every decision is written up at [/colophon](https://parthmadhvani2.vercel.app/colophon).
 
@@ -53,6 +53,8 @@ Every decision is written up at [/colophon](https://parthmadhvani2.vercel.app/co
 pnpm install
 pnpm dev
 ```
+
+`scripts/resume/build.sh` rebuilds the résumé PDF and preview.
 
 `pnpm build` · `pnpm lint` · `npx tsc --noEmit`
 
@@ -71,11 +73,11 @@ An empty array is a pass. It is noindexed and disallowed in robots.
 
 ## Machine-readable
 
-| Path | What it is |
-| --- | --- |
-| `/notes/rss.xml` | RSS 2.0 feed of the notes, generated from the same data the page renders from. Auto-discoverable from every page. |
-| `/llms.txt` | Site structure and quotable facts for language models, per the [llmstxt.org](https://llmstxt.org) convention. Generated, so it cannot go stale. |
-| `/sitemap.xml`, `/robots.txt` | Generated from the route and product data. |
+| Path                          | What it is                                                                                                                                      |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/notes/rss.xml`              | RSS 2.0 feed of the notes, generated from the same data the page renders from. Auto-discoverable from every page.                               |
+| `/llms.txt`                   | Site structure and quotable facts for language models, per the [llmstxt.org](https://llmstxt.org) convention. Generated, so it cannot go stale. |
+| `/sitemap.xml`, `/robots.txt` | Generated from the route and product data.                                                                                                      |
 
 ## Configuration
 
@@ -104,7 +106,7 @@ Downloadable from [/colophon](https://parthmadhvani2.vercel.app/colophon).
 
 ## Stack
 
-Next.js 14 (App Router) · TypeScript · Tailwind, fully token-driven, light and
+Next.js 15 (App Router) · TypeScript · Tailwind, fully token-driven, light and
 dark · zero animation dependencies · OG cards generated at build with `next/og`
 
 ## Contact

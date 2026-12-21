@@ -9,7 +9,7 @@ export default async function Image() {
   return ogImage({
     eyebrow: "Résumé",
     title: "Parth Madhvani",
-    subtitle: `Design engineer and product engineer. ${spell(shippedCount)[0].toUpperCase()}${spell(shippedCount).slice(1)} SaaS products shipped across web and iOS.`,
-    tags: ["Full-stack", "Design engineering", "iOS", "SaaS"],
+    subtitle: `Product engineer. ${spell(shippedCount)[0].toUpperCase()}${spell(shippedCount).slice(1)} SaaS products shipped across web and mobile.`,
+    tags: ["Product", "Full-stack", "Mobile", "SaaS"],
   });
 }
