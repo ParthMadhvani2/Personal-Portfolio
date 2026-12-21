@@ -21,7 +21,7 @@ export default function Section({
     <section
       id={id}
       className={cn(
-        "mx-auto max-w-content px-4 py-14 sm:px-6 sm:py-20",
+        "mx-auto max-w-content scroll-mt-8 px-4 py-14 sm:scroll-mt-4 sm:px-6 sm:py-20",
         className,
       )}
     >

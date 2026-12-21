@@ -10,6 +10,7 @@ import {
   type Product,
 } from "../../data/products";
 import { StatusPill } from "../craft/status-pill";
+import { cn } from "../../lib/cn";
 import Section from "./section";
 
 type LeadProduct = Product & { panel: NonNullable<Product["panel"]> };
@@ -58,30 +59,61 @@ export default function Products() {
         </>
       }
     >
-      <ul className="grid gap-x-5 gap-y-10 md:grid-cols-3">
-        {lead.map(({ panel, ...p }) => (
-          <li key={p.slug} className="flex flex-col">
+      {/* The first product gets the width; the next two share a row. */}
+      <ul className="grid gap-x-5 gap-y-10 md:grid-cols-2 md:gap-y-14">
+        {lead.map(({ panel, ...p }, i) => (
+          <li
+            key={p.slug}
+            className={cn(
+              "flex flex-col",
+              i === 0 &&
+                "md:col-span-2 md:grid md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-x-10",
+            )}
+          >
             <Link
               href={`/work/${p.slug}`}
-              className="group block rounded-lg active:scale-[0.99] motion-safe:transition-transform motion-safe:duration-fast motion-safe:ease-out"
+              aria-hidden
+              tabIndex={-1}
+              className="block rounded-lg active:scale-[0.99] motion-safe:transition-transform motion-safe:duration-fast motion-safe:ease-out"
             >
               <span className="relative block aspect-[16/10] overflow-hidden rounded-lg border border-line bg-bg-subtle">
                 <Image
                   src={panel.src}
                   alt={panel.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 360px"
+                  sizes={
+                    i === 0
+                      ? "(max-width: 768px) 100vw, 660px"
+                      : "(max-width: 768px) 100vw, 530px"
+                  }
                   className="object-cover"
                 />
               </span>
-              <h3 className="title mt-4 text-[19px] lower underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out group-hover:decoration-accent">
-                {p.name}
-              </h3>
             </Link>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
-              {p.summary}
-            </p>
-            <ProductLinks product={p} />
+            <div className="mt-4 flex flex-1 flex-col md:flex-none">
+              <h3
+                className={cn(
+                  "title lower",
+                  i === 0 ? "text-[19px] md:text-[28px]" : "text-[19px]",
+                )}
+              >
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
+                >
+                  {p.name}
+                </Link>
+              </h3>
+              <p
+                className={cn(
+                  "mt-1.5 text-[14px] leading-relaxed text-muted",
+                  i === 0 && "md:mt-3 md:text-[16px]",
+                )}
+              >
+                {p.summary}
+              </p>
+              <ProductLinks product={p} />
+            </div>
           </li>
         ))}
       </ul>

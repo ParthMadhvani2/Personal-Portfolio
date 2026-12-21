@@ -26,7 +26,7 @@ export default function SiteFooter() {
 
         <nav
           aria-label="Elsewhere"
-          className="flex flex-wrap items-start gap-x-5 gap-y-2"
+          className="flex flex-wrap items-start gap-x-5 gap-y-1"
         >
           {elsewhere.map((l) => (
             <a
@@ -34,7 +34,7 @@ export default function SiteFooter() {
               href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 text-[13px] text-muted transition-colors duration-fast ease-out hover:text-fg"
+              className="group inline-flex min-h-[32px] items-center gap-1 text-[13px] text-muted transition-colors duration-fast ease-out hover:text-fg"
             >
               {l.label}
               <ArrowUpRight
@@ -45,13 +45,13 @@ export default function SiteFooter() {
           ))}
           <Link
             href="/crafts"
-            className="text-[13px] text-muted transition-colors duration-fast ease-out hover:text-fg"
+            className="inline-flex min-h-[32px] items-center text-[13px] text-muted transition-colors duration-fast ease-out hover:text-fg"
           >
             Components
           </Link>
           <Link
             href="/colophon"
-            className="text-[13px] text-muted transition-colors duration-fast ease-out hover:text-fg"
+            className="inline-flex min-h-[32px] items-center text-[13px] text-muted transition-colors duration-fast ease-out hover:text-fg"
           >
             Colophon
           </Link>

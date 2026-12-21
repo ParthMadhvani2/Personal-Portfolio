@@ -70,14 +70,14 @@ export default function NotesList() {
                   </h2>
                   <p className="prose-body mt-2 text-[15px]">{note.body}</p>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
                     {note.tags.map((t) => (
                       <button
                         key={t}
                         type="button"
                         onClick={() => setTag(tag === t ? null : t)}
                         className={cn(
-                          "mono text-[11px] transition-colors duration-fast ease-out",
+                          "mono min-h-[28px] text-[11px] transition-colors duration-fast ease-out",
                           tag === t ? "text-accent" : "text-dim hover:text-fg",
                         )}
                       >
@@ -88,7 +88,7 @@ export default function NotesList() {
                     {product && note.from ? (
                       <Link
                         href={`/work/${note.from}`}
-                        className="text-[12px] text-muted underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
+                        className="inline-flex min-h-[28px] items-center text-[12px] text-muted underline decoration-line underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
                       >
                         from {product}
                       </Link>
@@ -130,7 +130,7 @@ function Chip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-md border px-2.5 py-1 font-mono text-[11px] lowercase",
+        "min-h-[32px] rounded-md border px-2.5 py-1 font-mono text-[11px] lowercase",
         "transition-[transform,background-color,color,border-color] duration-fast ease-out",
         "active:scale-[0.96]",
         active
