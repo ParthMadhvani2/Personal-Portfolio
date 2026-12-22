@@ -24,15 +24,18 @@ function Icon({ src, className }: { src?: string; className: string }) {
 }
 
 /**
- * Every screen of one product. Each opens the step of the write-up it shows.
+ * The first four screens of one product. Each opens the step of the write-up
+ * it shows, and the write-up has the rest.
  *
  * On a wide page the first is large and the others stack beside it, and that
  * stack sets the height. Below lg it is a row to swipe.
  */
 function Screens({ product: p }: { product: Product }) {
-  const steps = p.build.flatMap(({ title, screen }) =>
-    screen ? [{ title, src: screen.src }] : [],
-  );
+  const steps = p.build
+    .flatMap(({ title, screen }) =>
+      screen ? [{ title, src: screen.src }] : [],
+    )
+    .slice(0, 4);
   return (
     // The padding leaves room for the focus ring, which the scroll would clip.
     <SwipeRow className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-[minmax(0,3.6fr)_minmax(0,1fr)] lg:gap-4 lg:overflow-visible lg:px-0">
@@ -71,7 +74,7 @@ function Screens({ product: p }: { product: Product }) {
   );
 }
 
-/** The work page: every product, with every screen there is of it. */
+/** The work page: every product, with its screens. */
 export default function WorkList() {
   return (
     <>
