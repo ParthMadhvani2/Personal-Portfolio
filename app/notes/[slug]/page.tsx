@@ -145,6 +145,17 @@ export default async function NotePage({ params }: Params) {
         {note.body}
       </p>
 
+      {note.screen ? (
+        <Image
+          src={note.screen.src}
+          alt={note.screen.alt}
+          width={1600}
+          height={1000}
+          sizes="(max-width: 768px) 100vw, 680px"
+          className="mt-8 h-auto w-full max-w-prose rounded-lg"
+        />
+      ) : null}
+
       {product ? (
         <aside className="mt-12 max-w-prose rounded-lg border border-line bg-surface p-5">
           <div className="flex items-center gap-3">

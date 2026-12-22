@@ -20,6 +20,8 @@ export type Note = {
   tags: string[];
   /** Product slug this came out of, or null for general. */
   from: string | null;
+  /** The part of the product the note is about, 16:10. Only where one fits. */
+  screen?: { src: string; alt: string };
   date: string;
 };
 
@@ -30,6 +32,10 @@ export const notes: Note[] = [
     body: "Embers ranks leads across five dimensions, and the first version just showed the rank. Nobody used it. Every row now carries the reason it scored what it did (engaged twice in six days, title and company size match), and the same number suddenly became actionable.",
     tags: ["product", "ai"],
     from: "embers",
+    screen: {
+      src: "/screens/embers-score.webp",
+      alt: "An Embers score of 94, split into frequency, recency, depth, consistency and responsiveness",
+    },
     date: "2026-08",
   },
   {
@@ -54,6 +60,10 @@ export const notes: Note[] = [
     body: "SnapCount is a shared counter, so it is worthless if only one person is counting. Requiring an account to join meant the person handed the second device just did not. Guest links with no signup was the single change that made it a multiplayer product rather than a single-player one with a sync feature.",
     tags: ["product", "real-time"],
     from: "snapcount",
+    screen: {
+      src: "/screens/snapcount-join.webp",
+      alt: "A QR code and a share link for a live SnapCount count, with two devices joined",
+    },
     date: "2026-06",
   },
   {
@@ -62,6 +72,10 @@ export const notes: Note[] = [
     body: "Counts in SnapCount propagate server-to-client and almost never the other way. Server-sent events carry that shape natively and reconnect for free, where a socket layer would have meant writing and testing a reconnect path for a message flow that does not need one.",
     tags: ["real-time", "backend"],
     from: "snapcount",
+    screen: {
+      src: "/screens/snapcount-sync.webp",
+      alt: "Two phones showing the same SnapCount count, 28, one in the store and one at head office",
+    },
     date: "2026-05",
   },
   {
@@ -87,6 +101,10 @@ export const notes: Note[] = [
     body: "CompanyCam OAuth tokens grant access to someone else's account, so a database dump is not just your problem. Fernet encryption at rest means a leaked backup is inert, and the cost is one wrapper on read and write.",
     tags: ["security", "backend"],
     from: "hood-cleaning-report",
+    screen: {
+      src: "/screens/hood-cleaning-report-photos.webp",
+      alt: "Job photos in a sample Hood Cleaning Report: a hood before and after cleaning, and the ductwork",
+    },
     date: "2026-04",
   },
   {
@@ -95,6 +113,10 @@ export const notes: Note[] = [
     body: "Compliance reports go out as signed, expiring URLs, which is the obvious half. The half that actually gets asked about is who opened it and when. That is an inspector's question, months later, and the sharing mechanism alone cannot answer it.",
     tags: ["security", "product"],
     from: "hood-cleaning-report",
+    screen: {
+      src: "/screens/hood-cleaning-report-share.webp",
+      alt: "The page a customer opens from a Hood Cleaning Report share link",
+    },
     date: "2026-03",
   },
   {
@@ -103,6 +125,10 @@ export const notes: Note[] = [
     body: "Report layouts change constantly and every change in a coordinate-pushing PDF library is arithmetic. Composing typed blocks and rendering through WeasyPrint means the layout is CSS: reviewable in a browser, and the same code path as the on-screen preview.",
     tags: ["pdf", "backend"],
     from: "hood-cleaning-report",
+    screen: {
+      src: "/panels/hood-cleaning-report-pages.webp",
+      alt: "Two pages of a sample Hood Cleaning Report PDF: hood photos, and the list of areas serviced",
+    },
     date: "2026-03",
   },
   {
@@ -111,6 +137,10 @@ export const notes: Note[] = [
     body: "Embers classifies every engager on every post, so prompt length is not a style question; it is multiplied by the entire dataset, forever. Designing the prompt against cost per row from the start is much easier than discovering the bill later and having to re-tune it against a live scoring model.",
     tags: ["ai", "backend"],
     from: "embers",
+    screen: {
+      src: "/panels/embers-icp.webp",
+      alt: "Embers setup with a drafted ideal customer: target roles, company size, industries and buying signals",
+    },
     date: "2026-02",
   },
   {
