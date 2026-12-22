@@ -44,6 +44,20 @@ export type Product = {
     prefix?: string;
     label: string;
   }[];
+  /** Link to the product from its write-up, tagged. `url` stays the plain address. */
+  visit?: string;
+  /** Sign-up link, tagged, and what a new account gets. */
+  trial?: { url: string; note: string };
+  /** Measurements the product has published. Percentages, as published. */
+  evidence?: {
+    summary: string;
+    charts: {
+      title: string;
+      basis: string;
+      bars: { label: string; percent: number }[];
+    }[];
+    source: { label: string; url: string };
+  };
   /** Product Hunt launch: month, and the slug on his maker profile. */
   launch?: { date: string; slug: string };
   /** App Store listing, for products with a native app. */
@@ -59,10 +73,17 @@ export type Product = {
   epilogue?: string;
 };
 
+/**
+ * Links out of a write-up open without a referrer, so without these tags a
+ * visit from here is recorded as direct.
+ */
+const tagged = (url: string, content: string) =>
+  `${url}?utm_source=parth-portfolio&utm_medium=referral&utm_campaign=embers-write-up&utm_content=${content}`;
+
 export const products: Product[] = [
   {
     slug: "embers",
-    shot: "/shots/embers.png",
+    shot: "/shots/embers-home.png",
     panel: {
       src: "/panels/embers-icp.webp",
       alt: "Embers setup screen with a drafted ideal customer: target roles, company size, industries and buying signals",
@@ -74,6 +95,41 @@ export const products: Product[] = [
     summary:
       "Finds the buyers who are ready to talk, from what they do on LinkedIn, and says why each one fits.",
     url: "https://useembers.com",
+    visit: tagged("https://useembers.com/", "site"),
+    trial: {
+      url: tagged("https://app.useembers.com/register", "trial"),
+      note: "First 2,000 engagers free, no card to start.",
+    },
+    evidence: {
+      summary:
+        "Most people who engage with a post do not match the buyer profile, and most comments arrive on the first day. Embers measured both across its customer workspaces in December 2026, as anonymous totals.",
+      charts: [
+        {
+          title: "People who match the buyer profile",
+          basis: "173,616 people from posts, 32,099 from keywords",
+          bars: [
+            { label: "Engaged with a post", percent: 9.05 },
+            { label: "Found through a keyword", percent: 32.52 },
+          ],
+        },
+        {
+          title: "Comments that have arrived",
+          basis: "55,644 comments on 3,917 posts",
+          bars: [
+            { label: "Within 24 hours", percent: 65.9 },
+            { label: "Within 3 days", percent: 83.8 },
+            { label: "Within 7 days", percent: 92.4 },
+          ],
+        },
+      ],
+      source: {
+        label: "Read the full benchmark",
+        url: tagged(
+          "https://useembers.com/blog/linkedin-engagement-benchmark/",
+          "benchmark",
+        ),
+      },
+    },
     seo: "Embers ranks buyers from public LinkedIn activity and says why each one fits. How the scoring, ICP matching, dashboard and billing were built.",
     status: "live",
     kind: "LinkedIn lead pipeline",
@@ -117,8 +173,21 @@ export const products: Product[] = [
       },
       {
         title: "Outreach the user approves",
+        screen: {
+          src: "/screens/embers-outreach.webp",
+          alt: "Embers sending mode for a campaign: review before sending is the default, sending from templates is the other choice",
+        },
         detail:
           "An agent sends connection requests and messages from the user's own LinkedIn, warmest leads first, at a capped daily pace. Nothing goes out until the user approves the note or the template behind it, and anyone who replies leaves the campaign.",
+      },
+      {
+        title: "Comments that wait for a yes",
+        screen: {
+          src: "/screens/embers-comments.webp",
+          alt: "Embers comment settings: approve each comment is recommended, posting on its own is the other choice",
+        },
+        detail:
+          "A second agent finds new posts worth a comment and writes three for each, from the post, its author and the thread. The user approves, edits or skips. Posting on its own is a separate switch, and sensitive posts still wait. LinkedIn does not allow comments made through other tools, so a low daily number and a three-week warm-up lower that risk without removing it.",
       },
       {
         title: "Leads go where the team works",

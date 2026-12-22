@@ -9,6 +9,7 @@ import { site, SITE_URL } from "../../../data/site";
 import { BrowserFrame } from "../../../components/craft/browser-frame";
 import { StatusPill } from "../../../components/craft/status-pill";
 import { AnimatedNumber } from "../../../components/craft/animated-number";
+import Evidence from "../../../components/site/evidence";
 import OtherWork from "../../../components/site/other-work";
 import { cn } from "../../../lib/cn";
 
@@ -110,9 +111,23 @@ export default async function CaseStudy({ params }: Params) {
         <p className="mt-4 text-[19px] leading-snug text-muted">{p.summary}</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
+          {p.trial && (
+            <a
+              href={p.trial.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-10 items-center gap-2 rounded-md bg-fg px-4 text-[14px] font-semibold text-bg shadow-sm transition-[transform,opacity] duration-fast ease-out hover:opacity-90 active:scale-[0.97]"
+            >
+              Start free trial
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
+              />
+            </a>
+          )}
           {p.status === "live" && (
             <a
-              href={p.url}
+              href={p.visit ?? p.url}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-[14px] font-medium text-fg transition-[transform,background-color] duration-fast ease-out hover:bg-surface-hover active:scale-[0.97]"
@@ -151,6 +166,13 @@ export default async function CaseStudy({ params }: Params) {
                 className="transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
               />
             </a>
+          )}
+          {/* Its own line: under the buttons on a phone, under the whole row
+              where the launch link fits beside them. */}
+          {p.trial && (
+            <p className="w-full text-[13px] text-dim sm:order-last">
+              {p.trial.note}
+            </p>
           )}
           {p.launch && (
             <a
@@ -208,6 +230,8 @@ export default async function CaseStudy({ params }: Params) {
         <h2 className="label mb-4">The problem</h2>
         <p className="text-[17px] leading-relaxed text-muted">{p.problem}</p>
       </section>
+
+      {p.evidence ? <Evidence evidence={p.evidence} /> : null}
 
       {p.owned.length > 0 && (
         <section className="mt-12">
