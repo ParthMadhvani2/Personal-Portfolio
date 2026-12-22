@@ -48,8 +48,8 @@ export const products: Product[] = [
     slug: "embers",
     shot: "/shots/embers.png",
     panel: {
-      src: "/panels/embers.webp",
-      alt: "Embers list of qualified leads, each with a fit score and what the person did on LinkedIn",
+      src: "/panels/embers-icp.webp",
+      alt: "Embers setup screen with a drafted ideal customer: target roles, company size, industries and buying signals",
     },
     icon: "/brand/icons/embers.png",
     name: "Embers",
@@ -197,8 +197,8 @@ export const products: Product[] = [
     slug: "snapcount",
     shot: "/shots/snapcount.png",
     panel: {
-      src: "/panels/snapcount.webp",
-      alt: "SnapCount running on two phones beside the live total for all stores",
+      src: "/panels/snapcount-app.webp",
+      alt: "Two SnapCount app screens: South door at 179, and Riverside Hall with a combined total of 481 from four doors",
     },
     icon: "/brand/icons/snapcount.png",
     name: "SnapCount",
