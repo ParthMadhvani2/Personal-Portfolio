@@ -7,9 +7,10 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return ogImage({
     eyebrow: "Design notes",
-    title: "Colophon",
+    title: "colophon",
     subtitle:
-      "Every decision on this site written down: the superellipse, the easing curves, and what the mark is a graph of.",
+      "Every decision on this site written down: the superellipse, the easing curves, and what the mark is made of.",
+    ground: "tone-violet",
     tags: ["Type", "Motion", "Squircle", "A11y"],
   });
 }

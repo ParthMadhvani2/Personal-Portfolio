@@ -7,9 +7,10 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return ogImage({
     eyebrow: "Stack",
-    title: "What's actually running",
+    title: "what's actually running",
     subtitle:
       "Grouped by depth, not breadth. Anything only tinkered with is left off on purpose.",
+    ground: "tone-blue",
     tags: ["React 19", "Django 5", "Celery", "Expo", "Workers"],
   });
 }

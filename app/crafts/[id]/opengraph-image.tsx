@@ -1,5 +1,5 @@
 import { ogImage, OG_SIZE, OG_CONTENT_TYPE } from "../../../lib/og";
-import { crafts, craftById } from "../../../data/crafts";
+import { crafts, craftById, craftTone } from "../../../data/crafts";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
@@ -16,6 +16,7 @@ export default async function Image({ params }: { params: { id: string } }) {
     eyebrow: "Component",
     title: c?.name ?? "Crafts",
     subtitle: c?.caption ?? "",
+    ground: craftTone(params.id),
     tags: ["React", "MIT", "No animation library"],
   });
 }
