@@ -15,7 +15,7 @@ const elsewhere = [
 export default function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-line">
-      <div className="mx-auto grid max-w-content gap-8 px-4 py-10 sm:grid-cols-[1fr_auto] sm:px-6">
+      <div className="mx-auto grid max-w-content gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_auto]">
         <div>
           <p className="title text-[15px] lower">{site.name}</p>
           <p className="mt-1 text-[13px] text-dim">
