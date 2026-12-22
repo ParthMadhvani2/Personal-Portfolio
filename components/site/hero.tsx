@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { site } from "../../data/site";
 import { liveCount, shippedCount, spell } from "../../data/products";
 import { roles } from "../../data/experience";
 import { StatusPill } from "../craft/status-pill";
-import Shelf from "./shelf";
+import ProductScreens from "./product-screens";
 
 export default function Hero() {
   return (
@@ -111,13 +112,21 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* The shelf: what he has actually shipped, as the products' own icons. */}
       <div className="mt-14">
-        <p className="mb-4 text-[14px] text-muted">
-          {spell(shippedCount)[0].toUpperCase() + spell(shippedCount).slice(1)}{" "}
-          products shipped, {spell(liveCount)} live
-        </p>
-        <Shelf />
+        <div className="mb-3 flex items-center justify-between gap-4 text-[14px]">
+          <p className="text-muted">
+            {spell(shippedCount)[0].toUpperCase() +
+              spell(shippedCount).slice(1)}{" "}
+            products shipped, {spell(liveCount)} live
+          </p>
+          <Link
+            href="/work"
+            className="inline-flex min-h-[32px] shrink-0 items-center font-medium text-fg underline decoration-fg/30 underline-offset-4 transition-colors duration-fast ease-out hover:decoration-accent"
+          >
+            See all {spell(shippedCount)}
+          </Link>
+        </div>
+        <ProductScreens />
       </div>
     </section>
   );

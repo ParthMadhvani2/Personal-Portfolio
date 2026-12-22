@@ -113,10 +113,10 @@ export default function Colophon() {
             </figure>
           </div>
           <div>
-            <h3 className="title text-[17px]">A P set on the shelf</h3>
+            <h3 className="title text-[17px]">A P made of product tiles</h3>
             <p className="prose-body mt-2 text-[15px]">
               The mark is a P built from the same squircle tiles as the product
-              shelf on the home page. Every filled tile is something shipped.
+              icons on the home page. Every filled tile is something shipped.
               One slot is open, in blue, for the next one, and it sits where the
               bowl closes back to the stem: the last piece.
             </p>

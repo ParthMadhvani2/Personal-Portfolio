@@ -18,6 +18,8 @@ export type Product = {
     alt: string;
     tone: "tone-blue" | "tone-orange" | "tone-amber";
   };
+  /** Screen at the top of the home page, 16:10. Not the panel, which sits just below it. */
+  cover?: string;
   /** Category shown as an eyebrow. */
   kind: string;
   year: string;
@@ -65,6 +67,7 @@ export const products: Product[] = [
       tone: "tone-blue",
     },
     icon: "/brand/icons/embers.png",
+    cover: "/screens/embers-score.webp",
     name: "Embers",
     summary:
       "Finds the buyers who are ready to talk, from what they do on LinkedIn, and says why each one fits.",
@@ -161,6 +164,7 @@ export const products: Product[] = [
       tone: "tone-orange",
     },
     icon: "/brand/icons/hoodcleaningreport.png",
+    cover: "/screens/hood-cleaning-report-photos.webp",
     name: "Hood Cleaning Report",
     summary:
       "Turns job photos into a branded hood cleaning report, a Certificate of Service and a sticker.",
@@ -248,6 +252,7 @@ export const products: Product[] = [
       tone: "tone-amber",
     },
     icon: "/brand/icons/snapcount.png",
+    cover: "/screens/snapcount-sync.webp",
     name: "SnapCount",
     summary:
       "One live count shared across the phones a team already has, on iPhone, Android and the web.",
