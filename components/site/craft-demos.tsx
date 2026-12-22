@@ -20,7 +20,6 @@ import { SpotlightCard } from "../craft/spotlight-card";
 import { StatusPill } from "../craft/status-pill";
 import { BrowserFrame } from "../craft/browser-frame";
 import { CommandMenu } from "../craft/command-menu";
-import { Kbd } from "../craft/kbd";
 import { Reveal } from "../craft/reveal";
 import { Squircle } from "../craft/squircle";
 import { ThemeToggle } from "../craft/theme-toggle";
@@ -358,19 +357,24 @@ function SquircleDemo() {
 }
 
 function CommandDemo() {
+  const [picked, setPicked] = useState<string | null>(null);
   const items = ["Home", "Work", "Crafts", "Colophon", "Résumé"].map(
     (label) => ({
       id: label,
       group: "Pages",
       label,
-      onSelect: () => {},
+      onSelect: () => setPicked(label),
     }),
   );
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <CommandMenu items={items} />
-      <span className="flex items-center gap-1.5 text-[13px] text-dim">
-        or press <Kbd>mod</Kbd> <Kbd>K</Kbd>
+      {/* The site's own menu already answers the shortcut on this page. */}
+      <CommandMenu items={items} shortcut={false} />
+      <span
+        role="status"
+        className="flex items-center gap-1.5 text-[13px] text-dim"
+      >
+        {picked ? `You picked ${picked}` : "Open it, then type a letter"}
       </span>
     </div>
   );

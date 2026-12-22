@@ -84,7 +84,7 @@ export function HoldToConfirm({
       onKeyUp={cancel}
       aria-label={done ? "Confirmed" : "Press and hold to confirm"}
       className={cn(
-        "relative isolate select-none overflow-hidden rounded-md border px-3.5 py-2",
+        "relative isolate select-none overflow-hidden rounded-md border bg-surface px-3.5 py-2",
         "text-[13px] font-medium",
         "transition-[transform,border-color,color] duration-fast ease-out",
         "active:scale-[0.98] touch-none",

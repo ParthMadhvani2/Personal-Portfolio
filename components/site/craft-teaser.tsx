@@ -49,7 +49,7 @@ export default function CraftTeaser() {
               <CraftDemo id={id} />
             </div>
             <Link
-              href={`/crafts#${id}`}
+              href={`/crafts/${id}`}
               className="flex min-h-[44px] items-center px-5 text-[13px] text-dim underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out hover:text-fg hover:decoration-accent"
             >
               {name}

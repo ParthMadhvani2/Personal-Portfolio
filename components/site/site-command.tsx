@@ -76,7 +76,7 @@ export default function SiteCommand() {
         label: c.name,
         keywords: c.file,
         hint: "crafts",
-        onSelect: go(`/crafts#${c.id}`),
+        onSelect: go(`/crafts/${c.id}`),
       })),
 
       {
