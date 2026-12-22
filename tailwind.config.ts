@@ -67,7 +67,8 @@ const config: Config = {
         prose: "68ch",
       },
       screens: {
-        xs: "420px",
+        // The top bar needs about 450px to show the wordmark and four links.
+        xs: "480px",
       },
     },
   },

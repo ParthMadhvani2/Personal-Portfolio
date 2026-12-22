@@ -70,7 +70,7 @@ pnpm dev
 
 ## Responsive testing
 
-`scripts/responsive-audit.js` loads every page in an iframe at ten widths from
+`scripts/responsive-audit.js` loads every page in an iframe at twelve widths from
 320 to 1920 and reports horizontal overflow, which is the failure that actually
 breaks a layout.
 

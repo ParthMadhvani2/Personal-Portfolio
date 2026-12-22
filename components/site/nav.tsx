@@ -12,7 +12,7 @@ import { site } from "../../data/site";
 // a changed mark is a new URL and no browser can serve a stale copy.
 import markSmall from "../../public/media/mark-small.svg";
 
-/** tier 0 always shows, 1 hides under 420px, 2 hides under 768px. */
+/** tier 0 always shows, 1 hides under 480px, 2 hides under 768px. */
 const links: { href: string; label: string; tier?: 1 | 2 }[] = [
   { href: "/work", label: "work" },
   { href: "/crafts", label: "crafts" },
