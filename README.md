@@ -60,16 +60,16 @@ pnpm dev
 
 ## Responsive testing
 
-`public/_resp.html` loads every page in an iframe at ten widths from 320 to
-1920 and reports horizontal overflow, which is the failure that actually breaks
-a layout.
+`scripts/responsive-audit.js` loads every page in an iframe at ten widths from
+320 to 1920 and reports horizontal overflow, which is the failure that actually
+breaks a layout.
 
-```
-open http://localhost:3000/_resp.html
-> await runAudit()
+```bash
+pbcopy < scripts/responsive-audit.js
 ```
 
-An empty array is a pass. It is noindexed and disallowed in robots.
+Paste it into the browser console on http://localhost:3000, then run
+`await runAudit()`. An empty array is a pass.
 
 ## Machine-readable
 

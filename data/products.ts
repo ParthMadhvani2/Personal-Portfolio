@@ -9,6 +9,8 @@ export type Product = {
   icon?: string;
   /** Screenshot of the live site, captured headless from the real URL. */
   shot?: string;
+  /** Its height at 1600 wide, when that is not 1000. */
+  shotHeight?: number;
   /**
    * Picture of the product's interface, 16:10, and the colour of the band it
    * sits on. Products with one lead the work list.
@@ -348,7 +350,8 @@ export const products: Product[] = [
   },
   {
     slug: "outboundqa",
-    shot: "/shots/outboundqa.png",
+    shot: "/shots/outboundqa-home.png",
+    shotHeight: 700,
     icon: "/brand/icons/outboundqa.svg",
     name: "OutboundQA",
     summary:

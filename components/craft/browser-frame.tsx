@@ -23,7 +23,7 @@ type Props = {
  * URL does the useful half of the job, which is telling the reader this is a
  * live page they can go and check.
  *
- * The aspect ratio is fixed and the intrinsic size is declared, so the box is
+ * The box takes its shape from the declared width and height, so it is
  * reserved before the image arrives and nothing below it jumps. A screenshot
  * that shifts the page while loading undoes the point of showing it.
  */
@@ -52,7 +52,10 @@ export function BrowserFrame({
         <span className="mono truncate text-[11px] text-dim">{url}</span>
       </div>
 
-      <div className="relative aspect-[16/10] w-full">
+      <div
+        className="relative w-full"
+        style={{ aspectRatio: `${width} / ${height}` }}
+      >
         <Image
           src={src}
           alt={alt}
