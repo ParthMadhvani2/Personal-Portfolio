@@ -14,9 +14,9 @@ const wall = [
   "undo-chip",
   "shared-count",
   "segmented-control",
-  "tooltip",
-  "squircle",
   "theme-toggle",
+  "squircle",
+  "tooltip",
   "hold-to-confirm",
   "animated-number",
 ];

@@ -79,6 +79,15 @@ export const crafts: CraftMeta[] = [
     file: "squircle.tsx",
   },
   {
+    id: "review-queue",
+    name: "ReviewQueue",
+    caption: "Approve, edit or skip, then change your mind",
+    principle:
+      "Your place in the queue is the number of decisions you have made. Undo takes the last one off, and the card comes back the way it left, with your edit still in it. Nothing is sent until the end, so undo never comes too late.",
+    file: "review-queue.tsx",
+    wide: true,
+  },
+  {
     id: "tooltip",
     name: "Tooltip",
     caption: "The first waits, the rest are instant",
@@ -104,20 +113,20 @@ export const crafts: CraftMeta[] = [
     fill: true,
   },
   {
-    id: "sheet",
-    name: "Sheet",
-    caption: "Flick it away, or grab it back",
-    principle:
-      "1:1 tracking, momentum projected forward on release, the finger's velocity handed to the spring, rubber-banding at the top, interruptible at any frame.",
-    file: "sheet.tsx",
-  },
-  {
     id: "hold-to-confirm",
     name: "HoldToConfirm",
     caption: "Slow to delete, quick to cancel",
     principle:
       "Slow going in, snappy coming back: deliberate where the user is deciding, immediate where the system is responding. The fill is a clip-path, so it never reflows.",
     file: "hold-to-confirm.tsx",
+  },
+  {
+    id: "sheet",
+    name: "Sheet",
+    caption: "Flick it away, or grab it back",
+    principle:
+      "1:1 tracking, momentum projected forward on release, the finger's velocity handed to the spring, rubber-banding at the top, interruptible at any frame.",
+    file: "sheet.tsx",
   },
   {
     id: "spotlight-card",
