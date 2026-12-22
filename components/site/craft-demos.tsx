@@ -10,6 +10,7 @@ import { AnimatedNumber } from "../craft/animated-number";
 import { CountField } from "../craft/count-field";
 import { MiddleTruncate } from "../craft/middle-truncate";
 import { ReasonButton } from "../craft/reason-button";
+import { ReviewQueue, type Draft } from "../craft/review-queue";
 import { UndoChip } from "../craft/undo-chip";
 import { CopyButton } from "../craft/copy-button";
 import { HoldToConfirm } from "../craft/hold-to-confirm";
@@ -78,6 +79,51 @@ function UndoDemo() {
     </div>
   );
 }
+
+/** Made-up people. Two of the replies are weak on purpose. */
+const DRAFTS: Draft[] = [
+  {
+    id: "bakery",
+    author: "Maya Iyer",
+    role: "Runs a bakery",
+    post: "We stopped taking orders in chat messages in March. Missed orders went from nine a week to one.",
+    reply:
+      "What happens with the one that still slips through? That sounds like the interesting part.",
+  },
+  {
+    id: "support",
+    author: "Tom Adeyemi",
+    role: "Leads a support team",
+    post: "Our longest ticket ran to 212 replies. The fix was one sentence in the docs.",
+    reply: "Amazing insights! Thanks for sharing.",
+  },
+  {
+    id: "warehouse",
+    author: "Lena Fischer",
+    role: "Manages a warehouse",
+    post: "We painted lines on the floor to show where pallets go. Nobody reads the signs. Everybody follows the lines.",
+    reply: "Did you take the signs down after that, or are they still up?",
+  },
+  {
+    id: "clinic",
+    author: "Ravi Menon",
+    role: "Owns a clinic",
+    post: "Half of our no-shows had booked more than three weeks ahead.",
+    reply:
+      "Did a reminder the day before fix it, or did you stop taking bookings that far out?",
+  },
+  {
+    id: "venue",
+    author: "Sofia Duarte",
+    role: "Books shows for a small venue",
+    post: "Doors at 7, show at 8, and 400 people arrive at 7:55. Every single time.",
+    reply: "So true! Great post.",
+  },
+];
+
+const ReviewDemo = () => (
+  <ReviewQueue items={DRAFTS} finishLabel="Start again" />
+);
 
 const PRICE_STEPS = [
   { from: 5, each: 25 },
@@ -422,6 +468,7 @@ function StatusDemo() {
 
 const registry: Record<string, React.ComponentType> = {
   "shared-count": SharedCount,
+  "review-queue": ReviewDemo,
   "copy-button": CopyDemo,
   tooltip: TooltipDemo,
   "segmented-control": SegmentedDemo,

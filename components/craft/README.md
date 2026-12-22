@@ -1,6 +1,6 @@
 # craft
 
-Nineteen interaction components, plus the two primitives they build on.
+Twenty interaction components, plus the two primitives they build on.
 Kept portable on purpose.
 
 Live demos with source: [parthmadhvani2.vercel.app/crafts](https://parthmadhvani2.vercel.app/crafts)
@@ -54,6 +54,7 @@ silently paints nothing.
 | `MiddleTruncate`   | Cuts the middle, not the end      | CSS only. Server-safe. Never starts an ending mid-word.                 |
 | `ReasonButton`     | Button that explains a refusal    | `aria-disabled`, so it stays focusable.                                 |
 | `Reveal`           | Scroll-triggered entrance         | Needs `useInView`. Ships visible; hides only once it can animate.       |
+| `ReviewQueue`      | Approve, edit or skip drafts      | Needs `Kbd`. One key each, undo on `Z`, nothing sent until the end.     |
 | `SegmentedControl` | Tab switcher                      | Clip-path colour transition.                                            |
 | `SharedCount`      | Two phones on one count           | Needs `AnimatedNumber`. Sends taps, never totals, so none are lost.     |
 | `Sheet`            | Draggable bottom sheet            | Needs `useSpring`. Momentum projection, rubber-banding.                 |
