@@ -9,8 +9,15 @@ export type Product = {
   icon?: string;
   /** Screenshot of the live site, captured headless from the real URL. */
   shot?: string;
-  /** Crop of the product's interface, 16:10. Products with one lead the work list. */
-  panel?: { src: string; alt: string };
+  /**
+   * Picture of the product's interface, 16:10, and the colour of the band it
+   * sits on. Products with one lead the work list.
+   */
+  panel?: {
+    src: string;
+    alt: string;
+    tone: "tone-blue" | "tone-orange" | "tone-amber";
+  };
   /** Category shown as an eyebrow. */
   kind: string;
   year: string;
@@ -50,6 +57,7 @@ export const products: Product[] = [
     panel: {
       src: "/panels/embers-icp.webp",
       alt: "Embers setup screen with a drafted ideal customer: target roles, company size, industries and buying signals",
+      tone: "tone-blue",
     },
     icon: "/brand/icons/embers.png",
     name: "Embers",
@@ -127,8 +135,9 @@ export const products: Product[] = [
     slug: "hood-cleaning-report",
     shot: "/shots/hood-cleaning-report.png",
     panel: {
-      src: "/panels/hood-cleaning-report.webp",
-      alt: "Pages of a Hood Cleaning Report PDF with before and after photos of a hood, ductwork and fan",
+      src: "/panels/hood-cleaning-report-pages.webp",
+      alt: "Two pages of a Hood Cleaning Report PDF: before and after photos of a kitchen hood, and the list of areas serviced",
+      tone: "tone-orange",
     },
     icon: "/brand/icons/hoodcleaningreport.png",
     name: "Hood Cleaning Report",
@@ -199,6 +208,7 @@ export const products: Product[] = [
     panel: {
       src: "/panels/snapcount-app.webp",
       alt: "Two SnapCount app screens: South door at 179, and Riverside Hall with a combined total of 481 from four doors",
+      tone: "tone-amber",
     },
     icon: "/brand/icons/snapcount.png",
     name: "SnapCount",
