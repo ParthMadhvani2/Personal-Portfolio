@@ -13,11 +13,22 @@ export type CraftMeta = {
   file: string;
   /** The demo stretches to the width of its tile instead of sitting centred. */
   fill?: boolean;
+  /** Takes a whole row of the gallery, and gets a wider stage. */
+  wide?: boolean;
   /** Anything a copy needs beyond its files. */
   setup?: string;
 };
 
 export const crafts: CraftMeta[] = [
+  {
+    id: "shared-count",
+    name: "SharedCount",
+    caption: "Two phones, one count, no lost taps",
+    principle:
+      "A phone sends its taps, never its total. Send totals and the last phone to reconnect wipes out what the other one counted. Send taps and they add up, however late they arrive.",
+    file: "shared-count.tsx",
+    wide: true,
+  },
   {
     id: "segmented-control",
     name: "SegmentedControl",

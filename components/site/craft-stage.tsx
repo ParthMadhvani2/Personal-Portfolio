@@ -19,7 +19,11 @@ export default function CraftStage({
       )}
     >
       <div
-        className={cn("min-w-0 max-w-full", craft.fill && "w-full max-w-sm")}
+        className={cn(
+          "min-w-0 max-w-full",
+          craft.fill && "w-full max-w-sm",
+          craft.wide && "w-full max-w-lg",
+        )}
       >
         <CraftDemo id={craft.id} />
       </div>

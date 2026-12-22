@@ -48,6 +48,7 @@ export default function CraftsPage() {
             className={cn(
               "flex min-h-[300px] scroll-mt-20 flex-col overflow-hidden rounded-lg",
               craftTone(c.id),
+              c.wide && "sm:col-span-2 lg:col-span-3",
             )}
           >
             <CraftStage craft={c} className="flex-1" />

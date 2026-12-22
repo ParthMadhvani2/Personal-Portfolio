@@ -1,6 +1,6 @@
 # craft
 
-Eighteen interaction components, plus the two primitives they build on.
+Nineteen interaction components, plus the two primitives they build on.
 Kept portable on purpose.
 
 Live demos with source: [parthmadhvani2.vercel.app/crafts](https://parthmadhvani2.vercel.app/crafts)
@@ -55,6 +55,7 @@ silently paints nothing.
 | `ReasonButton`     | Button that explains a refusal    | `aria-disabled`, so it stays focusable.                                 |
 | `Reveal`           | Scroll-triggered entrance         | Needs `useInView`. Ships visible; hides only once it can animate.       |
 | `SegmentedControl` | Tab switcher                      | Clip-path colour transition.                                            |
+| `SharedCount`      | Two phones on one count           | Needs `AnimatedNumber`. Sends taps, never totals, so none are lost.     |
 | `Sheet`            | Draggable bottom sheet            | Needs `useSpring`. Momentum projection, rubber-banding.                 |
 | `SpotlightCard`    | Pointer-tracking glow             | Needs `useSpring`. Independent X and Y springs.                         |
 | `Squircle`         | Superellipse clip                 | Derived from the equation, emits a CSS `polygon()`.                     |

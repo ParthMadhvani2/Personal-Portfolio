@@ -12,7 +12,7 @@ import Section from "./section";
  */
 const wall = [
   "undo-chip",
-  "spotlight-card",
+  "shared-count",
   "segmented-control",
   "tooltip",
   "squircle",
@@ -20,7 +20,7 @@ const wall = [
   "hold-to-confirm",
   "animated-number",
 ];
-const TALL = "spotlight-card";
+const TALL = "shared-count";
 
 export default function CraftTeaser() {
   const tiles = wall

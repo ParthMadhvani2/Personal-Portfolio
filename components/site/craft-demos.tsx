@@ -15,6 +15,7 @@ import { CopyButton } from "../craft/copy-button";
 import { HoldToConfirm } from "../craft/hold-to-confirm";
 import { Marquee } from "../craft/marquee";
 import { SegmentedControl } from "../craft/segmented-control";
+import { SharedCount } from "../craft/shared-count";
 import { Sheet } from "../craft/sheet";
 import { SpotlightCard } from "../craft/spotlight-card";
 import { StatusPill } from "../craft/status-pill";
@@ -420,6 +421,7 @@ function StatusDemo() {
 /* ------------------------------------------------------------------------- */
 
 const registry: Record<string, React.ComponentType> = {
+  "shared-count": SharedCount,
   "copy-button": CopyDemo,
   tooltip: TooltipDemo,
   "segmented-control": SegmentedDemo,
