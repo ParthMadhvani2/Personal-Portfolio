@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -8,6 +9,7 @@ import { site, SITE_URL } from "../../../data/site";
 import { BrowserFrame } from "../../../components/craft/browser-frame";
 import { StatusPill } from "../../../components/craft/status-pill";
 import { AnimatedNumber } from "../../../components/craft/animated-number";
+import { cn } from "../../../lib/cn";
 
 // Next 15 passes route params as a promise.
 type Params = { params: Promise<{ slug: string }> };
@@ -226,20 +228,44 @@ export default async function CaseStudy({ params }: Params) {
         <section className="mt-14">
           <h2 className="label mb-6">How it works</h2>
           <ol className="divide-y divide-line border-y border-line">
-            {p.build.map((b, i) => (
-              <li
-                key={b.title}
-                className="grid gap-2 py-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8"
-              >
-                <span className="mono pt-1 text-[11px] text-dim tnum">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="title text-[17px]">{b.title}</h3>
-                  <p className="prose-body mt-2 text-[15px]">{b.detail}</p>
-                </div>
-              </li>
-            ))}
+            {p.build.map((b, i) => {
+              // Pictures alternate sides, counting only the steps that have one.
+              const flip =
+                p.build.slice(0, i).filter((s) => s.screen).length % 2 === 1;
+              return (
+                <li
+                  key={b.title}
+                  className={cn(
+                    "grid gap-6 py-6",
+                    b.screen &&
+                      "md:grid-cols-2 md:items-center md:gap-12 md:py-10",
+                  )}
+                >
+                  <div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8">
+                    <span className="mono pt-1 text-[11px] text-dim tnum">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="title text-[17px]">{b.title}</h3>
+                      <p className="prose-body mt-2 text-[15px]">{b.detail}</p>
+                    </div>
+                  </div>
+                  {b.screen ? (
+                    <Image
+                      src={b.screen.src}
+                      alt={b.screen.alt}
+                      width={1600}
+                      height={1000}
+                      sizes="(max-width: 768px) 100vw, 520px"
+                      className={cn(
+                        "h-auto w-full rounded-lg",
+                        flip && "md:order-first",
+                      )}
+                    />
+                  ) : null}
+                </li>
+              );
+            })}
           </ol>
         </section>
       )}

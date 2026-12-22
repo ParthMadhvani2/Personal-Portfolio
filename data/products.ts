@@ -26,7 +26,12 @@ export type Product = {
   /** Owned surfaces: the reason this reads as product work, not ticket work. */
   owned: string[];
   /** Specific engineering decisions. Nouns and constraints, not claims. */
-  build: { title: string; detail: string }[];
+  build: {
+    title: string;
+    detail: string;
+    /** The part of the product this step describes, 16:10. */
+    screen?: { src: string; alt: string };
+  }[];
   stack: string[];
   /** Small figures the eye can land on. Counts, not invented percentages. */
   figures?: {
@@ -80,16 +85,28 @@ export const products: Product[] = [
     build: [
       {
         title: "Four sources, one shape",
+        screen: {
+          src: "/screens/embers-sources.webp",
+          alt: "Embers setup, step 3 of 4: choose profiles, keywords and comments to watch",
+        },
         detail:
-          "Your posts, competitor posts, keywords and comments are dispatched every hour through Apify. Everything lands in Postgres through one normalisation layer, so a change in LinkedIn's shape is one adapter to fix rather than a migration.",
+          "An hourly job queues whatever is due for a scan: your posts, competitor posts, keywords and comments, all through Apify. Everything lands in Postgres through one normalisation layer, so a change in LinkedIn's shape is one adapter to fix rather than a migration.",
       },
       {
         title: "A score that explains itself",
+        screen: {
+          src: "/screens/embers-score.webp",
+          alt: "An Embers score of 94, split into frequency, recency, depth, consistency and responsiveness",
+        },
         detail:
-          "Engagement is scored on recency, frequency, depth and consistency, with ICP fit alongside. Every row carries the reason it scored what it did. A number with no explanation is a number nobody trusts.",
+          "Engagement is scored on frequency, recency, depth, consistency and responsiveness, with ICP fit alongside. Every row carries the reason it scored what it did. A number with no explanation is a number nobody trusts.",
       },
       {
         title: "ICP matching across seven dimensions",
+        screen: {
+          src: "/panels/embers-icp.webp",
+          alt: "Embers setup, step 2 of 4: a drafted ideal customer with target roles, company size, industries and buying signals",
+        },
         detail:
           "OpenAI structured outputs classify each profile against the user's stated ICP. Prompts are built to be cheap per row, because this runs over every engager on every post.",
       },
@@ -100,8 +117,12 @@ export const products: Product[] = [
       },
       {
         title: "Leads go where the team works",
+        screen: {
+          src: "/screens/embers-tools.webp",
+          alt: "Embers connected to HubSpot, Salesforce, Pipedrive, Attio, Slack, Telegram, Notion, Google Sheets, HeyReach, Instantly and other tools",
+        },
         detail:
-          "Leads flow into eleven tools, from Slack, HubSpot and Salesforce to HeyReach and Instantly, and accepts, replies and deals come back. An MCP server lets an assistant query the same data.",
+          "Leads flow into twelve tools, from Slack, HubSpot and Salesforce to HeyReach and Instantly, and accepts, replies and deals come back. An MCP server lets an assistant query the same data.",
       },
       {
         title: "Five-tier billing",
@@ -160,21 +181,37 @@ export const products: Product[] = [
     build: [
       {
         title: "CompanyCam OAuth, encrypted at rest",
+        screen: {
+          src: "/screens/hood-cleaning-report-photos.webp",
+          alt: "A photo record in a sample report: a hood before and after cleaning, and the ductwork",
+        },
         detail:
           "Third-party tokens are Fernet-encrypted in the database and webhooks are verified with HMAC-SHA1. Photos arrive from the crew's existing tool, so nobody has to change how they shoot a job.",
       },
       {
         title: "Document vault with signed share URLs",
+        screen: {
+          src: "/screens/hood-cleaning-report-share.webp",
+          alt: "The page a customer opens from a share link, with the report, the Certificate of Service and the sticker",
+        },
         detail:
           "Reports go out as expiring signed links rather than attachments, and every view is written to an audit log, which is the part that matters when an inspector asks who saw what and when.",
       },
       {
         title: "AI drafts the compliance fields",
+        screen: {
+          src: "/screens/hood-cleaning-report-finding.webp",
+          alt: "A sample finding with its severity, NFPA 96 section, location and action",
+        },
         detail:
           "The imported photo set is used to draft the NFPA 96 and ANSI-IKECA C10 fields, which the technician reviews rather than types. The review step is not optional: this is a document an inspector reads, so a wrong field is worse than an empty one.",
       },
       {
         title: "Block-based PDF generation",
+        screen: {
+          src: "/panels/hood-cleaning-report-pages.webp",
+          alt: "Two pages of a sample report: before and after photos of a hood, and the list of areas serviced",
+        },
         detail:
           "Reports are composed from typed blocks and rendered through WeasyPrint, so the layout is real HTML and CSS rather than a coordinate-pushing PDF library. The Certificate of Service and the 3×5 sticker come out under the same job number.",
       },
@@ -228,21 +265,37 @@ export const products: Product[] = [
     build: [
       {
         title: "One Expo app for iPhone and Android",
+        screen: {
+          src: "/panels/snapcount-app.webp",
+          alt: "Two SnapCount app screens: one door at 179, and four doors with a combined total of 481",
+        },
         detail:
           "Expo 58 and React Native 0.88 on the new architecture, with home screen widgets and accessibility hooks from the start: the app reads Reduce Motion and Reduce Transparency rather than assuming everyone wants the animation.",
       },
       {
         title: "Server-sent events for sync",
+        screen: {
+          src: "/screens/snapcount-sync.webp",
+          alt: "Two phones showing the same count, 28, one in the store and one at head office",
+        },
         detail:
           "Counts propagate over SSE on an Express backend. SSE rather than sockets because the traffic is one-directional and the reconnect story is free.",
       },
       {
         title: "Guests join with a link",
+        screen: {
+          src: "/screens/snapcount-join.webp",
+          alt: "A QR code and a share link for a live count, with two devices joined",
+        },
         detail:
           "No account, no install. The person you handed the clipboard to should not have to sign up first. An onboarding wall on a shared counter is the reason the second device never gets used.",
       },
       {
         title: "Data you can take with you",
+        screen: {
+          src: "/screens/snapcount-daily.webp",
+          alt: "A daily summary with traffic and stock-outs for three stores, sent by email at 7:00",
+        },
         detail:
           "Groups, goals, full activity history, and CSV and JSON export, with ready-made templates for events, wine inventory, sports and church. An API, webhooks and an MCP server cover the teams that want the counts somewhere else.",
       },
