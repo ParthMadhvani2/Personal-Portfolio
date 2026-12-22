@@ -29,7 +29,6 @@ const config: Config = {
         "accent-soft": "var(--accent-soft)",
         "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
         live: "rgb(var(--live) / <alpha-value>)",
-        well: "rgb(var(--well) / <alpha-value>)",
       },
       borderRadius: {
         sm: "var(--r-sm)",

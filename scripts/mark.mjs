@@ -1,8 +1,8 @@
 /**
  * The mark, as a program.
  *
- * A P set on the same grid of squircle tiles as the product shelf on the home
- * page. Every shipped thing is a filled tile; one slot is open, in blue, for
+ * A P built from the same squircle tiles as the product icons on the home page.
+ * Every shipped thing is a filled tile; one slot is open, in blue, for
  * the next one. The open slot sits where the bowl closes back to the stem: the
  * last piece.
  *
