@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Products from "../../components/site/products";
+import WorkList from "../../components/site/work-list";
 import { site, SITE_URL } from "../../data/site";
 import { products, shippedCount, liveCount, spell } from "../../data/products";
 
-const title = `Work: ${spell(shippedCount)} products in production`;
+const title = `Work: ${spell(shippedCount)} products, ${spell(liveCount)} still live`;
 const description = `Build write-ups for ${products
   .map((p) => p.name)
   .join(
@@ -25,20 +25,14 @@ export const metadata: Metadata = {
 
 export default function WorkIndex() {
   return (
-    <>
-      <section className="mx-auto max-w-content px-4 pb-2 pt-12 sm:px-6 sm:pt-20">
-        <h1 className="display text-[clamp(2.1rem,5.4vw,3.5rem)] lower">
-          work
-        </h1>
-        <p className="prose-body mt-5">
-          {spell(shippedCount)[0].toUpperCase() + spell(shippedCount).slice(1)}{" "}
-          products, {spell(liveCount)} still live, all with more than one layer
-          of mine in them. Each write-up leads with the problem rather than the
-          stack, because the stack is the easy part to explain and the least
-          interesting thing about any of them.
-        </p>
-      </section>
-      <Products />
-    </>
+    <div className="mx-auto max-w-content px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
+      <h1 className="display text-[clamp(2.1rem,5.4vw,3.5rem)] lower">work</h1>
+      <p className="prose-body mt-5">
+        {spell(shippedCount)[0].toUpperCase() + spell(shippedCount).slice(1)}{" "}
+        products, {spell(liveCount)} still live, most of them at Lead Catalyst.
+        Each picture opens the part of the write-up it shows.
+      </p>
+      <WorkList />
+    </div>
   );
 }

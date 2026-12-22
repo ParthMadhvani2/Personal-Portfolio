@@ -431,6 +431,14 @@ export const experiments = [
   },
 ];
 
+/** The anchor of a build step on its write-up. */
+export function stepId(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 /**
  * Counts, derived. Every "four products" written by hand in page copy is a
  * claim that goes stale the next time something ships, so nothing hardcodes it.
