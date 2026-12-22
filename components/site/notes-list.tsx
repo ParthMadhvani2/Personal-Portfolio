@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cn } from "../../lib/cn";
@@ -46,7 +47,9 @@ export default function NotesList() {
           const product = nameOf(note.from);
           return (
             <li key={note.n} id={`n${note.n}`} className="scroll-mt-20 py-8">
-              <div className="grid gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-7">
+              {/* The picture column is there on every row, so the dates line up
+                  whether or not a note has a picture. */}
+              <div className="grid gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-7 md:grid-cols-[auto_minmax(0,1fr)_200px] lg:grid-cols-[auto_minmax(0,1fr)_260px]">
                 {/* Numbered so the collection visibly accumulates. Numbers are
                     stable and never reused: they are the permalink, and the
                     #n anchors still work for links made before notes had
@@ -100,6 +103,25 @@ export default function NotesList() {
                     </span>
                   </div>
                 </div>
+
+                {/* The title already links here, so this one is for the
+                    pointer only. The note's own page has the alt text. */}
+                {note.screen ? (
+                  <Link
+                    href={noteHref(note)}
+                    aria-hidden
+                    tabIndex={-1}
+                    className="relative block aspect-[16/10] overflow-hidden rounded-md active:scale-[0.99] motion-safe:transition-transform motion-safe:duration-fast motion-safe:ease-out sm:col-start-2 md:col-start-3"
+                  >
+                    <Image
+                      src={note.screen.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, 260px"
+                      className="object-cover"
+                    />
+                  </Link>
+                ) : null}
               </div>
             </li>
           );
