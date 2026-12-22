@@ -197,8 +197,8 @@ export const products: Product[] = [
     slug: "snapcount",
     shot: "/shots/snapcount.png",
     panel: {
-      src: "/panels/snapcount.webp",
-      alt: "SnapCount running on two phones beside the live total for all stores",
+      src: "/panels/snapcount-app.webp",
+      alt: "Two SnapCount app screens: South door at 179, and Riverside Hall with a combined total of 481 from four doors",
     },
     icon: "/brand/icons/snapcount.png",
     name: "SnapCount",
