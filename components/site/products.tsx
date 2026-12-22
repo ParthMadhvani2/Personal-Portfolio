@@ -18,7 +18,7 @@ type LeadProduct = Product & { panel: NonNullable<Product["panel"]> };
 const lead = products.filter((p): p is LeadProduct => Boolean(p.panel));
 const rest = products.filter((p) => !p.panel);
 
-function ProductLinks({ product: p }: { product: Product }) {
+export function ProductLinks({ product: p }: { product: Product }) {
   return (
     <div className="mt-auto flex items-center gap-5 pt-3">
       <Link
@@ -43,6 +43,37 @@ function ProductLinks({ product: p }: { product: Product }) {
           />
         </a>
       ) : null}
+    </div>
+  );
+}
+
+export function Experiments({ className }: { className?: string }) {
+  return (
+    <div className={className}>
+      <p className="label mb-4">Earlier experiments</p>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {experiments.map((e) => (
+          <li key={e.name}>
+            <a
+              href={e.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start justify-between gap-4 rounded-lg border border-line bg-surface p-4 transition-[background-color,border-color] duration-slow ease-out hover:border-line-strong hover:bg-surface-hover"
+            >
+              <span>
+                <span className="title block text-[15px] lower">{e.name}</span>
+                <span className="mt-1 block text-[13px] leading-relaxed text-dim">
+                  {e.summary}
+                </span>
+              </span>
+              <ArrowUpRight
+                size={15}
+                className="mt-0.5 shrink-0 text-dim transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -118,34 +149,7 @@ export default function Products() {
         ))}
       </ul>
 
-      <div className="mt-10">
-        <p className="label mb-4">Earlier experiments</p>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {experiments.map((e) => (
-            <li key={e.name}>
-              <a
-                href={e.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-4 rounded-lg border border-line bg-surface p-4 transition-[background-color,border-color] duration-slow ease-out hover:border-line-strong hover:bg-surface-hover"
-              >
-                <span>
-                  <span className="title block text-[15px] lower">
-                    {e.name}
-                  </span>
-                  <span className="mt-1 block text-[13px] leading-relaxed text-dim">
-                    {e.summary}
-                  </span>
-                </span>
-                <ArrowUpRight
-                  size={15}
-                  className="mt-0.5 shrink-0 text-dim transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Experiments className="mt-10" />
     </Section>
   );
 }

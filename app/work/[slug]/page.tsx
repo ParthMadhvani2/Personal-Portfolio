@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { products, productBySlug } from "../../../data/products";
+import { products, productBySlug, stepId } from "../../../data/products";
 import { notes, noteHref } from "../../../data/notes";
 import { site, SITE_URL } from "../../../data/site";
 import { BrowserFrame } from "../../../components/craft/browser-frame";
@@ -236,8 +236,9 @@ export default async function CaseStudy({ params }: Params) {
               return (
                 <li
                   key={b.title}
+                  id={stepId(b.title)}
                   className={cn(
-                    "grid gap-6 py-6",
+                    "grid scroll-mt-14 gap-6 py-6",
                     b.screen &&
                       "md:grid-cols-2 md:items-center md:gap-12 md:py-10",
                   )}
