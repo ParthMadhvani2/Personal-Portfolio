@@ -75,7 +75,7 @@ ${experiments.map((e) => `- [${e.name}](${e.url}): ${e.summary}`).join("\n")}
 
 Portable on purpose: React, lucide-react for icons, and a two-line class helper. No animation library, no headless-UI package. MIT.
 
-${crafts.map((c) => `- ${c.name}: ${c.principle}`).join("\n")}
+${crafts.map((c) => `- [${c.name}](${SITE_URL}/crafts/${c.id}): ${c.principle}`).join("\n")}
 
 ## Notes
 

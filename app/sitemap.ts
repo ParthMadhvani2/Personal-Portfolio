@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "../data/site";
 import { products } from "../data/products";
 import { notes, noteHref } from "../data/notes";
+import { crafts } from "../data/crafts";
 
 /**
  * Generated from the same data the pages render from, so a new product cannot
@@ -31,13 +32,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const craftPages: MetadataRoute.Sitemap = crafts.map((c) => ({
+    url: `${SITE_URL}/crafts/${c.id}`,
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
+
   const notePages: MetadataRoute.Sitemap = notes.map((n) => ({
     url: `${SITE_URL}${noteHref(n)}`,
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));
 
-  return [...routes, ...work, ...notePages].map((r) => ({
+  return [...routes, ...work, ...craftPages, ...notePages].map((r) => ({
     ...r,
     lastModified: now,
   }));

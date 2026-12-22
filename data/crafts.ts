@@ -8,15 +8,28 @@ export type CraftMeta = {
   name: string;
   /** The principle the component exists to demonstrate. */
   principle: string;
+  /** One short line for the gallery tile. */
+  caption: string;
   file: string;
-  /** Extra files a copy of this component also needs. */
-  deps?: string[];
+  /** The demo stretches to the width of its tile instead of sitting centred. */
+  fill?: boolean;
+  /** Anything a copy needs beyond its files. */
+  setup?: string;
 };
 
 export const crafts: CraftMeta[] = [
   {
+    id: "segmented-control",
+    name: "SegmentedControl",
+    caption: "The text changes as the thumb passes",
+    principle:
+      "The labels are rendered twice and the active copy is clipped to the thumb, so the text changes colour as the thumb passes over it rather than a beat ahead of it.",
+    file: "segmented-control.tsx",
+  },
+  {
     id: "undo-chip",
     name: "UndoChip",
+    caption: "Undo instead of “are you sure?”",
     principle:
       "Offer undo for a few seconds instead of asking first every time. The window pauses while you reach for it. On a shared count, undo sends the opposite tap rather than the old number, because other people have counted since.",
     file: "undo-chip.tsx",
@@ -24,13 +37,48 @@ export const crafts: CraftMeta[] = [
   {
     id: "count-field",
     name: "CountField",
+    caption: "A number box that lets you type",
     principle:
       "Clear a box that clamps as you type and it snaps back to 1, so typing 12 gives you 112. This one keeps your draft as you typed it and tidies up when you leave.",
     file: "count-field.tsx",
   },
   {
+    id: "browser-frame",
+    name: "BrowserFrame",
+    caption: "A real address, no traffic lights",
+    principle:
+      "No traffic lights. They are the part of this pattern that became decoration, and they say mockup more than they say real site. A chrome bar carrying the actual URL does the useful half.",
+    file: "browser-frame.tsx",
+    fill: true,
+  },
+  {
+    id: "animated-number",
+    name: "AnimatedNumber",
+    caption: "Only the changed digits roll",
+    principle:
+      "Only the digits that changed roll. Tabular figures stop the layout twitching mid-roll, which is why most hand-rolled counters look unstable.",
+    file: "animated-number.tsx",
+  },
+  {
+    id: "squircle",
+    name: "Squircle",
+    caption: "The real curve of an iOS icon",
+    principle:
+      "An iOS icon is a superellipse, not a rounded rectangle. A rounded rect joins a straight edge to a circular arc and curvature jumps at the seam, and the eye reads it as a pinched corner without knowing why.",
+    file: "squircle.tsx",
+  },
+  {
+    id: "tooltip",
+    name: "Tooltip",
+    caption: "The first waits, the rest are instant",
+    principle:
+      "The first one waits out the delay; the rest open instantly while you are still sweeping the row. Each scales from its trigger, not from its own centre.",
+    file: "tooltip.tsx",
+  },
+  {
     id: "reason-button",
     name: "ReasonButton",
+    caption: "Says why it is switched off",
     principle:
       "A disabled button swallows the press from the one person who needs an explanation. This one stays focusable, and pressing it tells you what is in the way.",
     file: "reason-button.tsx",
@@ -38,112 +86,99 @@ export const crafts: CraftMeta[] = [
   {
     id: "middle-truncate",
     name: "MiddleTruncate",
+    caption: "Cuts the middle, keeps the ending",
     principle:
       "Names in a list often share a beginning, so cutting the end makes them all look the same. The head shrinks and the tail refuses to, in CSS alone, with nothing to measure.",
     file: "middle-truncate.tsx",
+    fill: true,
   },
   {
-    id: "copy-button",
-    name: "CopyButton",
+    id: "sheet",
+    name: "Sheet",
+    caption: "Flick it away, or grab it back",
     principle:
-      "A crossfade between two icons shows you two objects overlapping. Two pixels of blur during the swap makes the eye read one object transforming instead.",
-    file: "copy-button.tsx",
-  },
-  {
-    id: "tooltip",
-    name: "Tooltip",
-    principle:
-      "The first one waits out the delay; the rest open instantly while you are still sweeping the row. Each scales from its trigger, not from its own centre.",
-    file: "tooltip.tsx",
-  },
-  {
-    id: "segmented-control",
-    name: "SegmentedControl",
-    principle:
-      "The labels are rendered twice and the active copy is clipped to the thumb, so the text changes colour as the thumb passes over it rather than a beat ahead of it.",
-    file: "segmented-control.tsx",
-  },
-  {
-    id: "animated-number",
-    name: "AnimatedNumber",
-    principle:
-      "Only the digits that changed roll. Tabular figures stop the layout twitching mid-roll, which is why most hand-rolled counters look unstable.",
-    file: "animated-number.tsx",
+      "1:1 tracking, momentum projected forward on release, the finger's velocity handed to the spring, rubber-banding at the top, interruptible at any frame.",
+    file: "sheet.tsx",
   },
   {
     id: "hold-to-confirm",
     name: "HoldToConfirm",
+    caption: "Slow to delete, quick to cancel",
     principle:
       "Slow going in, snappy coming back: deliberate where the user is deciding, immediate where the system is responding. The fill is a clip-path, so it never reflows.",
     file: "hold-to-confirm.tsx",
   },
   {
-    id: "sheet",
-    name: "Sheet",
-    principle:
-      "1:1 tracking, momentum projected forward on release, the finger's velocity handed to the spring, rubber-banding at the top, interruptible at any frame.",
-    file: "sheet.tsx",
-    deps: ["use-spring.ts"],
-  },
-  {
     id: "spotlight-card",
     name: "SpotlightCard",
+    caption: "A light that lags, like a material",
     principle:
       "Nothing in the physical world tracks you with zero lag. A spring on the pointer position is the whole difference between a gradient and a material.",
     file: "spotlight-card.tsx",
-    deps: ["use-spring.ts"],
+    fill: true,
+  },
+  {
+    id: "copy-button",
+    name: "CopyButton",
+    caption: "One icon turning into another",
+    principle:
+      "A crossfade between two icons shows you two objects overlapping. Two pixels of blur during the swap makes the eye read one object transforming instead.",
+    file: "copy-button.tsx",
+  },
+  {
+    id: "command-menu",
+    name: "CommandMenu",
+    caption: "Opens with no animation, on purpose",
+    principle:
+      "Deliberately has no open animation. It is opened by keyboard shortcut tens of times a session, and an entrance is a tax charged on every single use.",
+    file: "command-menu.tsx",
   },
   {
     id: "marquee",
     name: "Marquee",
+    caption: "Constant speed, so no pulse",
     principle:
       "Constant motion is the one case where linear is correct, because easing a loop makes it visibly pulse once per cycle. Stops entirely under reduced motion.",
     file: "marquee.tsx",
+    fill: true,
   },
   {
     id: "status-pill",
     name: "StatusPill",
+    caption: "A colour always has a word beside it",
     principle:
       "The pulse lives on a pseudo-ring rather than the dot, so reduced motion can drop the ring without the dot going with it. Status is never carried by colour alone.",
     file: "status-pill.tsx",
   },
   {
-    id: "squircle",
-    name: "Squircle",
-    principle:
-      "An iOS icon is a superellipse, not a rounded rectangle. A rounded rect joins a straight edge to a circular arc and curvature jumps at the seam, and the eye reads it as a pinched corner without knowing why.",
-    file: "squircle.tsx",
-  },
-  {
-    id: "command-menu",
-    name: "CommandMenu",
-    principle:
-      "Deliberately has no open animation. It is opened by keyboard shortcut tens of times a session, and an entrance is a tax charged on every single use.",
-    file: "command-menu.tsx",
-    deps: ["kbd.tsx"],
-  },
-  {
-    id: "browser-frame",
-    name: "BrowserFrame",
-    principle:
-      "No traffic lights. They are the part of this pattern that became decoration, and they say mockup more than they say real site. A chrome bar carrying the actual URL does the useful half.",
-    file: "browser-frame.tsx",
-    deps: ["squircle.tsx"],
-  },
-  {
     id: "reveal",
     name: "Reveal",
+    caption: "Appears once, then stops watching",
     principle:
       "Fires once on scroll, then disconnects. A page-load entrance below the fold plays to nobody, and it strands content at opacity 0 anywhere animations are paused.",
     file: "reveal.tsx",
+    fill: true,
   },
   {
     id: "theme-toggle",
     name: "ThemeToggle",
+    caption: "The theme spreads out from the button",
     principle:
       "The new theme wipes in as a circle centred on the button you just pressed, so the change is anchored to its cause. Degrades to a plain flip without View Transitions.",
     file: "theme-toggle.tsx",
+    setup:
+      "Run themeScript from lib/theme-script.ts in your <head>, so a saved theme is applied before the first paint.",
   },
 ];
 
 export const craftById = (id: string) => crafts.find((c) => c.id === id);
+
+/** Backgrounds cycle in gallery order, so two neighbours never share one. */
+const TONES = ["tone-blue", "tone-amber", "tone-violet", "tone-plain"];
+export const craftTone = (id: string) =>
+  TONES[
+    Math.max(
+      0,
+      crafts.findIndex((c) => c.id === id),
+    ) % TONES.length
+  ];

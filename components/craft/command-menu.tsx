@@ -16,7 +16,12 @@ export type CommandItem = {
   onSelect: () => void;
 };
 
-type Props = { items: CommandItem[]; placeholder?: string };
+type Props = {
+  items: CommandItem[];
+  placeholder?: string;
+  /** Turn off for a second menu on a page, or one press opens both. */
+  shortcut?: boolean;
+};
 
 /**
  * ⌘K menu.
@@ -37,7 +42,11 @@ type Props = { items: CommandItem[]; placeholder?: string };
  * open and refocused on close, so a keyboard user is not dumped at the top of
  * the document.
  */
-export function CommandMenu({ items, placeholder = "Search…" }: Props) {
+export function CommandMenu({
+  items,
+  placeholder = "Search…",
+  shortcut = true,
+}: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
@@ -57,6 +66,8 @@ export function CommandMenu({ items, placeholder = "Search…" }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        // Without the shortcut, step aside for the menu that does own it.
+        if (!shortcut) return open ? close() : undefined;
         e.preventDefault();
         restoreTo.current = document.activeElement as HTMLElement;
         setOpen((v) => !v);
@@ -65,7 +76,7 @@ export function CommandMenu({ items, placeholder = "Search…" }: Props) {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, close]);
+  }, [open, close, shortcut]);
 
   useEffect(() => {
     if (!open) return;
@@ -105,6 +116,7 @@ export function CommandMenu({ items, placeholder = "Search…" }: Props) {
   if (!open)
     return (
       <Trigger
+        shortcut={shortcut}
         onOpen={(from) => {
           restoreTo.current = from;
           setOpen(true);
@@ -116,7 +128,7 @@ export function CommandMenu({ items, placeholder = "Search…" }: Props) {
 
   return (
     <>
-      <Trigger onOpen={() => {}} />
+      <Trigger shortcut={shortcut} onOpen={() => {}} />
       <div
         className="fixed inset-0 z-[60]"
         role="dialog"
@@ -141,7 +153,7 @@ export function CommandMenu({ items, placeholder = "Search…" }: Props) {
               onKeyDown={onKeyDown}
               placeholder={placeholder}
               aria-label="Search"
-              className="h-12 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-dim"
+              className="h-12 flex-1 bg-transparent text-[15px] text-fg outline-none caret-accent placeholder:text-dim focus-visible:outline-none"
             />
             <Kbd>esc</Kbd>
           </div>
@@ -194,7 +206,13 @@ export function CommandMenu({ items, placeholder = "Search…" }: Props) {
   );
 }
 
-function Trigger({ onOpen }: { onOpen: (from: HTMLElement) => void }) {
+function Trigger({
+  shortcut,
+  onOpen,
+}: {
+  shortcut: boolean;
+  onOpen: (from: HTMLElement) => void;
+}) {
   return (
     <button
       type="button"
@@ -209,10 +227,12 @@ function Trigger({ onOpen }: { onOpen: (from: HTMLElement) => void }) {
     >
       <Search size={14} className="md:hidden" />
       <span className="hidden md:inline">Search</span>
-      <span className="hidden items-center gap-1 md:inline-flex">
-        <Kbd>mod</Kbd>
-        <Kbd>K</Kbd>
-      </span>
+      {shortcut ? (
+        <span className="hidden items-center gap-1 md:inline-flex">
+          <Kbd>mod</Kbd>
+          <Kbd>K</Kbd>
+        </span>
+      ) : null}
     </button>
   );
 }

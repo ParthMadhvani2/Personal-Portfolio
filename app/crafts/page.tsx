@@ -1,14 +1,12 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
-import { crafts } from "../../data/crafts";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { crafts, craftTone } from "../../data/crafts";
 import { site, SITE_URL } from "../../data/site";
-import CraftDemo from "../../components/site/craft-demos";
-import CodeBlock from "../../components/site/code-block";
+import CraftStage from "../../components/site/craft-stage";
 import { StatusPill } from "../../components/craft/status-pill";
+import { cn } from "../../lib/cn";
 
-// Sources are read at build time, so the code on the page is always the code
-// that ships. It cannot drift from the component the way a pasted snippet does.
 export const dynamic = "force-static";
 
 const title = "Crafts: interaction components";
@@ -27,94 +25,54 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-function read(file: string) {
-  try {
-    return fs
-      .readFileSync(
-        path.join(process.cwd(), "components", "craft", file),
-        "utf8",
-      )
-      .trimEnd();
-  } catch {
-    return "// source unavailable at build time";
-  }
-}
-
 export default function CraftsPage() {
-  const sources = Object.fromEntries(
-    crafts.flatMap((c) => [c.file, ...(c.deps ?? [])]).map((f) => [f, read(f)]),
-  );
-
   return (
-    <>
-      <section className="mx-auto max-w-content px-4 pb-4 pt-12 sm:px-6 sm:pt-20">
+    <div className="mx-auto max-w-content px-4 sm:px-6">
+      <header className="pb-10 pt-12 sm:pt-20">
         <StatusPill tone="accent">{crafts.length} components · MIT</StatusPill>
         <h1 className="display mt-6 text-[clamp(2.1rem,5.4vw,3.5rem)] lower">
           crafts
         </h1>
         <p className="prose-body mt-5">
-          Every one of these came out of a real product, then got pulled back
-          out and made portable. They depend on React,{" "}
-          <code className="mono text-[13px] text-fg">lucide-react</code> for
-          icons, and a two-line{" "}
-          <code className="mono text-[13px] text-fg">cn</code> helper. That is
-          the whole list. No Framer Motion, no Radix, no context to wire up.
+          Each one came out of a real product, and they all run here, so press
+          them. No animation library behind any of it. Open one for the
+          reasoning, the code, and every file you need to copy.
         </p>
-        <p className="prose-body mt-3">
-          Colours resolve to CSS custom properties, so adopting one means
-          copying the file and pointing about six variables at your own tokens.
-          Each has a note on the principle it exists to demonstrate, because the
-          value is in the reasoning more than the code.
-        </p>
-      </section>
+      </header>
 
-      <div className="rule mx-auto max-w-content" />
-
-      <div className="mx-auto max-w-content px-4 sm:px-6">
-        <ol className="divide-y divide-line">
-          {crafts.map((c, i) => (
-            <li key={c.id} id={c.id} className="scroll-mt-20 py-14 first:pt-12">
-              {/* min-w-0 on both children: a grid item defaults to min-width:auto, so
-                  the code block's intrinsic width would widen the track and push
-                  the page sideways no matter what overflow the inner box sets. */}
-              <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-                <div className="min-w-0">
-                  <p className="label mb-3">
-                    {String(i + 1).padStart(2, "0")} · {c.file}
-                  </p>
-                  <h2 className="title text-[22px]">{c.name}</h2>
-                  <p className="prose-body mt-3 text-[14px]">{c.principle}</p>
-
-                  {c.deps?.length ? (
-                    <p className="mono mt-4 text-[11px] text-dim">
-                      also needs: {c.deps.join(", ")}
-                    </p>
-                  ) : null}
-
-                  <div className="mt-6 rounded-lg border border-dashed border-line bg-bg-subtle p-5">
-                    <p className="label mb-4">Live</p>
-                    <CraftDemo id={c.id} />
-                  </div>
-                </div>
-
-                <div className="min-w-0 space-y-3">
-                  <CodeBlock
-                    filename={`components/craft/${c.file}`}
-                    code={sources[c.file]}
-                  />
-                  {c.deps?.map((d) => (
-                    <CodeBlock
-                      key={d}
-                      filename={`components/craft/${d}`}
-                      code={sources[d]}
-                    />
-                  ))}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {crafts.map((c) => (
+          <li
+            key={c.id}
+            id={c.id}
+            className={cn(
+              "flex min-h-[300px] scroll-mt-20 flex-col overflow-hidden rounded-lg",
+              craftTone(c.id),
+            )}
+          >
+            <CraftStage craft={c} className="flex-1" />
+            {/* The demo is interactive, so only the caption is the link. */}
+            <Link
+              href={`/crafts/${c.id}`}
+              className="group flex items-end justify-between gap-4 rounded-b-lg px-5 pb-5 pt-3 focus-visible:-outline-offset-2"
+            >
+              <span>
+                <span className="title block text-[16px] text-fg underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out group-hover:decoration-fg">
+                  {c.name}
+                </span>
+                <span className="mt-1 block text-[14px] leading-snug text-muted">
+                  {c.caption}
+                </span>
+              </span>
+              <ArrowRight
+                size={16}
+                aria-hidden
+                className="mb-0.5 shrink-0 text-muted transition-transform duration-fast ease-out group-hover:translate-x-0.5"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
