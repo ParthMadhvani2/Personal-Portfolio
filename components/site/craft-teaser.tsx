@@ -1,20 +1,24 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { crafts } from "../../data/crafts";
+import { crafts, craftTone } from "../../data/crafts";
 import { cn } from "../../lib/cn";
-import CraftDemo from "./craft-demos";
+import CraftStage from "./craft-stage";
 import Section from "./section";
 
-/** Wall order. One tall tile and seven single ones fill a 3 by 3 grid. */
+/**
+ * Wall order. One tall tile and seven single ones fill a 3 by 3 grid. Each tile
+ * has the colour it has on /crafts, and in this order no two neighbours share
+ * one in one, two or three columns.
+ */
 const wall = [
-  "segmented-control",
+  "undo-chip",
   "spotlight-card",
-  "hold-to-confirm",
+  "segmented-control",
   "tooltip",
-  "animated-number",
   "squircle",
   "theme-toggle",
-  "undo-chip",
+  "hold-to-confirm",
+  "animated-number",
 ];
 const TALL = "spotlight-card";
 
@@ -34,25 +38,34 @@ export default function CraftTeaser() {
         </>
       }
     >
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {tiles.map(({ id, name }, i) => (
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tiles.map((c, i) => (
           <li
-            key={id}
+            key={c.id}
             className={cn(
-              "min-h-[180px] flex-col rounded-lg border border-line bg-bg-subtle sm:min-h-[220px]",
+              "min-h-[200px] flex-col overflow-hidden rounded-lg sm:min-h-[240px]",
+              craftTone(c.id),
               // A phone gets the first five; the rest are one tap away.
               i < 5 ? "flex" : "hidden sm:flex",
-              id === TALL && "sm:row-span-2",
+              c.id === TALL && "sm:row-span-2",
+              // Two columns leave one cell over, so the last tile takes both.
+              i === tiles.length - 1 && "sm:col-span-2 lg:col-span-1",
             )}
           >
-            <div className="grid flex-1 place-items-center px-5 pb-2 pt-8">
-              <CraftDemo id={id} />
-            </div>
+            <CraftStage craft={c} className="flex-1 pb-2" />
+            {/* The demo is interactive, so only the name is the link. */}
             <Link
-              href={`/crafts/${id}`}
-              className="flex min-h-[44px] items-center px-5 text-[13px] text-dim underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out hover:text-fg hover:decoration-accent"
+              href={`/crafts/${c.id}`}
+              className="group flex min-h-[44px] items-center justify-between gap-4 rounded-b-lg px-5 pb-4 pt-2 focus-visible:-outline-offset-2"
             >
-              {name}
+              <span className="title text-[15px] text-fg underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-out group-hover:decoration-fg">
+                {c.name}
+              </span>
+              <ArrowRight
+                size={16}
+                aria-hidden
+                className="shrink-0 text-muted transition-transform duration-fast ease-out group-hover:translate-x-0.5"
+              />
             </Link>
           </li>
         ))}
