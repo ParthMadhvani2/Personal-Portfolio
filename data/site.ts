@@ -21,7 +21,7 @@ export const site = {
   tagline: "From messy problem to working product.",
   summary:
     "I take products from idea to launch: features, design, code, marketing and social.",
-  location: "Surat / Bengaluru, India",
+  location: "Surat / Mumbai, India",
   timezone: "Asia/Kolkata",
   email: "madhvaniparth2@gmail.com",
   url: SITE_URL,
