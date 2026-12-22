@@ -173,6 +173,7 @@ export default async function CaseStudy({ params }: Params) {
         <BrowserFrame
           className="mt-12"
           src={p.shot}
+          height={p.shotHeight}
           alt={`${p.name} home page`}
           url={new URL(p.url).hostname.replace("www.", "")}
           priority
