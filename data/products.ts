@@ -48,8 +48,8 @@ export const products: Product[] = [
     slug: "embers",
     shot: "/shots/embers.png",
     panel: {
-      src: "/panels/embers.webp",
-      alt: "Embers list of qualified leads, each with a fit score and what the person did on LinkedIn",
+      src: "/panels/embers-icp.webp",
+      alt: "Embers setup screen with a drafted ideal customer: target roles, company size, industries and buying signals",
     },
     icon: "/brand/icons/embers.png",
     name: "Embers",
