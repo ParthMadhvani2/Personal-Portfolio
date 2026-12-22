@@ -57,9 +57,10 @@
   --dur: 180ms;
   --dur-slow: 260ms;
 
-  /* gallery stages: quiet grounds that let a white control stand out */
+  /* stages and bands: quiet grounds that let a white surface stand out */
   --tone-blue: 223 232 253;
   --tone-amber: 253 234 191;
+  --tone-orange: 251 224 205;
   --tone-violet: 233 226 251;
   --tone-plain: 238 238 233;
 
@@ -94,6 +95,7 @@
 
     --tone-blue: 19 28 54;
     --tone-amber: 43 33 13;
+    --tone-orange: 48 27 17;
     --tone-violet: 33 25 54;
     --tone-plain: 22 22 26;
 
@@ -128,6 +130,7 @@
 
   --tone-blue: 19 28 54;
   --tone-amber: 43 33 13;
+  --tone-orange: 48 27 17;
   --tone-violet: 33 25 54;
   --tone-plain: 22 22 26;
 
@@ -279,10 +282,11 @@ body {
    Utilities
 --------------------------------------------------------------------------- */
 
-/* Gallery stages. The dimmest text level is tuned for the page background and
-   falls under 4.5:1 on a colour, so inside a stage it steps up one level. */
+/* Coloured stages and bands. The dimmest text level is tuned for the page background and
+   falls under 4.5:1 on a colour, so inside one it steps up one level. */
 .tone-blue,
 .tone-amber,
+.tone-orange,
 .tone-violet,
 .tone-plain {
   --text-dim: var(--text-muted);
@@ -292,6 +296,9 @@ body {
 }
 .tone-amber {
   background-color: rgb(var(--tone-amber));
+}
+.tone-orange {
+  background-color: rgb(var(--tone-orange));
 }
 .tone-violet {
   background-color: rgb(var(--tone-violet));
