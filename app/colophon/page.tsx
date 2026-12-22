@@ -7,10 +7,12 @@ import { site, SITE_URL } from "../../data/site";
 import { crafts } from "../../data/crafts";
 import Squircle from "../../components/craft/squircle";
 import { StatusPill } from "../../components/craft/status-pill";
+import MotionLab from "../../components/site/motion-lab";
+import TypeSpecimens from "../../components/site/type-specimens";
 
 const title = "Colophon: how this site is built";
 const description =
-  "Every decision on this site, written down: the superellipse behind the icons, why the easing curves are custom, why there is no animation library, and what the mark is a graph of.";
+  "Every decision on this site, written down: the superellipse behind the icons, why the easing curves are custom, why there is no animation library, and what the mark is made of.";
 
 export const metadata: Metadata = {
   title,
@@ -24,54 +26,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description },
 };
-
-const type = [
-  {
-    role: "Headings",
-    face: "Instrument Sans 600, section H2 550",
-    detail:
-      "−0.026em tracking, 1.04 leading; up to 96px hero H1, 56px page H1, 40px H2",
-  },
-  {
-    role: "Body + UI",
-    face: "Geist 400–600",
-    detail: "−0.003em tracking, 1.68 leading, 65ch measure",
-  },
-  {
-    role: "Code + labels",
-    face: "Geist Mono 400–500",
-    detail: "+0.1em tracking, uppercase, 11px for labels",
-  },
-  {
-    role: "Figures",
-    face: "Literata 500, italic for asides",
-    detail: "lining tabular numerals; the signal row and pull quotes only",
-  },
-];
-
-const easings = [
-  {
-    name: "--ease-out",
-    value: "cubic-bezier(0.23, 1, 0.32, 1)",
-    use: "Anything entering or responding to a press",
-  },
-  {
-    name: "--ease-in-out",
-    value: "cubic-bezier(0.77, 0, 0.175, 1)",
-    use: "Anything moving across the screen",
-  },
-  {
-    name: "--ease-drawer",
-    value: "cubic-bezier(0.32, 0.72, 0, 1)",
-    use: "Sheets, when a spring would be overkill",
-  },
-];
-
-const durations = [
-  { name: "--dur-fast", value: "120ms", use: "Press feedback, hover colour" },
-  { name: "--dur", value: "180ms", use: "Tooltips, small popovers" },
-  { name: "--dur-slow", value: "260ms", use: "Thumbs, dropdowns, card lift" },
-];
 
 export default function Colophon() {
   return (
@@ -186,35 +140,8 @@ export default function Colophon() {
       {/* ---------------------------------------------------------------- */}
       <section className="mt-16">
         <h2 className="label mb-5">03 · Type</h2>
-        <div className="overflow-x-auto rounded-lg border border-line">
-          <table className="w-full min-w-[520px] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-line bg-bg-subtle">
-                {["Role", "Face", "Tracking and leading"].map((h) => (
-                  <th key={h} className="label px-4 py-3 font-normal">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {type.map((t) => (
-                <tr key={t.role} className="border-b border-line last:border-0">
-                  <td className="px-4 py-3 text-[14px] font-medium text-fg">
-                    {t.role}
-                  </td>
-                  <td className="mono px-4 py-3 text-[12px] text-muted">
-                    {t.face}
-                  </td>
-                  <td className="mono px-4 py-3 text-[12px] text-dim">
-                    {t.detail}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="prose-body mt-4 text-[15px]">
+        <TypeSpecimens />
+        <p className="prose-body mt-6 text-[15px]">
           Tracking is size-specific. Large type reads too loose without negative
           tracking; small type needs a little positive. One{" "}
           <code className="mono text-[13px] text-fg">letter-spacing</code> value
@@ -232,41 +159,17 @@ export default function Colophon() {
       {/* ---------------------------------------------------------------- */}
       <section className="mt-16">
         <h2 className="label mb-5">04 · Motion</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-line bg-surface p-5">
-            <h3 className="title mb-4 text-[15px]">Easing</h3>
-            <ul className="space-y-3">
-              {easings.map((e) => (
-                <li key={e.name}>
-                  <p className="mono text-[12px] text-fg">{e.name}</p>
-                  <p className="mono mt-0.5 text-[11px] text-dim">{e.value}</p>
-                  <p className="mt-1 text-[13px] text-muted">{e.use}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-lg border border-line bg-surface p-5">
-            <h3 className="title mb-4 text-[15px]">Duration</h3>
-            <ul className="space-y-3">
-              {durations.map((d) => (
-                <li key={d.name}>
-                  <p className="mono text-[12px] text-fg">
-                    {d.name} <span className="text-dim">{d.value}</span>
-                  </p>
-                  <p className="mt-1 text-[13px] text-muted">{d.use}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 border-t border-line pt-4 text-[13px] leading-relaxed text-dim">
-              Nothing on this site uses <code className="mono">ease-in</code>.
-              It starts slow, which delays movement at the exact moment the user
-              is watching hardest. A 300ms <code className="mono">ease-in</code>{" "}
-              dropdown feels slower than a 300ms{" "}
-              <code className="mono">ease-out</code> one.
-            </p>
-          </div>
-        </div>
-        <p className="prose-body mt-4 text-[15px]">
+        <MotionLab />
+        <p className="prose-body mt-6 text-[15px]">
+          Nothing on this site uses{" "}
+          <code className="mono text-[13px] text-fg">ease-in</code>. It starts
+          slow, which delays movement at the exact moment the user is watching
+          hardest. A 300ms{" "}
+          <code className="mono text-[13px] text-fg">ease-in</code> dropdown
+          feels slower than a 300ms{" "}
+          <code className="mono text-[13px] text-fg">ease-out</code> one.
+        </p>
+        <p className="prose-body mt-3 text-[15px]">
           The command menu has no open animation at all. It is opened by
           keyboard shortcut, so it gets used tens of times by anyone who finds
           it, and an entrance is a tax charged on every use.
@@ -310,6 +213,7 @@ export default function Colophon() {
               "react",
               "tailwindcss",
               "lucide-react",
+              "react-icons",
               "clsx",
               "tailwind-merge",
             ].map((d) => (
@@ -373,8 +277,8 @@ export default function Colophon() {
             The social banners are generated from this codebase rather than
             exported from a design tool, so they cannot drift from the tokens
             and they can be regenerated after any change. The product icons sit
-            on the mark&apos;s own damped curve, and the layout keeps the
-            message clear of the avatar crop on both platforms.
+            on a damped spring curve, and the layout keeps the message clear of
+            the avatar crop on both platforms.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {[
