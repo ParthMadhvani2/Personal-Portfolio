@@ -174,7 +174,7 @@ export const crafts: CraftMeta[] = [
 export const craftById = (id: string) => crafts.find((c) => c.id === id);
 
 /** Backgrounds cycle in gallery order, so two neighbours never share one. */
-const TONES = ["tone-blue", "tone-amber", "tone-violet", "tone-plain"];
+const TONES = ["tone-blue", "tone-amber", "tone-violet", "tone-plain"] as const;
 export const craftTone = (id: string) =>
   TONES[
     Math.max(

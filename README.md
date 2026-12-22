@@ -47,6 +47,16 @@ Sans and Literata through next/font at build time), latin subset.
 
 Every decision is written up at [/colophon](https://parthmadhvani2.vercel.app/colophon).
 
+## Link preview cards
+
+Every route has its own card, drawn by `lib/og.tsx` at build time. The renderer
+cannot read WebP, so a picture from `public/screens` or `public/panels` used on a
+card also needs a JPEG copy, or the build stops:
+
+```bash
+sips -s format jpeg -s formatOptions 88 -Z 1280 public/screens/NAME.webp --out assets/og/NAME.jpg
+```
+
 ## Running it
 
 ```bash
