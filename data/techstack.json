@@ -45,7 +45,7 @@
     {
       "category": "Mobile",
       "skills": [
-        "Expo 55, React Native 0.83 (iPhone and Android)",
+        "Expo 58, React Native 0.88 (iPhone and Android)",
         "Expo Router (typed routes)",
         "react-native-mmkv, react-native-sse, expo-haptics",
         "iOS accessibility hooks (Reduce Motion, Reduce Transparency)",

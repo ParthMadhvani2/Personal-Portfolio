@@ -8,7 +8,7 @@
         "experienceDescription": [
           "Building and shipping three live SaaS products end-to-end: Embers (finds and ranks buyers from public LinkedIn activity), Hood Cleaning Report (job photos into a branded report, certificate and sticker), and SnapCount (one live count on iPhone, Android and web).",
           "Backend: Django 5 + DRF + Celery + Redis, with OpenAI and Anthropic for classification; Express.js + SSE for real-time sync; PostgreSQL with soft-delete patterns, complex indexes, and idempotent webhook handlers.",
-          "Frontend: React 19 + TanStack Start (SSR) on Cloudflare Workers; Tailwind v4 with token-based design systems; Expo 55 and React Native 0.83 for the iPhone and Android app.",
+          "Frontend: React 19 + TanStack Start (SSR) on Cloudflare Workers; Tailwind v4 with token-based design systems; Expo 58 and React Native 0.88 for the iPhone and Android app.",
           "Infra + billing: Cloudflare R2 for object storage, Dodo Payments for multi-tier subscriptions, Fernet-encrypted token storage for third-party OAuth integrations (CompanyCam).",
           "Cross-functional: ship UI, API, billing, and marketing surfaces; involved in product and GTM decisions alongside the founder."
         ],

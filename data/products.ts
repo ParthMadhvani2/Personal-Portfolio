@@ -88,12 +88,12 @@ export const products: Product[] = [
       {
         title: "Outreach the user approves",
         detail:
-          "Drafts are written against samples of the user's own writing, and nothing goes out until the user approves the note or the template behind it.",
+          "An agent sends connection requests and messages from the user's own LinkedIn, warmest leads first, at a capped daily pace. Nothing goes out until the user approves the note or the template behind it, and anyone who replies leaves the campaign.",
       },
       {
         title: "Leads go where the team works",
         detail:
-          "Qualified leads sync to HubSpot, Salesforce, Pipedrive, Attio and Slack, and an MCP server lets an assistant query the same data.",
+          "Leads flow into eleven tools, from Slack, HubSpot and Salesforce to HeyReach and Instantly, and accepts, replies and deals come back. An MCP server lets an assistant query the same data.",
       },
       {
         title: "Five-tier billing",
@@ -219,7 +219,7 @@ export const products: Product[] = [
       {
         title: "One Expo app for iPhone and Android",
         detail:
-          "Expo 55 and React Native 0.83 on the new architecture, with home screen widgets and accessibility hooks from the start: the app reads Reduce Motion and Reduce Transparency rather than assuming everyone wants the animation.",
+          "Expo 58 and React Native 0.88 on the new architecture, with home screen widgets and accessibility hooks from the start: the app reads Reduce Motion and Reduce Transparency rather than assuming everyone wants the animation.",
       },
       {
         title: "Server-sent events for sync",
@@ -248,8 +248,8 @@ export const products: Product[] = [
       },
     ],
     stack: [
-      "Expo 55",
-      "React Native 0.83",
+      "Expo 58",
+      "React Native 0.88",
       "Express",
       "SSE",
       "Prisma",

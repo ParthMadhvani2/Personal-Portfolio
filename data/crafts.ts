@@ -15,6 +15,34 @@ export type CraftMeta = {
 
 export const crafts: CraftMeta[] = [
   {
+    id: "undo-chip",
+    name: "UndoChip",
+    principle:
+      "Offer undo for a few seconds instead of asking first every time. The window pauses while you reach for it. On a shared count, undo sends the opposite tap rather than the old number, because other people have counted since.",
+    file: "undo-chip.tsx",
+  },
+  {
+    id: "count-field",
+    name: "CountField",
+    principle:
+      "Clear a box that clamps as you type and it snaps back to 1, so typing 12 gives you 112. This one keeps your draft as you typed it and tidies up when you leave.",
+    file: "count-field.tsx",
+  },
+  {
+    id: "reason-button",
+    name: "ReasonButton",
+    principle:
+      "A disabled button swallows the press from the one person who needs an explanation. This one stays focusable, and pressing it tells you what is in the way.",
+    file: "reason-button.tsx",
+  },
+  {
+    id: "middle-truncate",
+    name: "MiddleTruncate",
+    principle:
+      "Names in a list often share a beginning, so cutting the end makes them all look the same. The head shrinks and the tail refuses to, in CSS alone, with nothing to measure.",
+    file: "middle-truncate.tsx",
+  },
+  {
     id: "copy-button",
     name: "CopyButton",
     principle:
