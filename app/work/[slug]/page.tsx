@@ -9,6 +9,7 @@ import { site, SITE_URL } from "../../../data/site";
 import { BrowserFrame } from "../../../components/craft/browser-frame";
 import { StatusPill } from "../../../components/craft/status-pill";
 import { AnimatedNumber } from "../../../components/craft/animated-number";
+import OtherWork from "../../../components/site/other-work";
 import { cn } from "../../../lib/cn";
 
 // Next 15 passes route params as a promise.
@@ -63,7 +64,6 @@ export default async function CaseStudy({ params }: Params) {
     ],
   };
 
-  const others = products.filter((o) => o.slug !== p.slug);
   const learned = notes.filter((n) => n.from === p.slug);
 
   return (
@@ -319,25 +319,7 @@ export default async function CaseStudy({ params }: Params) {
         </section>
       )}
 
-      <nav aria-label="Other work" className="mt-20 border-t border-line pt-8">
-        <p className="label mb-4">Other work</p>
-        <ul className="grid gap-2 sm:grid-cols-3">
-          {others.map((o) => (
-            <li key={o.slug}>
-              <Link
-                href={`/work/${o.slug}`}
-                className="group flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-4 py-3 transition-[background-color,border-color] duration-fast ease-out hover:border-line-strong hover:bg-surface-hover"
-              >
-                <span className="text-[14px] font-medium lower">{o.name}</span>
-                <ArrowUpRight
-                  size={14}
-                  className="shrink-0 text-dim transition-transform duration-fast ease-out group-hover:-translate-y-px group-hover:translate-x-px"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <OtherWork current={p.slug} />
     </article>
   );
 }
