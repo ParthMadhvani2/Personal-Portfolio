@@ -17,7 +17,7 @@ const PAGES = [
   "/resume",
   "/nope",
 ];
-const WIDTHS = [320, 360, 390, 414, 640, 768, 1024, 1280, 1536, 1920];
+const WIDTHS = [320, 360, 390, 414, 430, 480, 640, 768, 1024, 1280, 1536, 1920];
 
 function probe(doc, win) {
   const d = doc.documentElement,
