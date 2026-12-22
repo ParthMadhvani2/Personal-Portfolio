@@ -20,6 +20,7 @@ export { HoldToConfirm } from "./hold-to-confirm";
 export { AnimatedNumber } from "./animated-number";
 export { SpotlightCard } from "./spotlight-card";
 export { Marquee } from "./marquee";
+export { SharedCount } from "./shared-count";
 export { Sheet } from "./sheet";
 export { Squircle, squirclePolygon } from "./squircle";
 export { CommandMenu } from "./command-menu";
