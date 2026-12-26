@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { crafts, craftById } from "../../../data/crafts";
 import { site, SITE_URL } from "../../../data/site";
+import { craftPrompt } from "../../../lib/craft-prompt";
 import { craftSource } from "../../../lib/craft-source";
+import { CopyButton } from "../../../components/craft/copy-button";
 import CodeBlock from "../../../components/site/code-block";
 import CraftStage from "../../../components/site/craft-stage";
 
@@ -45,7 +47,8 @@ export default async function CraftPage({ params }: Params) {
   const c = craftById((await params).id);
   if (!c) notFound();
 
-  const { files, packages } = craftSource(c.file);
+  const source = craftSource(c.file);
+  const { files, packages } = source;
   const at = crafts.indexOf(c);
   const previous = crafts[(at - 1 + crafts.length) % crafts.length];
   const next = crafts[(at + 1) % crafts.length];
@@ -69,6 +72,17 @@ export default async function CraftPage({ params }: Params) {
         {/* Not lowercased: this is the name you import. */}
         <h1 className="display text-[clamp(2.1rem,5.4vw,3.5rem)]">{c.name}</h1>
         <p className="prose-body mt-4">{c.principle}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <CopyButton
+            value={craftPrompt(c, source)}
+            label="Copy prompt for your agent"
+            done="Copied, now paste it"
+            className="h-11 border-fg bg-fg px-4 text-[14px] text-bg hover:bg-fg/90 hover:text-bg data-[copied]:border-fg data-[copied]:text-bg"
+          />
+          <p className="text-[14px] text-muted">
+            The code, packages and styles in one message.
+          </p>
+        </div>
       </header>
 
       <CraftStage

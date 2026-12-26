@@ -167,7 +167,7 @@ export const crafts: CraftMeta[] = [
     name: "StatusPill",
     caption: "A colour always has a word beside it",
     principle:
-      "The pulse lives on a pseudo-ring rather than the dot, so reduced motion can drop the ring without the dot going with it. Status is never carried by colour alone.",
+      "The pulse lives on its own ring rather than the dot, so reduced motion can drop the ring without the dot going with it. Status is never carried by colour alone.",
     file: "status-pill.tsx",
   },
   {
