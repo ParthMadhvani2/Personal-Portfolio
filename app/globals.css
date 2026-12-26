@@ -431,6 +431,88 @@ body {
   }
 }
 
+/* Pictures in the stack of layers (home). Every part is drawn where it ends up;
+   these only say where it comes from, so with no data-play the finished picture
+   is simply there. --d is when a part starts. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-play="paused"] {
+    --play: paused;
+  }
+  [data-play]
+    :is(
+      .pic-in,
+      .pic-out,
+      .pic-press,
+      .pic-draw,
+      .pic-fill,
+      .pic-lit,
+      .pic-match
+    ) {
+    animation: var(--pic) backwards;
+    animation-delay: var(--d, 0ms);
+    animation-play-state: var(--play, running);
+  }
+  .pic-in {
+    --pic: pic-in 380ms var(--ease-out);
+  }
+  .pic-out {
+    --pic: pic-out 200ms var(--ease-out);
+  }
+  .pic-press {
+    --pic: pic-press 260ms var(--ease-out);
+  }
+  .pic-draw {
+    stroke-dasharray: 1;
+    --pic: pic-draw 520ms var(--ease-in-out);
+  }
+  .pic-fill {
+    --pic: pic-fill 460ms var(--ease-in-out);
+  }
+  .pic-lit {
+    --pic: pic-lit 200ms var(--ease-out);
+  }
+  .pic-match {
+    --pic: pic-match 260ms var(--ease-out);
+  }
+}
+
+@keyframes pic-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+@keyframes pic-out {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes pic-press {
+  50% {
+    transform: scale(0.9);
+  }
+}
+@keyframes pic-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pic-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pic-lit {
+  from {
+    background-color: rgb(var(--border));
+  }
+}
+@keyframes pic-match {
+  from {
+    background-color: rgb(var(--bg-subtle));
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Accessibility
    Reduced motion means gentler, not absent. Opacity survives; travel does not.
