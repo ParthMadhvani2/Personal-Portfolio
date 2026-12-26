@@ -6,6 +6,7 @@ import { crafts, craftById } from "../../../data/crafts";
 import { site, SITE_URL } from "../../../data/site";
 import { craftSource } from "../../../lib/craft-source";
 import CodeBlock from "../../../components/site/code-block";
+import CraftCompare from "../../../components/site/craft-compare";
 import CraftStage from "../../../components/site/craft-stage";
 
 // Sources are read at build time, so the code on the page is always the code
@@ -75,6 +76,8 @@ export default async function CraftPage({ params }: Params) {
         craft={c}
         className="mt-10 min-h-[340px] rounded-lg sm:min-h-[400px]"
       />
+
+      {c.compare ? <CraftCompare id={c.id} text={c.compare} /> : null}
 
       {/* min-w-0 on both children: a grid item defaults to min-width:auto, so
           a long code line would widen the track and push the page sideways. */}
