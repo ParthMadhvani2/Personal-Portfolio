@@ -14,6 +14,8 @@ export { CountField } from "./count-field";
 export { ReasonButton } from "./reason-button";
 export { ReviewQueue } from "./review-queue";
 export type { Draft } from "./review-queue";
+export { LeadTable } from "./lead-table";
+export type { Lead } from "./lead-table";
 export { MiddleTruncate } from "./middle-truncate";
 export { StatusPill } from "./status-pill";
 export { Tooltip, TooltipProvider } from "./tooltip";

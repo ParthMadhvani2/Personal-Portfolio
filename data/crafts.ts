@@ -138,6 +138,25 @@ export const crafts: CraftMeta[] = [
     fill: true,
   },
   {
+    id: "lead-table",
+    name: "LeadTable",
+    caption: "Fills in without moving under you",
+    principle:
+      "Every row is its full height before anything in it arrives, so the list never shifts while you read. New scores wait as well: the order changes when you ask for it, not when the data does.",
+    file: "lead-table.tsx",
+    wide: true,
+  },
+  {
+    id: "theme-toggle",
+    name: "ThemeToggle",
+    caption: "The theme spreads out from the button",
+    principle:
+      "The new theme wipes in as a circle centred on the button you just pressed, so the change is anchored to its cause. Degrades to a plain flip without View Transitions.",
+    file: "theme-toggle.tsx",
+    setup:
+      "Run themeScript from lib/theme-script.ts in your <head>, so a saved theme is applied before the first paint.",
+  },
+  {
     id: "copy-button",
     name: "CopyButton",
     caption: "One icon turning into another",
@@ -178,16 +197,6 @@ export const crafts: CraftMeta[] = [
       "Fires once on scroll, then disconnects. A page-load entrance below the fold plays to nobody, and it strands content at opacity 0 anywhere animations are paused.",
     file: "reveal.tsx",
     fill: true,
-  },
-  {
-    id: "theme-toggle",
-    name: "ThemeToggle",
-    caption: "The theme spreads out from the button",
-    principle:
-      "The new theme wipes in as a circle centred on the button you just pressed, so the change is anchored to its cause. Degrades to a plain flip without View Transitions.",
-    file: "theme-toggle.tsx",
-    setup:
-      "Run themeScript from lib/theme-script.ts in your <head>, so a saved theme is applied before the first paint.",
   },
 ];
 
