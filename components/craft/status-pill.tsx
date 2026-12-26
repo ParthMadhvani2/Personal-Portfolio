@@ -10,7 +10,7 @@ type Props = {
 /**
  * A small labelled status dot.
  *
- * The pulse is a pseudo-element ring rather than an animation on the dot
+ * The pulse is a ring of its own rather than an animation on the dot
  * itself, so the dot stays crisp and the ring can be dropped entirely under
  * reduced motion without the dot vanishing with it. Status is never carried by
  * colour alone: the label always says what the colour means.
