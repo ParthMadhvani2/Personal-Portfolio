@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bell, Keyboard, Settings2, Trash2 } from "lucide-react";
 // Lucide dropped brand marks in 1.0; Feather is the set it was forked from,
 // so the GitHub mark matches the stroke style of the icons beside it.
@@ -8,6 +8,7 @@ import { FiGithub } from "react-icons/fi";
 import { cn } from "../../lib/cn";
 import { AnimatedNumber } from "../craft/animated-number";
 import { CountField } from "../craft/count-field";
+import { LeadTable, type Lead } from "../craft/lead-table";
 import { MiddleTruncate } from "../craft/middle-truncate";
 import { ReasonButton } from "../craft/reason-button";
 import { ReviewQueue, type Draft } from "../craft/review-queue";
@@ -124,6 +125,107 @@ const DRAFTS: Draft[] = [
 const ReviewDemo = () => (
   <ReviewQueue items={DRAFTS} finishLabel="Start again" />
 );
+
+/** Made-up people at made-up companies. */
+const LEADS: Required<Lead>[] = [
+  {
+    id: "larkfield",
+    name: "Priya Raman",
+    role: "Operations, Larkfield Foods",
+    email: "priya@larkfield.example",
+    fit: 41,
+  },
+  {
+    id: "tiles",
+    name: "Jonas Weber",
+    role: "Owner, Weber Tiles",
+    email: null,
+    fit: 74,
+  },
+  {
+    id: "dental",
+    name: "Amara Obi",
+    role: "Manager, Northgate Dental",
+    email: "amara.obi@northgate.example",
+    fit: 88,
+  },
+  {
+    id: "cycles",
+    name: "Luca Ferri",
+    role: "Founder, Ferri Cycles",
+    email: "luca@ferricycles.example",
+    fit: 63,
+  },
+  {
+    id: "supply",
+    name: "Hannah Cole",
+    role: "Buyer, Coldwater Supply",
+    email: "hannah.cole@coldwater.example",
+    fit: 95,
+  },
+  {
+    id: "roofing",
+    name: "Diego Santos",
+    role: "Site lead, Santos Roofing",
+    email: "diego@santosroofing.example",
+    fit: 57,
+  },
+];
+
+const FIELDS = ["role", "email", "fit"] as const;
+/** The first row is there from the start, so the table explains itself. */
+const FIRST_ROW: number = FIELDS.length;
+const LAST = LEADS.length * FIELDS.length;
+
+function LeadDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  const [run, setRun] = useState(0);
+  const [found, setFound] = useState(FIRST_ROW);
+  const done = found === LAST;
+
+  // Only while it is on screen, or it would finish before anyone got there.
+  useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), {
+      threshold: 0.4,
+    });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!seen || done) return;
+    const timer = setTimeout(() => setFound((n) => n + 1), 420);
+    return () => clearTimeout(timer);
+  }, [seen, done, found]);
+
+  const leads = LEADS.map((lead, row) => {
+    const known: Lead = { id: lead.id, name: lead.name };
+    FIELDS.forEach((field, i) => {
+      if (row * FIELDS.length + i < found) {
+        Object.assign(known, { [field]: lead[field] });
+      }
+    });
+    return known;
+  });
+
+  return (
+    <div ref={ref} className="grid justify-items-center gap-2">
+      <LeadTable key={run} leads={leads} />
+      <button
+        type="button"
+        onClick={() => {
+          setRun((n) => n + 1);
+          setFound(FIRST_ROW);
+        }}
+        className="h-11 rounded-md px-3 text-[13px] font-medium text-muted transition-[transform,color] duration-fast ease-out hover:text-fg active:scale-[0.97]"
+      >
+        Fill it again
+      </button>
+    </div>
+  );
+}
 
 const PRICE_STEPS = [
   { from: 5, each: 25 },
@@ -469,6 +571,7 @@ function StatusDemo() {
 const registry: Record<string, React.ComponentType> = {
   "shared-count": SharedCount,
   "review-queue": ReviewDemo,
+  "lead-table": LeadDemo,
   "copy-button": CopyDemo,
   tooltip: TooltipDemo,
   "segmented-control": SegmentedDemo,

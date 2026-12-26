@@ -1,6 +1,6 @@
 # craft
 
-Twenty interaction components, plus the two primitives they build on.
+Twenty-one interaction components, plus the two primitives they build on.
 Kept portable on purpose.
 
 Live demos with source: [parthmadhvani2.vercel.app/crafts](https://parthmadhvani2.vercel.app/crafts)
@@ -50,6 +50,7 @@ silently paints nothing.
 | `CopyButton`       | Copy with confirmation            | Blur-masked state morph.                                                |
 | `HoldToConfirm`    | Press-and-hold destructive action | Asymmetric timing, clip-path fill.                                      |
 | `Kbd`              | Keyboard key                      | Resolves `mod` to ⌘ or Ctrl after mount.                                |
+| `LeadTable`        | Table that fills in as you read   | Sizes held from the start. Re-sorts only when asked.                    |
 | `Marquee`          | Infinite ticker                   | Linear by necessity. Stops under reduced motion.                        |
 | `MiddleTruncate`   | Cuts the middle, not the end      | CSS only. Server-safe. Never starts an ending mid-word.                 |
 | `ReasonButton`     | Button that explains a refusal    | `aria-disabled`, so it stays focusable.                                 |
