@@ -1,12 +1,36 @@
 "use client";
 
 import { useRef, useState } from "react";
+import {
+  ChevronDown,
+  Database,
+  Globe,
+  Layers,
+  PanelsTopLeft,
+  ShieldCheck,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "../../lib/cn";
+import { useInView } from "../craft/use-in-view";
 import Section from "./section";
+import {
+  ApiPicture,
+  BillingPicture,
+  JobsPicture,
+  MarketingPicture,
+  MobilePicture,
+  WebPicture,
+} from "./surface-pictures";
 
 type Layer = {
   id: string;
   name: string;
+  icon: LucideIcon;
+  /** What the picture shows, short enough to sit beside the name. */
+  shows: string;
+  picture: () => React.ReactNode;
+  tone: string;
   /** What actually gets built at this layer. */
   detail: string;
   stack: string[];
@@ -18,6 +42,10 @@ const layers: Layer[] = [
   {
     id: "marketing",
     name: "Marketing site",
+    icon: Globe,
+    shows: "A page for each kind of customer",
+    picture: MarketingPicture,
+    tone: "tone-amber",
     detail:
       "The page the product launches behind. Programmatic landing pages per vertical, a sitemap generated from the routes, free standalone tools as the top of funnel, and copy written to be read rather than to hit a keyword.",
     stack: ["Astro", "TanStack Start", "Structured data"],
@@ -26,6 +54,10 @@ const layers: Layer[] = [
   {
     id: "web",
     name: "Web app",
+    icon: PanelsTopLeft,
+    shows: "Every state designed",
+    picture: WebPicture,
+    tone: "tone-blue",
     detail:
       "Server-rendered at the edge, with a token-based design system underneath so a colour or radius changes in one place. Empty states, loading states and error states are designed, not discovered in QA.",
     stack: ["React 19", "TanStack Start", "Tailwind v4", "Radix", "Zod"],
@@ -33,6 +65,10 @@ const layers: Layer[] = [
   {
     id: "mobile",
     name: "Mobile app",
+    icon: Smartphone,
+    shows: "One codebase, two phones",
+    picture: MobilePicture,
+    tone: "tone-orange",
     detail:
       "One Expo codebase for iPhone and Android, with real-time sync and haptics. Accessibility hooks are read on mount, so Reduce Motion and Reduce Transparency actually change what renders.",
     stack: ["Expo 58", "React Native 0.88", "MMKV", "expo-haptics", "EAS"],
@@ -40,6 +76,10 @@ const layers: Layer[] = [
   {
     id: "api",
     name: "API",
+    icon: Database,
+    shows: "Reads only the rows it needs",
+    picture: ApiPicture,
+    tone: "tone-violet",
     detail:
       "Django and DRF, or Express where the workload is streaming. Idempotent webhook handlers, soft deletes, and indexes designed against the queries that actually run rather than added after the first slow page.",
     stack: ["Django 5", "DRF", "Express", "SSE", "PostgreSQL"],
@@ -47,6 +87,10 @@ const layers: Layer[] = [
   {
     id: "jobs",
     name: "Background work",
+    icon: Layers,
+    shows: "Runs without anyone pressing a button",
+    picture: JobsPicture,
+    tone: "tone-amber",
     detail:
       "Scheduled scrapes, LLM classification over every new row, and email. Queued through Celery on Redis, with prompts costed per row because this runs continuously, not on a button press.",
     stack: ["Celery", "Redis", "OpenAI", "Apify", "Sequenzy"],
@@ -54,6 +98,10 @@ const layers: Layer[] = [
   {
     id: "billing",
     name: "Billing and auth",
+    icon: ShieldCheck,
+    shows: "Checked before a plan starts",
+    picture: BillingPicture,
+    tone: "tone-blue",
     detail:
       "Multi-tier subscriptions with signature-verified webhooks, JWT cookies with refresh rotation, Google OAuth, and Fernet-encrypted storage for third-party tokens.",
     stack: ["Dodo Payments", "JWT", "Google OAuth", "Fernet"],
@@ -61,17 +109,41 @@ const layers: Layer[] = [
   },
 ];
 
+/** Room for the top bar when a card has to be scrolled back into view. */
+const TOP = 76;
+
 /**
- * An explorer list: a keyboard-navigable set of rows on the left, one detail
- * panel on the right that crossfades between them.
+ * A stack of cards with one always open.
  *
- * The crossfade carries a couple of pixels of blur while it swaps. Without it
- * you briefly see two paragraphs stacked on each other and the eye reads two
- * objects; with it, one panel appears to become the other.
+ * The open card is a little wider and lifted, so the closed ones read as the
+ * rest of the pile. One closes on the same curve the other opens on, so the
+ * height of the stack holds and the page underneath does not jump.
  */
 export default function Surfaces() {
   const [active, setActive] = useState(layers[0].id);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  // How many times each card has been opened. It keys the picture, so opening a
+  // card again plays it from the start.
+  const [opened, setOpened] = useState<Record<string, number>>({});
+  const [stack, { armed, inView }] = useInView<HTMLUListElement>(-220);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function open(i: number) {
+    const from = layers.findIndex((l) => l.id === active);
+    if (i === from) return;
+
+    // Closing a card above moves this one up by that card's height. On a phone
+    // that can carry the card you just tapped off the top of the screen.
+    const closing = document.getElementById(`surface-${active}`);
+    const button = buttons.current[i];
+    if (i > from && closing && button) {
+      const top = button.getBoundingClientRect().top - closing.offsetHeight;
+      if (top < TOP) window.scrollBy({ top: top - TOP, behavior: "smooth" });
+    }
+
+    const { id } = layers[i];
+    setActive(id);
+    setOpened((o) => ({ ...o, [id]: (o[id] ?? 0) + 1 }));
+  }
 
   function onKeyDown(e: React.KeyboardEvent, i: number) {
     const last = layers.length - 1;
@@ -83,11 +155,15 @@ export default function Surfaces() {
     }[e.key];
     if (next === undefined) return;
     e.preventDefault();
-    setActive(layers[next].id);
-    tabs.current[next]?.focus();
+    buttons.current[next]?.focus();
   }
 
-  const current = layers.find((l) => l.id === active) ?? layers[0];
+  /** The first picture waits for the reader. The others play when opened. */
+  function play(id: string) {
+    if (opened[id]) return "running";
+    if (id === layers[0].id && armed) return inView ? "running" : "paused";
+    return undefined;
+  }
 
   return (
     <Section
@@ -99,104 +175,129 @@ export default function Surfaces() {
         </>
       }
     >
-      <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <ul
-          className="bg-surface p-2"
-          role="tablist"
-          aria-label="Layers of a product"
-          aria-orientation="vertical"
-        >
-          {layers.map((l, i) => {
-            const selected = l.id === active;
-            return (
-              <li key={l.id} role="presentation">
+      <ul ref={stack} className="space-y-2 [overflow-anchor:none]">
+        {layers.map((l, i) => {
+          const selected = l.id === active;
+          const Icon = l.icon;
+          const Picture = l.picture;
+          return (
+            <li
+              key={l.id}
+              className={cn(
+                "rounded-lg border border-line bg-surface",
+                "transition-[margin,box-shadow] duration-[360ms] ease-drawer",
+                selected ? "mx-0 shadow-md" : "mx-2 sm:mx-5",
+              )}
+            >
+              <h3>
                 <button
                   ref={(el) => {
-                    tabs.current[i] = el;
+                    buttons.current[i] = el;
                   }}
-                  id={`surface-tab-${l.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onKeyDown={(e) => onKeyDown(e, i)}
+                  id={`surface-button-${l.id}`}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="surface-detail"
-                  onClick={() => setActive(l.id)}
+                  aria-expanded={selected}
+                  aria-controls={`surface-${l.id}`}
+                  // One card is always open, so the open one cannot be closed.
+                  aria-disabled={selected || undefined}
+                  onClick={() => open(i)}
+                  onKeyDown={(e) => onKeyDown(e, i)}
                   className={cn(
-                    "group relative flex w-full items-center gap-3 rounded-md px-3 py-3 text-left",
+                    "group flex min-h-[56px] w-full items-center gap-3 rounded-[13px] px-3 text-left sm:px-4",
                     "transition-[background-color,transform] duration-fast ease-out",
-                    "active:scale-[0.99]",
-                    selected ? "bg-bg-subtle" : "hover:bg-bg-subtle/60",
+                    selected
+                      ? "cursor-default"
+                      : "hover:bg-surface-hover active:scale-[0.99]",
                   )}
                 >
                   <span
                     className={cn(
-                      "text-[14px] font-medium transition-colors duration-fast ease-out",
-                      selected ? "text-fg" : "text-muted",
+                      "grid h-8 w-8 shrink-0 place-items-center rounded-md transition-colors duration-slow ease-out",
+                      selected
+                        ? cn(l.tone, "text-fg")
+                        : "bg-bg-subtle text-dim",
+                    )}
+                  >
+                    <Icon size={16} aria-hidden />
+                  </span>
+                  <span
+                    className={cn(
+                      "title text-[15px] transition-colors duration-slow ease-out",
+                      selected ? "text-fg" : "text-muted group-hover:text-fg",
                     )}
                   >
                     {l.name}
                   </span>
-                  {/* Selection marker slides rather than blinking between rows. */}
-                  <span
+                  <span className="ml-auto hidden text-[13px] text-dim sm:block">
+                    {l.shows}
+                  </span>
+                  <ChevronDown
+                    size={16}
                     aria-hidden
                     className={cn(
-                      "ml-auto h-1.5 w-1.5 rounded-full bg-accent",
-                      "transition-[opacity,transform] duration-slow ease-out",
-                      selected
-                        ? "scale-100 opacity-100"
-                        : "scale-[0.4] opacity-0",
+                      "ml-auto shrink-0 text-dim transition-[transform,opacity] duration-slow ease-out sm:ml-0",
+                      selected && "rotate-180 opacity-40",
                     )}
                   />
                 </button>
-              </li>
-            );
-          })}
-        </ul>
+              </h3>
 
-        <div
-          id="surface-detail"
-          role="tabpanel"
-          aria-labelledby={`surface-tab-${current.id}`}
-          tabIndex={0}
-          className="relative min-h-[280px] bg-surface p-5 sm:p-6"
-        >
-          {layers.map((l) => (
-            <div
-              key={l.id}
-              aria-hidden={l.id !== current.id}
-              className={cn(
-                "transition-[opacity,filter] duration-[220ms] ease-out",
-                l.id === current.id
-                  ? "opacity-100 blur-0"
-                  : "pointer-events-none absolute inset-0 p-5 opacity-0 blur-[4px] sm:p-6",
-              )}
-            >
-              <h3 className="title text-[17px] lower">{l.name}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted">
-                {l.detail}
-              </p>
-
-              {l.note ? (
-                <p className="mt-4 text-[13px] leading-relaxed text-dim">
-                  {l.note}
-                </p>
-              ) : null}
-
-              <ul className="mt-5 flex flex-wrap gap-1.5">
-                {l.stack.map((s) => (
-                  <li
-                    key={s}
-                    className="rounded-sm border border-line bg-bg-subtle px-2 py-1 font-mono text-[11px] text-dim"
-                  >
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
+              <div
+                id={`surface-${l.id}`}
+                role="region"
+                // Not `visibility`: under reduced motion every element gets a
+                // tiny transition, and an inherited one lands a level a frame.
+                inert={!selected}
+                aria-labelledby={`surface-button-${l.id}`}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-[360ms] ease-drawer",
+                  selected
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="grid gap-5 p-2 pt-0 sm:p-3 sm:pt-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-8">
+                    <div
+                      key={opened[l.id] ?? 0}
+                      aria-hidden
+                      data-play={play(l.id)}
+                      className={cn(
+                        "grid h-[288px] place-items-center rounded-md px-4 md:h-[324px]",
+                        l.tone,
+                      )}
+                    >
+                      <div className="grid w-full place-items-center md:w-[90%] md:scale-110">
+                        <Picture />
+                      </div>
+                    </div>
+                    <div className="px-2 pb-4 md:self-center md:py-4 md:pl-0 md:pr-6">
+                      <p className="text-[15px] leading-relaxed text-muted">
+                        {l.detail}
+                      </p>
+                      {l.note ? (
+                        <p className="mt-3 text-[13px] leading-relaxed text-dim">
+                          {l.note}
+                        </p>
+                      ) : null}
+                      <ul className="mt-5 flex flex-wrap gap-1.5">
+                        {l.stack.map((s) => (
+                          <li
+                            key={s}
+                            className="rounded-sm border border-line bg-bg-subtle px-2 py-1 font-mono text-[11px] text-muted"
+                          >
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 }
