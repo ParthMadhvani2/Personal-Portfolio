@@ -17,6 +17,16 @@ export type CraftMeta = {
   wide?: boolean;
   /** Anything a copy needs beyond its files. */
   setup?: string;
+  /** The same thing done the usual way, side by side. Drawn in craft-compare. */
+  compare?: Comparison;
+};
+
+export type Comparison = {
+  /** What to do to see the difference. */
+  tryIt: string;
+  /** What each side ends up showing. */
+  without: string;
+  with: string;
 };
 
 export const crafts: CraftMeta[] = [
@@ -52,6 +62,11 @@ export const crafts: CraftMeta[] = [
     principle:
       "Clear a box that clamps as you type and it snaps back to 1, so typing 12 gives you 112. This one keeps your draft as you typed it and tidies up when you leave.",
     file: "count-field.tsx",
+    compare: {
+      tryIt: "Clear each box and type 12, or let the button do it.",
+      without: "The box puts a 1 back, so 12 becomes 112.",
+      with: "The box waits for you to finish.",
+    },
   },
   {
     id: "browser-frame",
@@ -69,6 +84,11 @@ export const crafts: CraftMeta[] = [
     principle:
       "Only the digits that changed roll. Tabular figures stop the layout twitching mid-roll, which is why most hand-rolled counters look unstable.",
     file: "animated-number.tsx",
+    compare: {
+      tryIt: "Start the count and watch the word beside each number.",
+      without: "The word moves with every digit.",
+      with: "Every digit takes the same space.",
+    },
   },
   {
     id: "squircle",
@@ -102,6 +122,11 @@ export const crafts: CraftMeta[] = [
     principle:
       "A disabled button swallows the press from the one person who needs an explanation. This one stays focusable, and pressing it tells you what is in the way.",
     file: "reason-button.tsx",
+    compare: {
+      tryIt: "Press both buttons.",
+      without: "Nothing happens, and Tab skips it.",
+      with: "It says what is in the way.",
+    },
   },
   {
     id: "middle-truncate",
@@ -111,6 +136,11 @@ export const crafts: CraftMeta[] = [
       "Names in a list often share a beginning, so cutting the end makes them all look the same. The head shrinks and the tail refuses to, in CSS alone, with nothing to measure.",
     file: "middle-truncate.tsx",
     fill: true,
+    compare: {
+      tryIt: "Change the width and read the three names on each side.",
+      without: "Three names that read the same.",
+      with: "The part that differs is still there.",
+    },
   },
   {
     id: "hold-to-confirm",
@@ -119,6 +149,11 @@ export const crafts: CraftMeta[] = [
     principle:
       "Slow going in, snappy coming back: deliberate where the user is deciding, immediate where the system is responding. The fill is a clip-path, so it never reflows.",
     file: "hold-to-confirm.tsx",
+    compare: {
+      tryIt: "Press each button once, quickly.",
+      without: "One slip and it is gone.",
+      with: "A slip does nothing.",
+    },
   },
   {
     id: "sheet",
