@@ -50,7 +50,7 @@ Visitors mostly arrive on a phone or laptop from a social profile, often in a hu
 - Four launched on Product Hunt, June to July 2026.
 - 5,619 organic search clicks over the three months to 19 December 2026 (SnapCount 4,595, Embers 787, Hood Cleaning Report 237), read from Google Search Console on 22 December 2026.
 - Live-site screenshots in `public/shots/`; Diam Jewels blocks headless capture and has none.
-- Twenty interaction components with source in `components/craft/`.
+- Twenty-one interaction components with source in `components/craft/`.
 - Fourteen short notes in `data/notes.ts`.
 - Diam Jewels' owned surfaces, build detail and stack are unknown and deliberately left empty. Do not invent them.
 - No testimonials, client quotes or press exist. Do not fabricate any.
