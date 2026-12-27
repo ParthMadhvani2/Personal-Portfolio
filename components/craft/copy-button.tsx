@@ -9,6 +9,8 @@ type Props = {
   value: string;
   /** Optional visible label. Omit for an icon-only button. */
   label?: string;
+  /** What the label turns into once copied. */
+  done?: string;
   className?: string;
   /** How long the confirmed state holds, in ms. */
   timeout?: number;
@@ -25,7 +27,13 @@ type Props = {
  * Press feedback is `scale(0.97)` on `:active` so the button answers the press
  * itself, not the async result.
  */
-export function CopyButton({ value, label, className, timeout = 1600 }: Props) {
+export function CopyButton({
+  value,
+  label,
+  done = "copied",
+  className,
+  timeout = 1600,
+}: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -47,11 +55,16 @@ export function CopyButton({ value, label, className, timeout = 1600 }: Props) {
     timer.current = setTimeout(() => setCopied(false), timeout);
   }
 
+  // A label that already starts with "copy" is the whole name.
+  const name = /^copy\b/i.test(label ?? "")
+    ? label
+    : `Copy ${label ?? "to clipboard"}`;
+
   return (
     <button
       type="button"
       onClick={copy}
-      aria-label={copied ? "Copied" : `Copy ${label ?? "to clipboard"}`}
+      aria-label={copied ? "Copied" : name}
       data-copied={copied || undefined}
       className={cn(
         "group relative inline-flex h-8 select-none items-center gap-1.5 rounded-md",
@@ -76,10 +89,10 @@ export function CopyButton({ value, label, className, timeout = 1600 }: Props) {
         <span className="relative block">
           <span className="invisible" aria-hidden>
             {/* reserves the wider of the two labels, so no layout shift on swap */}
-            {label.length >= 6 ? label : "copied"}
+            {label.length >= done.length ? label : done}
           </span>
           <Label show={!copied}>{label}</Label>
-          <Label show={copied}>copied</Label>
+          <Label show={copied}>{done}</Label>
         </span>
       ) : null}
 
@@ -123,7 +136,7 @@ function Label({
     <span
       aria-hidden
       className={cn(
-        "absolute inset-0 whitespace-nowrap transition-[opacity,filter] duration-[200ms] ease-out",
+        "absolute inset-0 whitespace-nowrap text-left transition-[opacity,filter] duration-[200ms] ease-out",
         show ? "opacity-100 blur-0" : "opacity-0 blur-[3px]",
       )}
     >
