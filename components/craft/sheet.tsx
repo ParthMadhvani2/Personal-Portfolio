@@ -41,6 +41,10 @@ const CLOSE_FRACTION = 0.45; // or drag past this share of the sheet's height
  * follows your finger again from wherever it currently is, because the spring
  * animates from the on-screen value rather than a logical target.
  *
+ * **Measured in its own height.** 0 is open and 1 is closed, never pixels. A
+ * phone turned upright wraps the text onto more lines, and a closed position
+ * kept in pixels would leave the top of the taller sheet in view.
+ *
  * Note: the whole panel is the drag surface, which is right for short sheets
  * and wrong for scrollable ones. If you put a scroll region inside, move the
  * pointer handlers onto the grab handle and only allow the drag to start when
@@ -55,42 +59,43 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     active: false,
     pointerId: -1,
     startPointerY: 0,
-    startY: 0,
+    start: 0,
     history: [] as { y: number; t: number }[],
   });
 
-  const paint = useCallback((y: number) => {
+  const paint = useCallback((at: number) => {
     const el = panel.current;
     if (!el) return;
-    el.style.transform = `translate3d(0, ${y}px, 0)`;
-    const h = el.offsetHeight || 1;
+    el.style.transform = `translate3d(0, ${at * 100}%, 0)`;
+    // Out of sight is out of reach too, or Tab would walk through it.
+    el.style.visibility = at < 1 ? "visible" : "hidden";
     // Scrim opacity tracks the sheet, so the background dims continuously
     // during the drag instead of only at the end.
-    scrim.current?.style.setProperty("opacity", String(Math.max(0, 1 - y / h)));
+    scrim.current?.style.setProperty("opacity", String(Math.max(0, 1 - at)));
   }, []);
 
-  const y = useSpring(9999, { bounce: 0, duration: 0.38 }, paint);
-
-  const height = () => panel.current?.offsetHeight ?? 0;
+  const shut = useSpring(
+    1,
+    { bounce: 0, duration: 0.38, restDelta: 0.0001 },
+    paint,
+  );
 
   // Open / close. Bounce stays at 0 here: nothing the user did carried
   // momentum, so overshoot would be decoration pretending to be physics.
   const mounted = useRef(false);
   useEffect(() => {
-    const settle = () => height() || window.innerHeight;
+    const to = open ? 0 : 1;
     if (reduced || !mounted.current) {
       mounted.current = true;
-      y.jump(open ? 0 : settle());
+      shut.jump(to);
       return;
     }
-    if (open) {
-      const h = height() || window.innerHeight;
-      if (y.value.current > h - 1) y.jump(h);
-      y.set(0);
-    } else {
-      y.set(height() || window.innerHeight);
-    }
-  }, [open, y, reduced]);
+    // Thrown past the bottom, it comes back from the edge, not from below it.
+    if (open && shut.value.current > 1) shut.jump(1);
+    // Now, not on the first frame, so a caller can move focus straight into it.
+    if (open) panel.current?.style.setProperty("visibility", "visible");
+    shut.set(to);
+  }, [open, shut, reduced]);
 
   // Escape, and a scroll lock that does not reflow the page.
   useEffect(() => {
@@ -119,14 +124,14 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     } catch {
       /* uncaptured drag still tracks while the pointer is over the sheet */
     }
-    y.stop(); // take over from any in-flight animation, at its current value
+    shut.stop(); // take over from any in-flight animation, at its current value
     drag.current = {
       active: true,
       pointerId: e.pointerId,
       startPointerY: e.clientY,
       // Anchor to wherever the sheet currently *is* on screen. Grab one
       // mid-flight and it keeps its position instead of jumping to a target.
-      startY: y.value.current,
+      start: shut.value.current,
       history: [{ y: e.clientY, t: performance.now() }],
     };
   }
@@ -139,10 +144,9 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
 
     // Pure delta: the sheet moves exactly as far as the finger did, from
     // wherever it was grabbed.
-    const raw = d.startY + (e.clientY - d.startPointerY);
+    const raw = d.start + (e.clientY - d.startPointerY) / el.offsetHeight;
     // Past the top, resist rather than stop.
-    const next = raw < 0 ? rubberband(raw, el.offsetHeight) : raw;
-    y.jump(next);
+    shut.jump(raw < 0 ? rubberband(raw, 1) : raw);
 
     d.history.push({ y: e.clientY, t: performance.now() });
     if (d.history.length > 6) d.history.shift();
@@ -153,25 +157,25 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     if (!d.active || e.pointerId !== d.pointerId) return;
     d.active = false;
 
-    const h = height() || 1;
+    const h = panel.current?.offsetHeight || 1;
     const first = d.history[0];
     const last = d.history[d.history.length - 1];
     const dt = Math.max(1, last.t - first.t);
     const velocity = ((last.y - first.y) / dt) * 1000; // px/s, downward positive
 
     // Where would it land? Decide from the projection, not the release point.
-    const landing = y.value.current + project(velocity);
+    const landing = shut.value.current + project(velocity) / h;
     const dismiss =
       velocity > CLOSE_VELOCITY ||
-      (velocity > -CLOSE_VELOCITY && landing > h * CLOSE_FRACTION);
+      (velocity > -CLOSE_VELOCITY && landing > CLOSE_FRACTION);
 
     // Hand the finger's velocity to the spring. A little bounce is earned here
     // and only here, because the motion that follows continues a real throw.
     if (dismiss) {
-      y.set(h, { velocity });
+      shut.set(1, { velocity: velocity / h });
       onClose();
     } else {
-      y.set(0, { velocity });
+      shut.set(0, { velocity: velocity / h });
     }
   }
 
@@ -196,7 +200,7 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        style={{ transform: "translate3d(0, 100%, 0)" }}
+        style={{ transform: "translate3d(0, 100%, 0)", visibility: "hidden" }}
         className={cn(
           "absolute inset-x-0 bottom-0 mx-auto w-full max-w-lg touch-none",
           "rounded-t-xl border border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-lg",
