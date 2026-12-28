@@ -1,4 +1,4 @@
-import { ogImage, OG_SIZE, OG_CONTENT_TYPE } from "../../../lib/og";
+import { craftImage, ogImage, OG_SIZE, OG_CONTENT_TYPE } from "../../../lib/og";
 import { crafts, craftById, craftTone } from "../../../data/crafts";
 
 export const size = OG_SIZE;
@@ -13,10 +13,13 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: { id: string } }) {
   const c = craftById(params.id);
   return ogImage({
-    eyebrow: "Component",
+    eyebrow: c?.word ? `${c.word}, taken literally` : "Component",
     title: c?.name ?? "Crafts",
     subtitle: c?.caption ?? "",
     ground: craftTone(params.id),
-    tags: ["React", "MIT", "No animation library"],
+    picture: c?.word
+      ? { src: await craftImage(c.id), ratio: 640 / 457 }
+      : undefined,
+    tags: c?.word ? [] : ["React", "MIT", "No animation library"],
   });
 }

@@ -8,17 +8,18 @@ import Section from "./section";
 /**
  * Wall order. One tall tile and seven single ones fill a 3 by 3 grid. Each tile
  * has the colour it has on /crafts, and in this order no two neighbours share
- * one in one, two or three columns.
+ * one in one, two or three columns. The two drawings share a row, because they
+ * are the tall ones.
  */
 const wall = [
-  "undo-chip",
-  "shared-count",
   "segmented-control",
-  "theme-toggle",
-  "squircle",
-  "tooltip",
-  "hold-to-confirm",
+  "shared-count",
+  "undo-chip",
+  "spinning-top",
+  "ember",
   "animated-number",
+  "hold-to-confirm",
+  "squircle",
 ];
 const TALL = "shared-count";
 

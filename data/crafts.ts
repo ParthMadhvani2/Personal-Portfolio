@@ -11,6 +11,8 @@ export type CraftMeta = {
   /** One short line for the gallery tile. */
   caption: string;
   file: string;
+  /** The interface word it takes literally. These open the gallery. */
+  word?: string;
   /** The demo stretches to the width of its tile instead of sitting centred. */
   fill?: boolean;
   /** Takes a whole row of the gallery, and gets a wider stage. */
@@ -30,6 +32,78 @@ export type Comparison = {
 };
 
 export const crafts: CraftMeta[] = [
+  {
+    id: "spinning-top",
+    word: "Spinner",
+    name: "SpinningTop",
+    caption: "Falls over when the work stalls",
+    principle:
+      "A spinner turns at one speed whether the server is busy or gone. This one is a wooden top, and only data keeps it up: everything that arrives gives it a push. Go quiet and it wobbles. Stay quiet and it falls over, so you know.",
+    file: "spinning-top.tsx",
+    compare: {
+      tryIt: "Cut the connection, then wait five seconds.",
+      without: "It keeps turning. It would turn all night.",
+      with: "It falls over, and offers to try again.",
+    },
+  },
+  {
+    id: "token-bucket",
+    word: "Token bucket",
+    name: "TokenBucket",
+    caption: "A rate limit you can see",
+    principle:
+      "Servers count your requests with a token bucket, and the page shows none of it until one fails. So draw the bucket. Each request takes a mug, the tap puts one back every few seconds, and you can see how many are left and how long to wait.",
+    file: "token-bucket.tsx",
+    compare: {
+      tryIt: "Press each button six times, quickly.",
+      without: "It fails, and does not say when to try again.",
+      with: "You see it coming, and it says how long.",
+    },
+  },
+  {
+    id: "ember",
+    word: "Cold lead",
+    name: "Ember",
+    caption: "Greys over as a conversation goes quiet",
+    principle:
+      "“Last message 11 days ago” has to be read and then judged, on every row. A coal glows while a conversation is fresh and greys over as it goes quiet, so the ones worth saving stand out of a long list. The words stay beside it, because a colour is not a date.",
+    file: "ember.tsx",
+    compare: {
+      tryIt: "Let a few days pass and look for who is going cold.",
+      without: "Five dates to read and compare.",
+      with: "The one still glowing at the edges is next.",
+    },
+  },
+  {
+    id: "domino-delete",
+    word: "Cascade delete",
+    name: "DominoDelete",
+    caption: "Hold to delete, and see what goes with it",
+    principle:
+      "Deleting one thing often takes others with it, and a dialog says so in a sentence. Here each of them is a domino. Its name turns level as it falls, so you read the list in the order it goes. Let go and they stand back up.",
+    file: "domino-delete.tsx",
+    fill: true,
+    compare: {
+      tryIt: "Delete the campaign on each side.",
+      without: "The list is in the small print.",
+      with: "The list is what you watch while you hold.",
+    },
+  },
+  {
+    id: "crumb-trail",
+    word: "Breadcrumbs",
+    name: "CrumbTrail",
+    caption: "Go up by mistake and the way back waits",
+    principle:
+      "Press a parent and a breadcrumb forgets how deep you were. This one leaves the rest of the trail on the ground for a few seconds, and a press on any crumb still there takes you back down. The sparrow eating them is the countdown.",
+    file: "crumb-trail.tsx",
+    wide: true,
+    compare: {
+      tryIt: "Press Campaigns on each side, then get back to Hannah.",
+      without: "Three more presses to get back down.",
+      with: "One press, while the crumbs last.",
+    },
+  },
   {
     id: "shared-count",
     name: "SharedCount",

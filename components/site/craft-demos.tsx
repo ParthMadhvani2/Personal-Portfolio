@@ -27,6 +27,13 @@ import { Reveal } from "../craft/reveal";
 import { Squircle } from "../craft/squircle";
 import { ThemeToggle } from "../craft/theme-toggle";
 import { Tooltip, TooltipProvider } from "../craft/tooltip";
+import {
+  BucketDemo,
+  CrumbsDemo,
+  DominoDemo,
+  EmberDemo,
+  TopDemo,
+} from "./craft-demos-literal";
 
 function UndoDemo() {
   const [count, setCount] = useState(58);
@@ -569,6 +576,11 @@ function StatusDemo() {
 /* ------------------------------------------------------------------------- */
 
 const registry: Record<string, React.ComponentType> = {
+  "spinning-top": TopDemo,
+  "token-bucket": BucketDemo,
+  ember: EmberDemo,
+  "domino-delete": DominoDemo,
+  "crumb-trail": CrumbsDemo,
   "shared-count": SharedCount,
   "review-queue": ReviewDemo,
   "lead-table": LeadDemo,
