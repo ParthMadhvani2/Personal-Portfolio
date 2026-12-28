@@ -7,6 +7,9 @@ import { project, rubberband, useReducedMotion, useSpring } from "./use-spring";
 type Props = {
   open: boolean;
   onClose: () => void;
+  /** Someone caught it on its way down and let it come back up. Without this a
+   *  caught sheet still follows the finger, and then it closes. */
+  onOpen?: () => void;
   children: React.ReactNode;
   title: string;
   className?: string;
@@ -41,7 +44,9 @@ const STOPS =
  *
  * **Interruptible.** Grab a sheet that is already animating closed and it
  * follows your finger again from wherever it currently is, because the spring
- * animates from the on-screen value rather than a logical target.
+ * animates from the on-screen value rather than a logical target. Let go near
+ * the top and `onOpen` says it is open after all. The page around it is free to
+ * press from the moment it starts to close.
  *
  * **Measured in its own height.** 0 is open and 1 is closed, never pixels. A
  * phone turned upright wraps the text onto more lines, and a closed position
@@ -57,7 +62,14 @@ const STOPS =
  * pointer handlers onto the grab handle and only allow the drag to start when
  * the region is already at scrollTop 0.
  */
-export function Sheet({ open, onClose, children, title, className }: Props) {
+export function Sheet({
+  open,
+  onClose,
+  onOpen,
+  children,
+  title,
+  className,
+}: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const scrim = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -81,7 +93,7 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     scrim.current?.style.setProperty("opacity", String(Math.max(0, 1 - at)));
   }, []);
 
-  const shut = useSpring(
+  const { value, set, jump, stop } = useSpring(
     1,
     { bounce: 0, duration: 0.38, restDelta: 0.0001 },
     paint,
@@ -94,15 +106,15 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     const to = open ? 0 : 1;
     if (reduced || !mounted.current) {
       mounted.current = true;
-      shut.jump(to);
+      jump(to);
       return;
     }
     // Thrown past the bottom, it comes back from the edge, not from below it.
-    if (open && shut.value.current > 1) shut.jump(1);
+    if (open && value.current > 1) jump(1);
     // Now, not on the first frame, so a caller can move focus straight into it.
     if (open) panel.current?.style.setProperty("visibility", "visible");
-    shut.set(to);
-  }, [open, shut, reduced]);
+    set(to);
+  }, [open, reduced, value, set, jump]);
 
   // Escape, and a scroll lock that does not reflow the page.
   useEffect(() => {
@@ -157,6 +169,10 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     if (drag.current.active) return; // ignore a second finger mid-drag
     const el = panel.current;
     if (!el) return;
+    // The capture below takes the click with it, so what a mouse presses inside
+    // the sheet is left to do its job. A finger can drag from anywhere.
+    const on = (e.target as Element).closest(`${STOPS}, label`);
+    if (e.pointerType !== "touch" && on && on !== el && el.contains(on)) return;
     // Capture so tracking survives the pointer leaving the sheet's bounds.
     // Throws NotFoundError if the pointer is no longer active, which happens
     // with synthetic events and with a pointer cancelled by the OS between the
@@ -167,14 +183,14 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     } catch {
       /* uncaptured drag still tracks while the pointer is over the sheet */
     }
-    shut.stop(); // take over from any in-flight animation, at its current value
+    stop(); // take over from any in-flight animation, at its current value
     drag.current = {
       active: true,
       pointerId: e.pointerId,
       startPointerY: e.clientY,
       // Anchor to wherever the sheet currently *is* on screen. Grab one
       // mid-flight and it keeps its position instead of jumping to a target.
-      start: shut.value.current,
+      start: value.current,
       history: [{ y: e.clientY, t: performance.now() }],
     };
   }
@@ -189,7 +205,7 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     // wherever it was grabbed.
     const raw = d.start + (e.clientY - d.startPointerY) / el.offsetHeight;
     // Past the top, resist rather than stop.
-    shut.jump(raw < 0 ? rubberband(raw, 1) : raw);
+    jump(raw < 0 ? rubberband(raw, 1) : raw);
 
     d.history.push({ y: e.clientY, t: performance.now() });
     if (d.history.length > 6) d.history.shift();
@@ -207,19 +223,18 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
     const velocity = ((last.y - first.y) / dt) * 1000; // px/s, downward positive
 
     // Where would it land? Decide from the projection, not the release point.
-    const landing = shut.value.current + project(velocity) / h;
+    const landing = value.current + project(velocity) / h;
     const dismiss =
       velocity > CLOSE_VELOCITY ||
       (velocity > -CLOSE_VELOCITY && landing > CLOSE_FRACTION);
 
+    const stay = !dismiss && (open || Boolean(onOpen));
+
     // Hand the finger's velocity to the spring. A little bounce is earned here
     // and only here, because the motion that follows continues a real throw.
-    if (dismiss) {
-      shut.set(1, { velocity: velocity / h });
-      onClose();
-    } else {
-      shut.set(0, { velocity: velocity / h });
-    }
+    set(stay ? 0 : 1, { velocity: velocity / h });
+    if (stay && !open) onOpen?.();
+    if (!stay && open) onClose();
   }
 
   return (
@@ -240,13 +255,15 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
+        // Caught on its way down, it is not open yet, so focus stays put.
+        onMouseDown={(e) => !open && e.preventDefault()}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         style={{ transform: "translate3d(0, 100%, 0)", visibility: "hidden" }}
         className={cn(
-          "absolute inset-x-0 bottom-0 mx-auto w-full max-w-lg touch-none",
+          "pointer-events-auto absolute inset-x-0 bottom-0 mx-auto w-full max-w-lg touch-none",
           "rounded-t-xl border border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-lg",
           "outline-none will-change-transform focus-visible:outline-none",
           // Focused from the keyboard, it keeps its own corners.
@@ -260,7 +277,11 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
         <div className="flex cursor-grab justify-center py-3 active:cursor-grabbing">
           <span aria-hidden className="h-1 w-9 rounded-full bg-line-strong" />
         </div>
-        <div className="px-5 pb-6">{children}</div>
+        {/* While it closes you can catch the sheet, but not press what is in
+            it, or a double press on a button would count twice. */}
+        <div className={cn("px-5 pb-6", !open && "pointer-events-none")}>
+          {children}
+        </div>
       </div>
     </div>
   );

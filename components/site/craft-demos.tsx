@@ -438,7 +438,12 @@ function SheetDemo() {
       >
         Open sheet
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title="Drag me">
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        onOpen={() => setOpen(true)}
+        title="Drag me"
+      >
         <h3 className="title text-[17px] lower">drag the handle</h3>
         <p className="mt-2 text-[14px] leading-relaxed text-muted">
           Flick it down fast and it goes, even from near the top, because the
