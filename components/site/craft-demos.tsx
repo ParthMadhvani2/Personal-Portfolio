@@ -430,7 +430,10 @@ function SheetDemo() {
     <div>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          e.currentTarget.focus();
+          setOpen(true);
+        }}
         className="h-9 rounded-md border border-line bg-surface px-3.5 text-[13px] font-medium text-muted transition-[transform,background-color,color] duration-fast ease-out hover:bg-surface-hover hover:text-fg active:scale-[0.97]"
       >
         Open sheet

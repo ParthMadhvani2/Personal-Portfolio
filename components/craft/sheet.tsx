@@ -14,6 +14,8 @@ type Props = {
 
 const CLOSE_VELOCITY = 350; // px/s. A flick this fast dismisses regardless of distance
 const CLOSE_FRACTION = 0.45; // or drag past this share of the sheet's height
+const STOPS =
+  "a[href], button, input, select, textarea, summary, [contenteditable], [tabindex]";
 
 /**
  * A bottom sheet you can throw.
@@ -44,6 +46,11 @@ const CLOSE_FRACTION = 0.45; // or drag past this share of the sheet's height
  * **Measured in its own height.** 0 is open and 1 is closed, never pixels. A
  * phone turned upright wraps the text onto more lines, and a closed position
  * kept in pixels would leave the top of the taller sheet in view.
+ *
+ * **Focus goes in with it.** Opening moves focus to the sheet, so a screen
+ * reader says it is there. Tab stays inside, and closing puts focus back.
+ * Safari does not focus a button you click, so have the one that opens this
+ * call `focus()` on itself first, or there is nowhere to go back to.
  *
  * Note: the whole panel is the drag surface, which is right for short sheets
  * and wrong for scrollable ones. If you put a scroll region inside, move the
@@ -109,6 +116,42 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
       document.body.style.overflow = prev;
     };
   }, [open, onClose]);
+
+  // Apart from the effect above, which runs again for every new `onClose` and
+  // would throw focus back out while the sheet is still open.
+  useEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return;
+    const from = document.activeElement;
+    if (!el.contains(from)) el.focus({ preventScroll: true });
+
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.defaultPrevented) return;
+      const at = document.activeElement;
+      const lost = !at || at === document.body;
+      // Something opened on top of the sheet looks after its own focus.
+      if (!lost && !el.contains(at)) return;
+      const stops = Array.from(el.querySelectorAll<HTMLElement>(STOPS)).filter(
+        (n) =>
+          n.tabIndex >= 0 &&
+          !n.matches(":disabled") &&
+          n.getClientRects().length,
+      );
+      const [first, last] = [stops[0] ?? el, stops[stops.length - 1] ?? el];
+      const leaving = e.shiftKey ? at === first || at === el : at === last;
+      if (!lost && !leaving) return;
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    };
+    document.addEventListener("keydown", onTab);
+    return () => {
+      document.removeEventListener("keydown", onTab);
+      const at = document.activeElement;
+      const ours = !at || at === document.body || el.contains(at);
+      if (ours && from instanceof HTMLElement)
+        from.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   function onPointerDown(e: React.PointerEvent) {
     if (drag.current.active) return; // ignore a second finger mid-drag
@@ -196,6 +239,7 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -204,7 +248,12 @@ export function Sheet({ open, onClose, children, title, className }: Props) {
         className={cn(
           "absolute inset-x-0 bottom-0 mx-auto w-full max-w-lg touch-none",
           "rounded-t-xl border border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-lg",
-          "will-change-transform",
+          "outline-none will-change-transform focus-visible:outline-none",
+          // Focused from the keyboard, it keeps its own corners.
+          "focus-visible:rounded-b-none focus-visible:rounded-t-xl",
+          // Reduced-motion styles often give everything a tiny transition. On
+          // visibility it would delay the sheet past the moment focus arrives.
+          "transition-none",
           className,
         )}
       >
