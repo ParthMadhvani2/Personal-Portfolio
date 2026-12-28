@@ -171,9 +171,7 @@ export function DominoDelete({
         type="button"
         aria-describedby={`${id}-list`}
         onPointerDown={(e) => {
-          // Chrome sends a screen reader's press as a mouse nobody is pressing.
-          const real = e.pointerType !== "mouse" || e.pressure || e.detail;
-          held.current = Boolean(real) && e.button === 0;
+          held.current = isByHand(e) && e.button === 0;
           if (!held.current || gone) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           setFalling(true);
@@ -213,6 +211,17 @@ export function DominoDelete({
       </span>
     </div>
   );
+}
+
+/**
+ * Assistive technology sends either a press with no size, or a mouse press with
+ * no button behind it. Some Android phones give a real finger no size too, and
+ * there a mistake would delete on a tap, so size does not count on Android.
+ */
+function isByHand(e: React.PointerEvent) {
+  const sized = e.width > 0 || e.height > 0;
+  if (!sized && !/android/i.test(navigator.userAgent)) return false;
+  return e.pointerType !== "mouse" || e.pressure > 0 || e.detail > 0;
 }
 
 /* The row ------------------------------------------------------------------ */
