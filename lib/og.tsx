@@ -96,6 +96,12 @@ export const publicImage = (url: string) => embed("public", url);
 export const screenImage = (url: string) =>
   embed("assets/og", `${path.basename(url, ".webp")}.jpg`);
 
+/**
+ * A still of a component, by its id: 640 by 457 on a clear ground. Only the ones
+ * that draw an object have one.
+ */
+export const craftImage = (id: string) => embed("assets/og", `${id}.png`);
+
 type Picture = {
   src: string;
   /** Width over height. Product screens are 16:10. */

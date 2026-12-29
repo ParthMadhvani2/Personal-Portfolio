@@ -8,6 +8,12 @@
  * property, so dropping one into another project means copying the file and
  * pointing four or five variables at your own tokens.
  */
+export { SpinningTop } from "./spinning-top";
+export { TokenBucket } from "./token-bucket";
+export { Ember } from "./ember";
+export { DominoDelete } from "./domino-delete";
+export { CrumbTrail } from "./crumb-trail";
+export type { Crumb } from "./crumb-trail";
 export { CopyButton } from "./copy-button";
 export { UndoChip } from "./undo-chip";
 export { CountField } from "./count-field";
@@ -33,6 +39,8 @@ export { Kbd } from "./kbd";
 export { Reveal } from "./reveal";
 export { BrowserFrame } from "./browser-frame";
 export { useInView } from "./use-in-view";
+export { useFrame, paint } from "./use-frame";
+export type { Parts } from "./use-frame";
 export { ThemeToggle } from "./theme-toggle";
 export { themeScript, THEME_KEY } from "../../lib/theme-script";
 export { useSpring, useReducedMotion, project, rubberband } from "./use-spring";
